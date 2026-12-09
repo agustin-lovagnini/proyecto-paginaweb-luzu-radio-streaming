@@ -1,25 +1,26 @@
 # Versión 2: plan y checklist
 
-Este archivo reúne las ideas, los datos preliminares y las tareas pendientes de la versión 2. Marcar una casilla cuando el trabajo esté terminado y comprobado.
+Este archivo reúne las ideas, los datos proporcionados y las tareas pendientes de la versión 2. Marcar una casilla cuando el trabajo esté terminado y comprobado.
 
 Usar este archivo como checklist de tareas pendientes. A medida que se completen cambios, registrarlos en `CHANGELOG.md` como historial de lo realizado; crearlo cuando se registre el primer cambio de la aplicación.
 
 ## Criterios del proyecto
 
 - [ ] Mantener React, Vite, JavaScript y CSS común. No incorporar Next.js, TypeScript ni Tailwind.
-- [ ] Reutilizar los componentes y la estructura existentes; evitar cambios ajenos a cada tarea.
+- [ ] Reutilizar y adaptar los componentes, estilos y recursos existentes; evitar cambios ajenos a cada tarea.
+- [ ] Desarrollar la versión 2 en su rama; conservar la versión de `main` como la versión visible hasta terminar la nueva y contar con autorización para publicarla.
 - [ ] Revisar y aprobar la propuesta de cada cambio antes de implementarlo.
 - [ ] No instalar dependencias innecesarias ni hacer commits, push o despliegues sin autorización.
 
 ## Idiomas y diseño
 
 - [ ] Incorporar idiomas con i18next y definir qué idiomas se ofrecerán.
-- [ ] Evaluar una actualización del diseño con Impeccable.
+- [ ] Preparar, revisar y aplicar el rediseño acordado con Impeccable.
 
 ## Contacto de WhatsApp
 
-- [ ] Corroborar en una fuente oficial vigente el número mostrado en la imagen proporcionada: **11 5474 0668** (Argentina). La búsqueda inicial encontró referencias no oficiales, pero no confirmó su vigencia ni si corresponde a todo LUZU o a un programa concreto.
-- [ ] Una vez confirmado, revisar y actualizar el contacto del proyecto donde corresponda.
+- [x] Número confirmado por el usuario: **11 5474 0668** (Argentina).
+- [ ] Revisar y actualizar el contacto del proyecto donde corresponda.
 
 ## Redes oficiales y pie de página
 
@@ -51,26 +52,26 @@ Nota: el componente actual usa `react-fast-marquee`; evaluar su retirada si deja
 
 ## Programación de LUZU TV
 
-**Los siguientes datos para diciembre de 2026 son preliminares.** Antes de incorporarlos definitivamente, verificar programas, días, horarios e integrantes con fuentes oficiales. No inventar datos ni enlaces; indicar lo que quede pendiente de confirmación. Los horarios corresponden a Argentina (UTC-3).
+Los datos de programas, días, horarios, integrantes y enlaces proporcionados en este documento fueron confirmados por el usuario para la versión 2. Respetar los datos indicados y no inventar los que figuran como pendientes. Los horarios corresponden a Argentina (UTC-3).
 
 ### En vivo: datos proporcionados
 
 | Programa | Días | Inicio | Fin | Integrantes de referencia |
 | --- | --- | --- | --- | --- |
-| LUZU Te Activa | Lunes a viernes | 06:50 | 07:00 | Pendiente de confirmar |
-| FM LUZU | Lunes a viernes | 07:00 | 08:00 | Pendiente de confirmar |
+| LUZU Te Activa | Lunes a viernes | 06:50 | 07:00 | Lucas Ortega |
+| FM LUZU | Lunes a viernes | 07:00 | 08:00 | Cris Vanadía |
 | Antes Que Nadie | Lunes a viernes | 08:00 | 10:00 | Diego Leuco, El Trinche, Yoyi Francella y Mica Vázquez |
 | Nadie Dice Nada | Lunes a viernes | 10:00 | 12:30 | Nico Occhiato, Flor Jazmín Peña, Momi Giardina, Santi Talledo, Martín Garabal, Ángela Torres y Marcos Giles |
 | Un Mediodía Mejor | Lunes a viernes | 12:30 | 13:30 | Pollo Álvarez y Mica Vázquez |
 | Patria y Familia | Lunes a viernes | 13:30 | 15:30 | Fede Popgold y elenco |
-| Se Fue Larga | Lunes a viernes | 15:30 | 17:30 | Ferbo, Domi Faena, Sofi Calvo, Belu Negri, Lucas Lezin y Teo D'Elía |
+| Se Fue Larga | Lunes a viernes | 15:30 | 17:30 | Ferbo, Domi Faena, Belu Negri, Lucas Lezin y Teo D'Elía |
 | FM LUZU al Atardecer | Lunes a viernes | 17:30 | 18:30 | Cris Vanadía |
 | La Novela | Lunes y miércoles | 18:30 | 20:00 | Carina Zampini y elenco |
-| Los del Fondo | Martes | 18:30 | 20:00 | Pendiente de confirmar |
+| Los del Fondo | Martes | 18:30 | 20:00 | Pollo Álvarez y El Purre |
 | Los No Talentos | Jueves | 18:30 | 19:30 | Tati Roust y productores de LUZU |
 | Un Sábado Mejor | Sábado | 09:00 | 11:00 | Pollo Álvarez y Tati Roust |
 | PLP | Sábado | 11:00 | 13:00 | Flor Jazmín Peña, La Joaqui y Anita Espósito |
-| Tarde de Amigos | Sábado | 13:00 | 14:00 | Nico Occhiato e invitados |
+| Tarde de Amigos | Sábado | 13:00 | 14:00 | Luana Annichini (La Gurisa), Evitta Luna, Teo Podolsky y Juan Cottet |
 
 ### On Demand: datos proporcionados
 
@@ -79,21 +80,20 @@ Nota: el componente actual usa `react-fast-marquee`; evaluar su retirada si deja
 | Flasheando Secuencia | Nachito Saralegui y Fran Gómez | Humor y entretenimiento |
 | Algo de Música | Karina La Princesita | Música y entrevistas |
 | Edición Especial | Martín Garabal y elenco | Humor y sketches |
-| LUZU Kids | Pendiente de confirmar | Entretenimiento infantil |
+| LUZU Kids | Nico Occhiato | Entretenimiento infantil |
 
 Los contenidos On Demand no deben depender de un horario de transmisión en vivo.
 
-### Verificación pendiente
+### Información y permisos pendientes
 
-- [ ] Contrastar los datos con [el sitio oficial de LUZU](https://luzutv.com.ar/), [Instagram](https://www.instagram.com/luzutv/) y [YouTube](https://www.youtube.com/@luzutv).
-- [ ] Confirmar especialmente Tarde de Amigos y la vigencia de los integrantes y horarios.
-- [ ] Resolver la diferencia de la franja de 12:30: el sitio oficial consultado mostraba El Show del Verano, mientras que una [publicación oficial de YouTube](https://www.youtube.com/watch?v=BMzWdV0rO_8) anunciaba Un Mediodía Mejor en ese horario. Confirmar su vigencia para diciembre de 2026.
+- [x] Tarde de Amigos: el usuario confirmó el horario y los integrantes indicados arriba.
+- [x] Franja de 12:30: usar Un Mediodía Mejor, según los datos confirmados por el usuario.
 - [ ] Revisar imágenes y enlaces oficiales disponibles y la autorización para usar las imágenes, incluidas las ya guardadas en el repositorio.
 - [ ] Registrar como pendiente cualquier información que no pueda verificarse.
 
 ### Perfiles de Instagram aportados por el usuario
 
-Enlaces recopilados manualmente, pendientes de verificar. Usarlos como referencia para nombres, integrantes, días, horarios e identidad visual; no asumir que un perfil confirma datos que no publica. FM LUZU y FM LUZU al Atardecer comparten cuenta.
+Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyecto. FM LUZU y FM LUZU al Atardecer comparten cuenta.
 
 | Programa | Perfil proporcionado |
 | --- | --- |
@@ -117,7 +117,6 @@ Enlaces recopilados manualmente, pendientes de verificar. Usarlos como referenci
 | LUZU Kids | https://www.instagram.com/luzu.kids/ |
 | Cuenta principal de LUZU | https://www.instagram.com/luzutv/ |
 
-- [ ] Verificar que cada cuenta corresponda al programa; registrar por separado lo que no se pueda comprobar.
 - [ ] Incorporar los enlaces exactamente como fueron proporcionados a los datos de cada programa, tras la aprobación de la implementación.
 - [ ] Agregar a las tarjetas un enlace accesible con ícono de Instagram que abra el perfil en otra pestaña, sin anidar enlaces.
 - [ ] Comparar especialmente los perfiles de PLP y LUZU Kids con los enlaces distintos que figuran en los datos actuales.
