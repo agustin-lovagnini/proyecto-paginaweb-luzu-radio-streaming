@@ -1,45 +1,71 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import redesSociales from '../../data/redesSociales'
-import rutaAsset from '../../utils/rutaAsset'
-import BotonVivo from '../BotonVivo'
-import './Header.css'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import redesSociales from "../../data/redesSociales";
+import rutaAsset from "../../utils/rutaAsset";
+import BotonVivo from "../BotonVivo";
+import "./Header.css";
 import { useTranslation } from "react-i18next";
 
 function Header() {
     const { t, i18n } = useTranslation();
 
-    const [menuAbierto, cambiarMenuAbierto] = useState(false)
+    const [menuAbierto, cambiarMenuAbierto] = useState(false);
 
     const redesHeader = redesSociales.filter((redSocial) =>
-        redSocial.mostrarEn.includes('header')
-    )
+        redSocial.mostrarEn.includes("header"),
+    );
 
     return (
         <header className="encabezado-sitio">
             <Link to="/" className="encabezado-sitio__logo">
-                <img src={rutaAsset('img/logos/logo-header.webp')} alt="Luzu TV" />
+                <img src={rutaAsset("img/logos/logo-header.webp")} alt="Luzu TV" />
             </Link>
 
             <button
                 type="button"
                 className="encabezado-sitio__boton-menu"
-                aria-label={t(menuAbierto ? 'comun.cerrarMenu' : 'comun.abrirMenu')}
+                aria-label={t(menuAbierto ? "comun.cerrarMenu" : "comun.abrirMenu")}
                 aria-expanded={menuAbierto}
                 onClick={() => cambiarMenuAbierto(!menuAbierto)}
             >
-                {menuAbierto ? 'X' : '\u2630'}
+                {menuAbierto ? "X" : "\u2630"}
             </button>
 
             <nav
-                className={`encabezado-sitio__menu ${menuAbierto ? 'encabezado-sitio__menu--abierto' : ''}`}
-                aria-label={t('comun.redesSociales')}
+                className={`encabezado-sitio__menu ${menuAbierto ? "encabezado-sitio__menu--abierto" : ""}`}
+                aria-label={t("comun.redesSociales")}
             >
-
-                <div role="group" aria-label={t('idiomas.selector')}>
-                    <button type="button" onClick={() => i18n.changeLanguage('es')} aria-pressed={i18n.resolvedLanguage === 'es'}>{t('idiomas.es')}</button>
-                    <button type="button" onClick={() => i18n.changeLanguage('en')} aria-pressed={i18n.resolvedLanguage === 'en'}>{t('idiomas.en')}</button>
-                    <button type="button" onClick={() => i18n.changeLanguage('pt')} aria-pressed={i18n.resolvedLanguage === 'pt'}>{t('idiomas.pt')}</button>
+                <div role="group" aria-label={t("idiomas.selector")}>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            i18n.changeLanguage("es");
+                            localStorage.setItem("idioma", "es");
+                        }}
+                        aria-pressed={i18n.resolvedLanguage === "es"}
+                    >
+                        {t("idiomas.es")}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            i18n.changeLanguage("en");
+                            localStorage.setItem("idioma", "en");
+                        }}
+                        aria-pressed={i18n.resolvedLanguage === "en"}
+                    >
+                        {t("idiomas.en")}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            i18n.changeLanguage("pt");
+                            localStorage.setItem("idioma", "pt");
+                        }}
+                        aria-pressed={i18n.resolvedLanguage === "pt"}
+                    >
+                        {t("idiomas.pt")}
+                    </button>
                 </div>
                 <ul className="encabezado-sitio__redes">
                     {redesHeader.map((redSocial) => (
@@ -49,7 +75,7 @@ function Header() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={redSocial.nombre}
-                                style={{ '--color-red-social': redSocial.color }}
+                                style={{ "--color-red-social": redSocial.color }}
                             >
                                 <i className={redSocial.icono} aria-hidden="true"></i>
                             </a>
@@ -64,7 +90,7 @@ function Header() {
                     className="encabezado-sitio__boton-vivo"
                 >
                     <span className="fa fa-circle" aria-hidden="true"></span>
-                    <span>{t('comun.enVivo')}</span>
+                    <span>{t("comun.enVivo")}</span>
                 </a>
 
                 <a
@@ -74,8 +100,8 @@ function Header() {
                     className="encabezado-sitio__tienda"
                 >
                     <img
-                        src={rutaAsset('img/logos/diseno-tienda.webp')}
-                        alt={t('comun.tienda')}
+                        src={rutaAsset("img/logos/diseno-tienda.webp")}
+                        alt={t("comun.tienda")}
                         loading="lazy"
                     />
                 </a>
@@ -83,7 +109,7 @@ function Header() {
 
             <BotonVivo />
         </header>
-    )
+    );
 }
 
-export default Header
+export default Header;

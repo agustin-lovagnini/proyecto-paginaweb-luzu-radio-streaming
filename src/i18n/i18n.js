@@ -7,7 +7,7 @@ import pt from "./locales/pt/translation.json";
 i18n
     .use(initReactI18next)
     .init({
-        lng: "es",
+        lng: localStorage.getItem("idioma") || "es", 
         fallbackLng: "es",
         resources: {
             es: {

@@ -14,8 +14,9 @@ Usar este archivo como checklist de tareas pendientes. A medida que se completen
 
 ## Idiomas y diseño
 
-- [ ] Incorporar idiomas con i18next y definir qué idiomas se ofrecerán.
-- [ ] Guardar la preferencia de idioma para conservarla en futuras visitas.
+- [x] Incorporar idiomas con i18next: español, inglés y portugués, con selector y actualización del idioma del documento.
+- [x] Implementar el guardado de la preferencia de idioma para futuras visitas: los tres botones guardan la clave `idioma` en `localStorage` y la configuración la lee al iniciar, usando español si no hay una elección guardada.
+- [ ] Comprobar en el navegador que la preferencia se conserve al recargar y al volver a visitar el sitio en los tres idiomas.
 - [ ] Revisar visualmente todas las pantallas en español, inglés y portugués, incluidos los textos que forman parte de imágenes o videos.
 - [ ] Preparar, revisar y aplicar el rediseño acordado con Impeccable.
 
@@ -125,6 +126,10 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 
 ### Implementación propuesta
 
+- [x] Diferenciar los archivos nuevos como `src/data/programas-v2.js` y `src/data/integrantes-v2.js`.
+- [x] Reemplazar los objetos de integrantes repetidos dentro de los 18 programas por listas de IDs presentes en `integrantes-v2.js`.
+- [x] Implementar `obtenerIntegrante(id)` con `.find()` y `obtenerEquipo(programa)` con `.map()` para recuperar los datos completos de cada persona.
+- [x] Preparar la exportación de programas con sus propiedades originales y una propiedad `equipo` calculada a partir de sus IDs.
 - [ ] Centralizar los datos de programas para evitar duplicación entre `src/data/programacionResumen.js` y `src/data/programasGaleria.js`.
 - [ ] Reutilizar los componentes existentes y adaptar sus consultas a la fuente central.
 - [ ] Separar visualmente los programas en vivo de los contenidos On Demand.
@@ -136,6 +141,12 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 - [ ] Comprobar diseño responsive y accesibilidad.
 
 La implementación actual calcula el estado mediante `src/utils/estaEnVivo.js`; la sección de próximos programas del detalle necesita contemplar el día y la hora reales.
+
+### Punto de continuación — 15 de diciembre de 2026
+
+Los datos de la versión 2 ya relacionan programas e integrantes por ID y preparan el equipo completo al exportarlos. Las pantallas todavía consumen `programacionResumen.js` y `programasGaleria.js`; la conexión de los componentes a los datos nuevos sigue pendiente, junto con la adaptación de imágenes, traducciones y horarios a su estructura.
+
+Se trabajó paso a paso sobre parámetros, argumentos, `return`, `.find()`, `.map()` y la exportación con `...programa`. Continuar con explicaciones y ejercicios pequeños: el usuario implementa y el asistente revisa directamente los archivos; dar soluciones completas o realizar cambios cuando el usuario lo solicite.
 
 ## Noticias de Resumido en «Recientes»
 
