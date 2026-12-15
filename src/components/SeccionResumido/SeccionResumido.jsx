@@ -1,11 +1,13 @@
 import rutaAsset from '../../utils/rutaAsset'
 import './SeccionResumido.css'
+import { useTranslation } from "react-i18next";
 
 function SeccionResumido() {
+    const { t } = useTranslation();
     return (
         <section className="seccion-resumido">
             <h2 className="seccion-resumido__titulo">
-                TODAS LAS NOTICIAS RESUMIDAS EN UN SOLO LUGAR
+                {t('resumido.titulo')}
             </h2>
 
             <div className="seccion-resumido__contenido">

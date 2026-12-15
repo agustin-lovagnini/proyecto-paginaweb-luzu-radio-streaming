@@ -1,0 +1,88 @@
+{
+  "saludo": "Olá",
+  "idiomas": {
+    "selector": "Idioma",
+    "es": "Espanhol",
+    "en": "Inglês",
+    "pt": "Português"
+  },
+  "comun": {
+    "vivo": "Ao vivo",
+    "enVivo": "AO VIVO",
+    "onDemand": "SOB DEMANDA",
+    "redesSociales": "Redes sociais",
+    "logoLuzu": "Logo da Luzu TV",
+    "tienda": "Loja da Luzu TV",
+    "verEnVivo": "Assistir à Luzu ao vivo",
+    "abrirMenu": "Abrir menu",
+    "cerrarMenu": "Fechar menu"
+  },
+  "resumido": { "titulo": "TODAS AS NOTÍCIAS RESUMIDAS EM UM SÓ LUGAR" },
+  "streaming": {
+    "fondo": "Fundo da seção de transmissão ao vivo da Luzu TV",
+    "titulo": "Transmissão ao vivo da Luzu TV"
+  },
+  "galeria": {
+    "fondo": "Fundo principal da página inicial da Luzu TV",
+    "elenco": "Elenco de {{programa}}"
+  },
+  "programacion": {
+    "descripcion": "Dias e horários dos programas",
+    "lunesAViernes": "Segunda a sexta",
+    "lunesYMiercoles": "Segunda e quarta",
+    "martes": "Terça",
+    "jueves": "Quinta",
+    "sabado": "Sábado",
+    "horario": "{{inicio}} às {{fin}}"
+  },
+  "roles": {
+    "conductor": "Apresentador",
+    "conductora": "Apresentadora",
+    "panelista": "Comentarista",
+    "humorista": "Humorista",
+    "humor": "Humor"
+  },
+  "detalle": {
+    "noEncontrado": "Programa não encontrado",
+    "volver": "Voltar à página anterior",
+    "redes": "Redes de {{programa}}",
+    "logo": "Logo de {{programa}}",
+    "equipo": "A equipe",
+    "nombreApellido": "Nome Sobrenome",
+    "proximos": "Próximos programas",
+    "recientes": "Recentes",
+    "notaReciente": "Notícia recente do programa",
+    "otraCharla": "Outra conversa em destaque",
+    "descripcionPredeterminada": "O programa que acompanha o começo do seu dia com humor, atualidades e a melhor equipe. Quebrando a rotina desde cedo."
+  },
+  "footer": {
+    "redes": "Redes sociais da Luzu TV",
+    "derechos": "© {{anio}} LuzuTv. Todos os direitos reservados.",
+    "aviso": "Este site foi criado exclusivamente como material de desenvolvimento e estudo. Não tem fins lucrativos nem utiliza informações para outros fins."
+  },
+  "categorias": {
+    "humorEntretenimiento": "Humor e entretenimento",
+    "musicaEntrevistas": "Música e entrevistas",
+    "humorSketches": "Humor e esquetes",
+    "infantil": "Entretenimento infantil"
+  },
+  "descripciones": {
+    "luzu-activa": "Um começo rápido para ativar o dia com energia e humor, acompanhado por Lucas Ortega.",
+    "fm": "A primeira companhia da manhã: música, conversa e ritmo para começar o dia conectado com Cris Vanadía.",
+    "antes-que-nadie": "Humor, atualidades e uma equipe para quebrar a rotina desde cedo com El Trinche, Mica Vázquez, Diego Leuco e Yoyi.",
+    "nadie-dice-nada": "O clássico da Luzu com conversas, jogos, humor e momentos com Martín Garabal, Santi Talledo, Nicolás Occhiato, Ángela Torres, Marcos Giles, Flor Jazmín Peña e Romina Giardina.",
+    "el-show-del-verano": "Um programa de variedades de verão com entretenimento, convidados e clima de temporada, com Marley e Florencia Peña.",
+    "patria-y-familia": "Uma mesa animada e divertida para falar de atualidades, redes sociais, histórias e cotidiano com Anita, Daniela Celis, Cami Mayan, Fede Popgold, Juli e Lucas Spadafora.",
+    "se-fue-larga": "A tarde se estende com conversa, humor, atualidades e uma equipe que sempre encontra assunto: Ferbo, Teo, Domi, Sofía, Lucas e La Chilena.",
+    "fm-al-atardecer": "O encerramento musical do dia com companhia leve, boas energias e clima de pôr do sol com Cris Vanadía.",
+    "la-novela": "Histórias, personagens e conversas com um toque de ficção para entrar em cada capítulo com La Castro, Carina Zampini, Agus Battioni e Gaby Schultz.",
+    "los-del-fondo": "Um espaço descontraído para conversar, rir e olhar as atualidades de outra perspectiva com Pollo Álvarez e José Zapiola.",
+    "los-no-talentos": "Um show de humor e ideias inesperadas, em que o talento aparece quando ninguém espera, com Tati, Santino Marziotta, El Pulpo e Agustina Gurisa.",
+    "un-sabado-mejor": "A companhia ideal para o sábado: conversa descontraída, humor e energia para começar o fim de semana com Tati e Pollo Álvarez.",
+    "plp": "Uma mesa com personalidade, humor e atualidades para continuar a conversa do fim de semana com La Joaqui, Anita e Flor Jazmín.",
+    "algo-de-musica": "Um espaço para ouvir, descobrir e falar de música com um olhar próximo e atual, com Karina La princesita.",
+    "edicion-especial": "Um formato sob demanda para entrevistas, conversas e conteúdos pensados como episódio especial com Martín Garabal.",
+    "flasheando-secuencia": "Humor, ideias malucas e sequências inesperadas em um formato para assistir quando quiser com Nachito Saralegui e Fran Gómez.",
+    "luzu-kids": "Conteúdo para crianças e famílias com a energia da Luzu, jogos e momentos para compartilhar com Nicolás Occhiato."
+  }
+}

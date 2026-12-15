@@ -15,12 +15,14 @@ Usar este archivo como checklist de tareas pendientes. A medida que se completen
 ## Idiomas y diseño
 
 - [ ] Incorporar idiomas con i18next y definir qué idiomas se ofrecerán.
+- [ ] Guardar la preferencia de idioma para conservarla en futuras visitas.
+- [ ] Revisar visualmente todas las pantallas en español, inglés y portugués, incluidos los textos que forman parte de imágenes o videos.
 - [ ] Preparar, revisar y aplicar el rediseño acordado con Impeccable.
 
 ## Contacto de WhatsApp
 
 - [x] Número confirmado por el usuario: **11 5474 0668** (Argentina).
-- [ ] Revisar y actualizar el contacto del proyecto donde corresponda.
+- [x] Revisar y actualizar el contacto del proyecto donde corresponda.
 
 ## Redes oficiales y pie de página
 
@@ -32,8 +34,8 @@ Enlaces proporcionados por el usuario para el canal:
 - Instagram: https://www.instagram.com/luzutv/
 - TikTok: https://www.tiktok.com/@luzutvok?_r=1&_t=ZS-94bQ1baySF3
 
-- [ ] Revisar los enlaces de redes del sitio y usar las direcciones proporcionadas donde corresponda. El enlace actual de YouTube en `src/data/redesSociales.js` apunta a una transmisión específica, no al canal.
-- [ ] Actualizar automáticamente el año del aviso de derechos del pie de página.
+- [x] Revisar los enlaces de redes del sitio y usar las direcciones proporcionadas donde corresponda. El enlace de YouTube en `src/data/redesSociales.js` apunta al canal.
+- [x] Actualizar automáticamente el año del aviso de derechos del pie de página.
 - [ ] Conservar siempre el aviso de derechos de LuzuTv y el aviso de desarrollo y estudio, también al rediseñar con Impeccable.
 
 ## Marquesina horizontal

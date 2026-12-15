@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import redesSociales from '../../data/redesSociales'
 import rutaAsset from '../../utils/rutaAsset'
 import './Footer.css'
 
 function Footer() {
+    const { t } = useTranslation()
     const redesFooter = redesSociales.filter((redSocial) =>
         redSocial.mostrarEn.includes('footer')
     )
@@ -16,13 +18,13 @@ function Footer() {
                         <Link to="/">
                             <img
                                 src={rutaAsset('img/logos/logo-footer.webp')}
-                                alt="Logo Luzu TV"
+                                alt={t('comun.logoLuzu')}
                                 loading="lazy"
                             />
                         </Link>
                     </div>
 
-                    <nav className="pie-sitio__nav" aria-label="Redes sociales de Luzu TV">
+                    <nav className="pie-sitio__nav" aria-label={t('footer.redes')}>
                         <ul className="pie-sitio__redes">
                             {redesFooter.map((redSocial) => (
                                 <li className="pie-sitio__red" key={redSocial.nombre}>
@@ -41,12 +43,12 @@ function Footer() {
                 </div>
 
                 <p className="pie-sitio__copyright">
-                    &copy; 2021 LuzuTv. Todos los derechos reservados.
+                    {t('footer.derechos', { anio: new Date().getFullYear() })}
                 </p>
             </footer>
 
             <p className="aviso-desarrollo">
-                Esta pagina web esta creada exclusivamente como material de desarrollo y estudio. No tiene fines de lucro ni utiliza informacion para otros propositos
+                {t('footer.aviso')}
             </p>
         </>
     )

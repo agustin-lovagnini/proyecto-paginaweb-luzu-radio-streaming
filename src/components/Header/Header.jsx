@@ -4,8 +4,11 @@ import redesSociales from '../../data/redesSociales'
 import rutaAsset from '../../utils/rutaAsset'
 import BotonVivo from '../BotonVivo'
 import './Header.css'
+import { useTranslation } from "react-i18next";
 
 function Header() {
+    const { t, i18n } = useTranslation();
+
     const [menuAbierto, cambiarMenuAbierto] = useState(false)
 
     const redesHeader = redesSociales.filter((redSocial) =>
@@ -21,7 +24,7 @@ function Header() {
             <button
                 type="button"
                 className="encabezado-sitio__boton-menu"
-                aria-label={menuAbierto ? 'Cerrar menu' : 'Abrir menu'}
+                aria-label={t(menuAbierto ? 'comun.cerrarMenu' : 'comun.abrirMenu')}
                 aria-expanded={menuAbierto}
                 onClick={() => cambiarMenuAbierto(!menuAbierto)}
             >
@@ -30,8 +33,14 @@ function Header() {
 
             <nav
                 className={`encabezado-sitio__menu ${menuAbierto ? 'encabezado-sitio__menu--abierto' : ''}`}
-                aria-label="Redes sociales"
+                aria-label={t('comun.redesSociales')}
             >
+
+                <div role="group" aria-label={t('idiomas.selector')}>
+                    <button type="button" onClick={() => i18n.changeLanguage('es')} aria-pressed={i18n.resolvedLanguage === 'es'}>{t('idiomas.es')}</button>
+                    <button type="button" onClick={() => i18n.changeLanguage('en')} aria-pressed={i18n.resolvedLanguage === 'en'}>{t('idiomas.en')}</button>
+                    <button type="button" onClick={() => i18n.changeLanguage('pt')} aria-pressed={i18n.resolvedLanguage === 'pt'}>{t('idiomas.pt')}</button>
+                </div>
                 <ul className="encabezado-sitio__redes">
                     {redesHeader.map((redSocial) => (
                         <li key={redSocial.nombre}>
@@ -55,7 +64,7 @@ function Header() {
                     className="encabezado-sitio__boton-vivo"
                 >
                     <span className="fa fa-circle" aria-hidden="true"></span>
-                    <span>VIVO</span>
+                    <span>{t('comun.enVivo')}</span>
                 </a>
 
                 <a
@@ -66,7 +75,7 @@ function Header() {
                 >
                     <img
                         src={rutaAsset('img/logos/diseno-tienda.webp')}
-                        alt="Tienda de Luzu TV"
+                        alt={t('comun.tienda')}
                         loading="lazy"
                     />
                 </a>

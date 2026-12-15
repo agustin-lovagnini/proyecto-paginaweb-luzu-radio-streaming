@@ -1,0 +1,40 @@
+const dias = {
+    'lunes a viernes': 'lunesAViernes',
+    'lunes y miercoles': 'lunesYMiercoles',
+    martes: 'martes',
+    jueves: 'jueves',
+    sabado: 'sabado',
+}
+
+const roles = {
+    conductor: 'conductor',
+    conductora: 'conductora',
+    panelista: 'panelista',
+    humorista: 'humorista',
+    humor: 'humor',
+}
+
+const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+export function traducirDia(t, dia) {
+    if (!dia) return ''
+    const clave = dias[normalizar(dia)]
+    return clave ? t(`programacion.${clave}`) : dia
+}
+
+export function traducirHorario(t, horario) {
+    if (!horario) return ''
+    const partes = horario.split(/\s+a\s+/i)
+    return partes.length === 2 ? t('programacion.horario', { inicio: partes[0], fin: partes[1] }) : horario
+}
+
+export function traducirRol(t, rol) {
+    if (!rol) return ''
+    const clave = roles[normalizar(rol)]
+    return clave ? t(`roles.${clave}`) : rol
+}
+
+export function traducirDescripcion(t, programa) {
+    if (!programa?.descripcion) return ''
+    return t(`descripciones.${programa.slug}`, { defaultValue: programa.descripcion })
+}

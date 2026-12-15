@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import programasGaleria from '../../data/programasGaleria'
 import rutaAsset from '../../utils/rutaAsset'
+import { traducirDia, traducirHorario } from '../../utils/traduccionesProgramas'
 import './GaleriaProgramas.css'
+import { useTranslation } from "react-i18next";
 
 function GaleriaProgramas() {
+    const { t } = useTranslation();
     return (
         <section className="galeria-programas">
             <picture className="galeria-programas__fondo">
@@ -19,7 +22,7 @@ function GaleriaProgramas() {
                 />
                 <img
                     src={rutaAsset('img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp')}
-                    alt="Fondo principal de la pagina de inicio de Luzu TV"
+                    alt={t('galeria.fondo')}
                 />
             </picture>
 
@@ -37,11 +40,11 @@ function GaleriaProgramas() {
                             <div className="galeria-programas__superpuesta">
                                 <p className="galeria-programas__texto">
                                     {programa.etiqueta ? (
-                                        <span>{programa.etiqueta}</span>
+                                        <span>{t('comun.onDemand')}</span>
                                     ) : (
                                         <>
-                                            <span>{programa.dia}</span>
-                                            <span>{programa.horario}</span>
+                                            <span>{traducirDia(t, programa.dia)}</span>
+                                            <span>{traducirHorario(t, programa.horario)}</span>
                                         </>
                                     )}
                                 </p>
@@ -53,7 +56,7 @@ function GaleriaProgramas() {
                                         '--derecha-elenco': programa.derechaElenco,
                                     }}
                                     src={programa.elenco}
-                                    alt={`Elenco de ${programa.nombre}`}
+                                    alt={t('galeria.elenco', { programa: programa.nombre })}
                                     loading="lazy"
                                 />
                             </div>

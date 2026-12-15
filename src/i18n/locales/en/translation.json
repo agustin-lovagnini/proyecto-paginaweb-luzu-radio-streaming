@@ -1,0 +1,88 @@
+{
+  "saludo": "Hello",
+  "idiomas": {
+    "selector": "Language",
+    "es": "Spanish",
+    "en": "English",
+    "pt": "Portuguese"
+  },
+  "comun": {
+    "vivo": "Live",
+    "enVivo": "LIVE",
+    "onDemand": "ON DEMAND",
+    "redesSociales": "Social media",
+    "logoLuzu": "Luzu TV logo",
+    "tienda": "Luzu TV store",
+    "verEnVivo": "Watch Luzu live",
+    "abrirMenu": "Open menu",
+    "cerrarMenu": "Close menu"
+  },
+  "resumido": { "titulo": "ALL THE NEWS SUMMED UP IN ONE PLACE" },
+  "streaming": {
+    "fondo": "Background for the Luzu TV live streaming section",
+    "titulo": "Luzu TV live stream"
+  },
+  "galeria": {
+    "fondo": "Main background of the Luzu TV home page",
+    "elenco": "Cast of {{programa}}"
+  },
+  "programacion": {
+    "descripcion": "Show days and times",
+    "lunesAViernes": "Monday to Friday",
+    "lunesYMiercoles": "Monday and Wednesday",
+    "martes": "Tuesday",
+    "jueves": "Thursday",
+    "sabado": "Saturday",
+    "horario": "{{inicio}} to {{fin}}"
+  },
+  "roles": {
+    "conductor": "Host",
+    "conductora": "Host",
+    "panelista": "Panelist",
+    "humorista": "Comedian",
+    "humor": "Comedy"
+  },
+  "detalle": {
+    "noEncontrado": "Show not found",
+    "volver": "Go back to the previous page",
+    "redes": "{{programa}} social media",
+    "logo": "{{programa}} logo",
+    "equipo": "The team",
+    "nombreApellido": "First Last",
+    "proximos": "Upcoming shows",
+    "recientes": "Recent",
+    "notaReciente": "Recent article about the show",
+    "otraCharla": "Another featured conversation",
+    "descripcionPredeterminada": "Start your day with humor, current affairs and a great team. Breaking the routine bright and early."
+  },
+  "footer": {
+    "redes": "Luzu TV social media",
+    "derechos": "© {{anio}} LuzuTv. All rights reserved.",
+    "aviso": "This website was created exclusively for development and educational purposes. It is non-profit and does not use information for other purposes."
+  },
+  "categorias": {
+    "humorEntretenimiento": "Comedy and entertainment",
+    "musicaEntrevistas": "Music and interviews",
+    "humorSketches": "Comedy and sketches",
+    "infantil": "Children's entertainment"
+  },
+  "descripciones": {
+    "luzu-activa": "A quick start to the day with energy and humor, accompanied by Lucas Ortega.",
+    "fm": "Your first morning companion: music, conversation and rhythm to start the day with Cris Vanadía.",
+    "antes-que-nadie": "Humor, current affairs and a team to break the early morning routine with El Trinche, Mica Vázquez, Diego Leuco and Yoyi.",
+    "nadie-dice-nada": "A Luzu classic with conversations, games, humor and shared moments with Martín Garabal, Santi Talledo, Nicolás Occhiato, Ángela Torres, Marcos Giles, Flor Jazmín Peña and Romina Giardina.",
+    "el-show-del-verano": "A fresh summer magazine show with entertainment, guests and a seasonal atmosphere, with Marley and Florencia Peña.",
+    "patria-y-familia": "A lively and entertaining discussion of current affairs, social media, stories and everyday life with Anita, Daniela Celis, Cami Mayan, Fede Popgold, Juli and Lucas Spadafora.",
+    "se-fue-larga": "The afternoon stretches on with conversation, humor, current affairs and a team that always finds something to talk about: Ferbo, Teo, Domi, Sofía, Lucas and La Chilena.",
+    "fm-al-atardecer": "A musical end to the day with easygoing company, good vibes and a sunset mood with Cris Vanadía.",
+    "la-novela": "Stories, characters and conversations with a fictional touch draw you into each episode with La Castro, Carina Zampini, Agus Battioni and Gaby Schultz.",
+    "los-del-fondo": "A relaxed space to chat, laugh and look at current affairs from another perspective with Pollo Álvarez and José Zapiola.",
+    "los-no-talentos": "A comedy show full of ideas where talent appears when no one expects it, with Tati, Santino Marziotta, El Pulpo and Agustina Gurisa.",
+    "un-sabado-mejor": "The ideal Saturday companion: relaxed conversation, humor and energy to start the weekend with Tati and Pollo Álvarez.",
+    "plp": "A discussion full of personality, humor and current affairs to keep the weekend conversation going with La Joaqui, Anita and Flor Jazmín.",
+    "algo-de-musica": "A place to listen, discover and talk about music from a fresh, approachable perspective with Karina La princesita.",
+    "edicion-especial": "An on-demand format for interviews, conversations and content designed as special episodes with Martín Garabal.",
+    "flasheando-secuencia": "Humor, wild ideas and unexpected sequences in a show to watch whenever you want with Nachito Saralegui and Fran Gómez.",
+    "luzu-kids": "Content for children and families with Luzu energy, games and moments to share with Nicolás Occhiato."
+  }
+}

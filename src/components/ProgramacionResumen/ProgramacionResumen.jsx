@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { traducirDia, traducirHorario, traducirDescripcion } from '../../utils/traduccionesProgramas'
 import programacionResumen from '../../data/programacionResumen'
 import programasGaleria from '../../data/programasGaleria'
 import './ProgramacionResumen.css'
@@ -43,19 +45,20 @@ const obtenerDetalle = (programaResumen) => {
 }
 
 function ProgramacionResumen() {
+    const { t } = useTranslation()
     const programas = programacionResumen.map((programa) => ({
         ...programa,
         detalle: obtenerDetalle(programa),
     }))
 
     return (
-        <section className="programacion-resumen" aria-label="Dias y horarios de programas">
+        <section className="programacion-resumen" aria-label={t('programacion.descripcion')}>
             <div className="programacion-resumen__contenido">
                 <ul className="programacion-resumen__lista">
                     {programas.map((programa) => {
                         const detalle = programa.detalle
                         const elenco = detalle?.equipo?.map((integrante) => integrante.nombre).join(', ')
-                        const horario = programa.tipo || `${programa.dia} · ${programa.horario}`
+                        const horario = programa.tipo ? t('comun.onDemand') : `${traducirDia(t, programa.dia)} · ${traducirHorario(t, programa.horario)}`
 
                         const colorPrograma = coloresProgramas[normalizarNombre(programa.nombre)] || '#ff756b'
 
@@ -98,15 +101,15 @@ function ProgramacionResumen() {
                                         <span className="programacion-resumen__meta">
                                             {programa.tipo ? (
                                                 <strong className="programacion-resumen__on-demand">
-                                                    {programa.tipo}
+                                                    {t('comun.onDemand')}
                                                 </strong>
                                             ) : (
                                                 <>
                                                     <span className="programacion-resumen__dia">
-                                                        {programa.dia}
+                                                        {traducirDia(t, programa.dia)}
                                                     </span>
                                                     <strong className="programacion-resumen__horario">
-                                                        {programa.horario}
+                                                        {traducirHorario(t, programa.horario)}
                                                     </strong>
                                                 </>
                                             )}
@@ -117,7 +120,7 @@ function ProgramacionResumen() {
                                                 {elenco}
                                             </strong>
                                             <span className="programacion-resumen__descripcion">
-                                                {detalle?.descripcion}
+                                                {traducirDescripcion(t, detalle)}
                                             </span>
                                         </span>
                                     </span>
