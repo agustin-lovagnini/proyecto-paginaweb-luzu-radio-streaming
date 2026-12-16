@@ -102,11 +102,11 @@ const programas = [
         integrantes: [ "pollo-alvarez", "mica-vazquez" ],
         integrantesPendientes: false,
         imagenes: {
-            logo: null,
-            banner: null,
-            elenco: null,
-            heroDesktop: null,
-            heroMobile: null,
+            logo: "v2/programas/un-mediodia-mejor/logo-un-mediodia-mejor-v2.webp",
+            banner: "v2/programas/un-mediodia-mejor/banner-un-mediodia-mejor-v2.webp",
+            elenco: "v2/programas/un-mediodia-mejor/elenco-un-mediodia-mejor-v2.webp",
+            heroDesktop: "v2/programas/un-mediodia-mejor/hero-desktop-un-mediodia-mejor-v2.webp",
+            heroMobile: "v2/programas/un-mediodia-mejor/hero-mobile-un-mediodia-mejor-v2.webp",
         },
     },
     {
@@ -119,7 +119,7 @@ const programas = [
         fin: "15:30",
         instagram: "https://www.instagram.com/patriayfamilia_/",
         integrantes: ["fede-popgold", "anita-esposito", "lucas-spadafora", "camila-mayan", "julieta-castro", "daniela-celis", "agustin-rodriguez"],
-        integrantesPendientes: true,
+        integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/patria-y-familia/logo-patria-y-familia-v2.webp",
             banner: "v2/programas/patria-y-familia/banner-patria-y-familia-v2.webp",
@@ -176,7 +176,7 @@ const programas = [
         fin: "20:00",
         instagram: "https://www.instagram.com/lanovela__/",
         integrantes: ["carina-zampini", "diego-castro", "gabriel-schultz", "agustin-battioni"],
-        integrantesPendientes: true,
+        integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/la-novela/logo-la-novela-v2.webp",
             banner: "v2/programas/la-novela/banner-la-novela-v2.webp",
@@ -214,7 +214,7 @@ const programas = [
         fin: "19:30",
         instagram: "https://www.instagram.com/losnotalentos/",
         integrantes: ["tati-roust", "santino-marziotta", "ignacio-diaz", "luana-annichini"],
-        integrantesPendientes: true,
+        integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/los-no-talentos/logo-los-no-talentos-v2.webp",
             banner: "v2/programas/los-no-talentos/banner-los-no-talentos-v2.webp",
@@ -275,9 +275,9 @@ const programas = [
         imagenes: {
             logo: "v2/programas/tarde-de-amigos/logo-tarde-de-amigos-v2.webp",
             banner: "v2/programas/tarde-de-amigos/banner-tarde-de-amigos-v2.webp",
-            elenco: null,
-            heroDesktop: null,
-            heroMobile: null,
+            elenco: "v2/programas/tarde-de-amigos/elenco-tarde-de-amigos-v2.png",
+            heroDesktop: "v2/programas/tarde-de-amigos/hero-desktop-tarde-de-amigos-v2.webp",
+            heroMobile: "v2/programas/tarde-de-amigos/hero-mobile-tarde-de-amigos-v2.webp",
         },
     },
     {
@@ -322,7 +322,7 @@ const programas = [
         categoria: "Humor y sketches",
         instagram: "https://www.instagram.com/edicionespecial__/",
         integrantes: ["martin-garabal"],
-        integrantesPendientes: true,
+        integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/edicion-especial/logo-edicion-especial-v2.webp",
             banner: "v2/programas/edicion-especial/banner-edicion-especial-v2.webp",

@@ -1,9 +1,13 @@
 const dias = {
     'lunes a viernes': 'lunesAViernes',
     'lunes y miercoles': 'lunesYMiercoles',
+    lunes: 'lunes',
     martes: 'martes',
+    miercoles: 'miercoles',
     jueves: 'jueves',
+    viernes: 'viernes',
     sabado: 'sabado',
+    domingo: 'domingo',
 }
 
 const roles = {

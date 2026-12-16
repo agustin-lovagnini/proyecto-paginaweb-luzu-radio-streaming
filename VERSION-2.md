@@ -4,6 +4,26 @@ Este archivo reúne las ideas, los datos proporcionados y las tareas pendientes 
 
 Usar este archivo como checklist de tareas pendientes. A medida que se completen cambios, registrarlos en `CHANGELOG.md` como historial de lo realizado; crearlo cuando se registre el primer cambio de la aplicación.
 
+## Orden de trabajo
+
+1. Conectar los datos de la versión 2 a los componentes, paso a paso.
+2. Revisar y completar la programación a partir de lo que ya funciona y de los nuevos datos.
+3. Definir la sección «Recientes» antes de trabajar con Impeccable.
+4. Revisar el rediseño y la tarjeta de detalle con Impeccable. Tener en cuenta también la adaptación de la marquesina horizontal y sus requisitos de funcionamiento y accesibilidad indicados abajo.
+5. Revisar imágenes y funcionamiento; actualizar y comprobar las traducciones si se agregan o cambian textos.
+
+### Estructura de datos acordada y transición
+
+Mantener tres fuentes según el tipo de información:
+
+- `src/data/programas-v2.js`: fuente central de datos de programas, incluidos horarios, imágenes, Instagram e IDs de integrantes, con el equipo calculado.
+- `src/data/integrantes-v2.js`: datos de cada persona, compartidos entre los programas en los que participa.
+- `src/data/redesSociales.js`: redes generales del canal usadas por los componentes; el Instagram de cada programa queda en sus datos.
+
+Los textos traducibles se mantienen en los archivos de idiomas cuando corresponda; los estilos y comportamientos visuales pertenecen a los componentes y sus CSS.
+
+Conectar primero `ProgramacionResumen` y luego la galería y el detalle, un componente a la vez. Antes de retirar `programacionResumen.js` o `programasGaleria.js`, revisar y conservar la información necesaria que aún no esté en la nueva estructura, y comprobar que ningún componente dependa de ellos. Mantener los archivos anteriores durante la transición. Continuar paso a paso: el usuario implementa y el asistente explica y revisa, salvo que el usuario solicite cambios directos.
+
 ## Criterios del proyecto
 
 - [ ] Mantener React, Vite, JavaScript y CSS común. No incorporar Next.js, TypeScript ni Tailwind.
@@ -16,8 +36,9 @@ Usar este archivo como checklist de tareas pendientes. A medida que se completen
 
 - [x] Incorporar idiomas con i18next: español, inglés y portugués, con selector y actualización del idioma del documento.
 - [x] Implementar el guardado de la preferencia de idioma para futuras visitas: los tres botones guardan la clave `idioma` en `localStorage` y la configuración la lee al iniciar, usando español si no hay una elección guardada.
-- [ ] Comprobar en el navegador que la preferencia se conserve al recargar y al volver a visitar el sitio en los tres idiomas.
-- [ ] Revisar visualmente todas las pantallas en español, inglés y portugués, incluidos los textos que forman parte de imágenes o videos.
+- [x] Comprobar en el navegador que la preferencia se conserve al recargar y al volver a visitar el sitio en los tres idiomas, según lo confirmado por el usuario.
+- [x] Revisar los idiomas existentes, según lo confirmado por el usuario.
+- [ ] Si se agregan o cambian textos, actualizar y comprobar las traducciones correspondientes en los tres idiomas, incluidos los textos nuevos en imágenes o videos cuando corresponda.
 - [ ] Preparar, revisar y aplicar el rediseño acordado con Impeccable.
 
 ## Contacto de WhatsApp
@@ -40,6 +61,8 @@ Enlaces proporcionados por el usuario para el canal:
 - [ ] Conservar siempre el aviso de derechos de LuzuTv y el aviso de desarrollo y estudio, también al rediseñar con Impeccable.
 
 ## Marquesina horizontal
+
+**Para la etapa de Impeccable:** tener presente esta adaptación al preparar y revisar el rediseño; no abordarla como una tarea separada anterior a esa etapa.
 
 - [ ] Adaptar el componente existente `src/components/MarquesinaOndemand` y su CSS, sin agregar una biblioteca de carrusel.
 - [ ] Crear una ventana con desborde oculto y una pista con dos listas idénticas, con el mismo ancho y separación.
@@ -68,24 +91,26 @@ Los datos de programas, días, horarios, integrantes y enlaces proporcionados en
 | Un Mediodía Mejor | Lunes a viernes | 12:30 | 13:30 | Pollo Álvarez y Mica Vázquez |
 | Patria y Familia | Lunes a viernes | 13:30 | 15:30 | Fede Popgold y elenco |
 | Se Fue Larga | Lunes a viernes | 15:30 | 17:30 | Ferbo, Domi Faena, Belu Negri, Lucas Lezin y Teo D'Elía |
-| FM LUZU al Atardecer | Lunes a viernes | 17:30 | 18:30 | Cris Vanadía |
+| FM LUZU (tarde) | Lunes a viernes | 17:30 | 18:30 | Cris Vanadía |
 | La Novela | Lunes y miércoles | 18:30 | 20:00 | Carina Zampini y elenco |
 | Los del Fondo | Martes | 18:30 | 20:00 | Pollo Álvarez y El Purre |
 | Los No Talentos | Jueves | 18:30 | 19:30 | Tati Roust y productores de LUZU |
 | Un Sábado Mejor | Sábado | 09:00 | 11:00 | Pollo Álvarez y Tati Roust |
 | PLP | Sábado | 11:00 | 13:00 | Flor Jazmín Peña, La Joaqui y Anita Espósito |
-| Tarde de Amigos | Sábado | 13:00 | 14:00 | Luana Annichini (La Gurisa), Evitta Luna, Teo Podolsky y Juan Cottet |
+| Tarde de Amigos | Sábado | 13:00 | 14:00 | Luana Anichini (La Gurisa), Evitta Luna, Teo Podolsky y Juan Cottet |
 
 ### On Demand: datos proporcionados
 
 | Programa | Integrantes de referencia | Categoría |
 | --- | --- | --- |
-| Flasheando Secuencia | Nachito Saralegui y Fran Gómez | Humor y entretenimiento |
+| Flasheando Secuencia | Nachito Saralegui y Fran Gomes | Humor y entretenimiento |
 | Algo de Música | Karina La Princesita | Música y entrevistas |
 | Edición Especial | Martín Garabal y elenco | Humor y sketches |
 | LUZU Kids | Nico Occhiato | Entretenimiento infantil |
 
 Los contenidos On Demand no deben depender de un horario de transmisión en vivo.
+
+El usuario confirmó como completos los integrantes cargados de Patria y Familia, La Novela, Los No Talentos y Edición Especial. También confirmó los nombres Fede Barriero, Franco Gomes, Martín Dardik y Luana Anichini Calderón, y que ambas emisiones de FM LUZU usan ese mismo nombre visible. Para las fotos individuales se utilizarán las imágenes con fondo; no se esperan versiones sin fondo.
 
 ### Información y permisos pendientes
 
@@ -120,7 +145,7 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 | LUZU Kids | https://www.instagram.com/luzu.kids/ |
 | Cuenta principal de LUZU | https://www.instagram.com/luzutv/ |
 
-- [ ] Incorporar los enlaces exactamente como fueron proporcionados a los datos de cada programa, tras la aprobación de la implementación.
+- [x] Incorporar los enlaces proporcionados a los datos v2 de cada programa; falta conectarlos y comprobarlos en las pantallas.
 - [ ] Agregar a las tarjetas un enlace accesible con ícono de Instagram que abra el perfil en otra pestaña, sin anidar enlaces.
 - [ ] Comparar especialmente los perfiles de PLP y LUZU Kids con los enlaces distintos que figuran en los datos actuales.
 
@@ -130,6 +155,9 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 - [x] Reemplazar los objetos de integrantes repetidos dentro de los 18 programas por listas de IDs presentes en `integrantes-v2.js`.
 - [x] Implementar `obtenerIntegrante(id)` con `.find()` y `obtenerEquipo(programa)` con `.map()` para recuperar los datos completos de cada persona.
 - [x] Preparar la exportación de programas con sus propiedades originales y una propiedad `equipo` calculada a partir de sus IDs.
+- [x] Conectar `ProgramacionResumen` a los datos v2 y adaptar integrantes, imágenes, días, horarios, descripciones y colores por slug.
+- [ ] Comprobar en navegador los 18 paneles del resumen, los tres idiomas, las imágenes ausentes y el diseño responsive.
+- [ ] Conectar la galería y el detalle a los datos v2 y comprobar sus enlaces, incluidos los slug nuevos.
 - [ ] Centralizar los datos de programas para evitar duplicación entre `src/data/programacionResumen.js` y `src/data/programasGaleria.js`.
 - [ ] Reutilizar los componentes existentes y adaptar sus consultas a la fuente central.
 - [ ] Separar visualmente los programas en vivo de los contenidos On Demand.
@@ -142,9 +170,13 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 
 La implementación actual calcula el estado mediante `src/utils/estaEnVivo.js`; la sección de próximos programas del detalle necesita contemplar el día y la hora reales.
 
-### Punto de continuación — 15 de diciembre de 2026
+Ya existen días y horarios visibles, etiquetas On Demand y un cálculo con la zona horaria de Buenos Aires. Al conectar los datos v2, revisar y adaptar lo existente antes de completar lo pendiente. La tarjeta de detalle se revisará más adelante con Impeccable.
 
-Los datos de la versión 2 ya relacionan programas e integrantes por ID y preparan el equipo completo al exportarlos. Las pantallas todavía consumen `programacionResumen.js` y `programasGaleria.js`; la conexión de los componentes a los datos nuevos sigue pendiente, junto con la adaptación de imágenes, traducciones y horarios a su estructura.
+### Punto de continuación — 16 de diciembre de 2026
+
+Los datos de la versión 2 relacionan programas e integrantes por ID y preparan el equipo completo al exportarlos. `ProgramacionResumen` ya consume `programas-v2.js`, con colores por slug y textos para días individuales en los tres idiomas. Están cargadas las imágenes de Un Mediodía Mejor y Tarde de Amigos. El lint pasó; queda comprobar visualmente el resumen, incluidos los textos nuevos, las imágenes faltantes y los enlaces.
+
+La galería y la página de detalle todavía consumen datos anteriores. Seguir con la conexión de la galería y luego el detalle; algunos enlaces del resumen pueden no encontrar su página hasta adaptar el detalle. Revisar antes la información que deba conservarse, como roles y descripciones, y retirar los archivos anteriores solo después de comprobar sus usos.
 
 Se trabajó paso a paso sobre parámetros, argumentos, `return`, `.find()`, `.map()` y la exportación con `...programa`. Continuar con explicaciones y ejercicios pequeños: el usuario implementa y el asistente revisa directamente los archivos; dar soluciones completas o realizar cambios cuando el usuario lo solicite.
 

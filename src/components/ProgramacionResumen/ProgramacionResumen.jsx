@@ -1,115 +1,128 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { traducirDia, traducirHorario, traducirDescripcion } from '../../utils/traduccionesProgramas'
-import programacionResumen from '../../data/programacionResumen'
-import programasGaleria from '../../data/programasGaleria'
+import { traducirDia, traducirHorario } from '../../utils/traduccionesProgramas'
 import './ProgramacionResumen.css'
-
-const normalizarNombre = (nombre) =>
-    nombre
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-
-const aliasesProgramas = {
-    'luzu te activa': 'luzu activa',
-}
+import programasV2 from '../../data/programas-v2'
+import rutaAsset from '../../utils/rutaAsset'
 
 const coloresProgramas = {
-    'luzu te activa': '#34e0c5',
-    fm: '#ffffff',
-    'antes que nadie': '#ff6ea8',
-    'nadie dice nada': '#7a5cff',
-    'el show del verano': '#39a7ff',
-    'patria y familia': '#3756d8',
-    'se fue larga': '#8a6bff',
-    'fm al atardecer': '#ff8b27',
-    'la novela': '#e4b64c',
-    'los del fondo': '#54b56b',
-    'los no talentos': '#ff846f',
-    'un sabado mejor': '#f1c232',
+    'luzu-te-activa': '#34e0c5',
+    'fm-luzu': '#ffffff',
+    'antes-que-nadie': '#ff6ea8',
+    'nadie-dice-nada': '#7a5cff',
+    'un-mediodia-mejor': '#a497ed',
+    'patria-y-familia': '#3756d8',
+    'se-fue-larga': '#8a6bff',
+    'fm-luzu-al-atardecer': '#ff8b27',
+    'la-novela': '#e4b64c',
+    'los-del-fondo': '#54b56b',
+    'los-no-talentos': '#ff846f',
+    'un-sabado-mejor': '#f1c232',
     plp: '#ff5fc8',
-    'edicion especial': '#f2a744',
-    'algo de musica': '#5e8fff',
-    'flasheando secuencia': '#ffffff',
-    'luzu kids': '#ef4cff',
-}
-
-const obtenerDetalle = (programaResumen) => {
-    const nombreNormalizado = normalizarNombre(programaResumen.nombre)
-    const nombreBuscado = aliasesProgramas[nombreNormalizado] || nombreNormalizado
-
-    return programasGaleria.find(
-        (programaGaleria) => normalizarNombre(programaGaleria.nombre) === nombreBuscado,
-    )
+    'tarde-de-amigos': '#a6c8ed',
+    'flasheando-secuencia': '#ffffff',
+    'algo-de-musica': '#5e8fff',
+    'edicion-especial': '#f2a744',
+    'luzu-kids': '#ef4cff',
 }
 
 function ProgramacionResumen() {
     const { t } = useTranslation()
-    const programas = programacionResumen.map((programa) => ({
-        ...programa,
-        detalle: obtenerDetalle(programa),
-    }))
+    const programas = programasV2
 
     return (
         <section className="programacion-resumen" aria-label={t('programacion.descripcion')}>
             <div className="programacion-resumen__contenido">
                 <ul className="programacion-resumen__lista">
                     {programas.map((programa) => {
-                        const detalle = programa.detalle
-                        const elenco = detalle?.equipo?.map((integrante) => integrante.nombre).join(', ')
-                        const horario = programa.tipo ? t('comun.onDemand') : `${traducirDia(t, programa.dia)} · ${traducirHorario(t, programa.horario)}`
+                        const esOnDemand = programa.tipo === 'on-demand'
+                        const equipo = programa.equipo || []
+                        const elenco = equipo.map((integrante) => integrante.nombre).join(', ')
 
-                        const colorPrograma = coloresProgramas[normalizarNombre(programa.nombre)] || '#ff756b'
+                        const logo = programa.imagenes?.logo
+                            ? rutaAsset(programa.imagenes.logo)
+                            : null
+
+                        const fondo = programa.imagenes?.banner
+                            ? rutaAsset(programa.imagenes.banner)
+                            : null
+
+                        const imagenElenco = programa.imagenes?.elenco
+                            ? rutaAsset(programa.imagenes.elenco)
+                            : null
+
+                        const diasPrograma = programa.dias?.join(',') === 'lunes,martes,miercoles,jueves,viernes'
+                            ? traducirDia(t, 'lunes a viernes')
+                            : (programa.dias || []).map((dia) => traducirDia(t, dia)).join(' - ')
+
+                        const slug = programa.slug
+
+                        const horarioPrograma = programa.inicio && programa.fin
+                            ? `${programa.inicio} a ${programa.fin}`
+                            : ''
+
+                        const horario = esOnDemand ? t('comun.onDemand') : `${diasPrograma} · ${traducirHorario(t, horarioPrograma)}`
+
+                        const colorPrograma = coloresProgramas[programa.slug] || '#ff756b'
 
                         return (
                             <li
                                 className="programacion-resumen__item"
-                                key={programa.nombre}
+                                key={programa.id}
                                 style={{ '--programa-color': colorPrograma }}
                             >
                                 <Link
                                     className="programacion-resumen__link"
-                                    to={detalle?.slug ? `/programas/${detalle.slug}` : '#'}
+                                    to={slug ? `/programas/${slug}` : '#'}
                                 >
-                                    <img
-                                        className="programacion-resumen__imagen"
-                                        src={detalle?.fondo}
-                                        alt=""
-                                        aria-hidden="true"
-                                        loading="lazy"
-                                    />
+                                    {fondo && (
+                                        <img
+                                            className="programacion-resumen__imagen"
+                                            src={fondo}
+                                            alt=""
+                                            aria-hidden="true"
+                                            loading="lazy"
+                                        />
+                                    )}
 
                                     <span className="programacion-resumen__sombra" aria-hidden="true" />
 
-                                    <img
-                                        className="programacion-resumen__elenco"
-                                        src={detalle?.elenco}
-                                        alt=""
-                                        aria-hidden="true"
-                                        loading="lazy"
-                                    />
-
-                                    <span className="programacion-resumen__datos">
+                                    {imagenElenco && (
                                         <img
-                                            className="programacion-resumen__logo"
-                                            src={programa.logo}
-                                            alt={programa.nombre}
+                                            className="programacion-resumen__elenco"
+                                            src={imagenElenco}
+                                            alt=""
+                                            aria-hidden="true"
                                             loading="lazy"
                                         />
+                                    )}
+
+                                    <span className="programacion-resumen__datos">
+                                        {logo ? (
+                                            <img
+                                                className="programacion-resumen__logo"
+                                                src={logo}
+                                                alt={programa.nombre}
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <span className="programacion-resumen__logo">
+                                                {programa.nombre}
+                                            </span>
+                                        )}
 
                                         <span className="programacion-resumen__meta">
-                                            {programa.tipo ? (
+                                            {esOnDemand ? (
                                                 <strong className="programacion-resumen__on-demand">
                                                     {t('comun.onDemand')}
                                                 </strong>
                                             ) : (
                                                 <>
                                                     <span className="programacion-resumen__dia">
-                                                        {traducirDia(t, programa.dia)}
+                                                        {diasPrograma}
                                                     </span>
                                                     <strong className="programacion-resumen__horario">
-                                                        {traducirHorario(t, programa.horario)}
+                                                        {traducirHorario(t, horarioPrograma)}
                                                     </strong>
                                                 </>
                                             )}
@@ -120,7 +133,7 @@ function ProgramacionResumen() {
                                                 {elenco}
                                             </strong>
                                             <span className="programacion-resumen__descripcion">
-                                                {traducirDescripcion(t, detalle)}
+                                                {t(`descripciones.${slug}`, { defaultValue: '' })}
                                             </span>
                                         </span>
                                     </span>
