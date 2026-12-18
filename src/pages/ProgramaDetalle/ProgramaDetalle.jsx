@@ -1,90 +1,85 @@
-import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router-dom'
-import Header from '../../components/Header'
-import Footer from '../../components/Footer'
-import programasGaleria from '../../data/programasGaleria'
-import programacionResumen from '../../data/programacionResumen'
-import redesSociales from '../../data/redesSociales'
-import estaEnVivo from '../../utils/estaEnVivo'
-import { traducirDia, traducirHorario, traducirRol, traducirDescripcion } from '../../utils/traduccionesProgramas'
-import './ProgramaDetalle.css'
-
-const normalizarNombre = (nombre) =>
-    nombre
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router-dom";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import redesSociales from "../../data/redesSociales";
+import estaEnVivo from "../../utils/estaEnVivo";
+import {
+    traducirDia,
+    traducirHorario,
+    traducirRol,
+} from "../../utils/traduccionesProgramas";
+import "./ProgramaDetalle.css";
+import programasV2 from "../../data/programas-v2";
+import rutaAsset from "../../utils/rutaAsset";
 
 function ProgramaDetalle() {
-    const { t } = useTranslation()
-    const { slug } = useParams()
-    const navegar = useNavigate()
-    const [ahora, setAhora] = useState(() => new Date())
+    const { t } = useTranslation();
+    const { slug } = useParams();
+    const navegar = useNavigate();
+    const [ahora, setAhora] = useState(() => new Date());
 
-    const programa = programasGaleria.find((programa) => programa.slug === slug)
-    const equipo = programa?.equipo || [
-        { nombre: 'Nombre Apellido', rol: 'Conductor' },
-        { nombre: 'Nombre Apellido', rol: 'Panelista' },
-        { nombre: 'Nombre Apellido', rol: 'Humor' },
-    ]
+    const programa = programasV2.find((programa) => programa.slug === slug);
+    const equipo = programa?.equipo || [];
 
     useEffect(() => {
         const intervalo = window.setInterval(() => {
-            setAhora(new Date())
-        }, 60000)
+            setAhora(new Date());
+        }, 60000);
 
-        return () => window.clearInterval(intervalo)
-    }, [])
+        return () => window.clearInterval(intervalo);
+    }, []);
 
     useEffect(() => {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-    }, [slug])
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, [slug]);
 
     if (!programa) {
         return (
             <main className="programa-detalle">
-                <h1>{t('detalle.noEncontrado')}</h1>
+                <h1>{t("detalle.noEncontrado")}</h1>
             </main>
-        )
+        );
     }
 
-    const palabrasNombre = programa.nombre.split(' ')
-    const ultimaPalabraNombre = palabrasNombre.pop()
-    const inicioNombre = palabrasNombre.join(' ')
-    const nombreProgramaNormalizado = normalizarNombre(programa.nombre)
-    const programaResumen = programacionResumen.find((programaResumen) =>
-        normalizarNombre(programaResumen.nombre) === nombreProgramaNormalizado
-        || (programa.slug === 'luzu-activa' && programaResumen.nombre === 'Luzu te activa')
-    )
-    const logoPrograma = programa.logo || programaResumen?.logo
-    const rutaLogoPrograma = logoPrograma?.startsWith('/') ? logoPrograma : `/${logoPrograma}`
-    const descripcionPrograma = traducirDescripcion(t, programa) || t('detalle.descripcionPredeterminada')
+    const palabrasNombre = programa.nombre.split(" ");
+    const ultimaPalabraNombre = palabrasNombre.pop();
+    const inicioNombre = palabrasNombre.join(" ");
+    const rutaLogoPrograma = rutaAsset(programa.imagenes.logo);
+    const descripcionPrograma = t(`descripciones.${programa.slug}`, {
+        defaultValue: t("detalle.descripcionPredeterminada"),
+    });
     const redesPrograma = [
         {
-            nombre: 'Instagram',
-            url: programa.url,
-            icono: 'fa-brands fa-instagram',
-            color: '#e1306c',
+            nombre: "Instagram",
+            url: programa.instagram,
+            icono: "fa-brands fa-instagram",
+            color: "#e1306c",
         },
         {
-            ...redesSociales.find((redSocial) => redSocial.nombre === 'YouTube'),
-            color: '#ff0000',
+            ...redesSociales.find((redSocial) => redSocial.nombre === "YouTube"),
+            color: "#ff0000",
         },
         {
-            ...redesSociales.find((redSocial) => redSocial.nombre === 'Twitch'),
-            color: '#9146ff',
+            ...redesSociales.find((redSocial) => redSocial.nombre === "Twitch"),
+            color: "#9146ff",
         },
-    ].filter((redSocial) => redSocial.url)
-    const programaEstaEnVivo = estaEnVivo(programa, ahora)
-    const programasConHorario = programasGaleria.filter((programaGaleria) => programaGaleria.horario)
-    const indiceProgramaActual = programasConHorario.findIndex((programaGaleria) => programaGaleria.slug === programa.slug)
-    const proximosProgramas = indiceProgramaActual === -1
-        ? programasConHorario.slice(0, 4)
-        : [
-            ...programasConHorario.slice(indiceProgramaActual + 1),
-            ...programasConHorario.slice(0, indiceProgramaActual),
-        ].slice(0, 4)
+    ].filter((redSocial) => redSocial.url);
+    const programaEstaEnVivo = estaEnVivo(programa, ahora);
+    const programasConHorario = programasV2.filter(
+        (programa) => programa.tipo === "en-vivo",
+    );
+    const indiceProgramaActual = programasConHorario.findIndex(
+        (programaGaleria) => programaGaleria.slug === programa.slug,
+    );
+    const proximosProgramas =
+        indiceProgramaActual === -1
+            ? programasConHorario.slice(0, 4)
+            : [
+                ...programasConHorario.slice(indiceProgramaActual + 1),
+                ...programasConHorario.slice(0, indiceProgramaActual),
+            ].slice(0, 4);
 
     return (
         <>
@@ -94,7 +89,7 @@ function ProgramaDetalle() {
                 <button
                     type="button"
                     className="programa-detalle__boton-volver"
-                    aria-label={t('detalle.volver')}
+                    aria-label={t("detalle.volver")}
                     onClick={() => navegar(-1)}
                 >
                     <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -103,15 +98,14 @@ function ProgramaDetalle() {
                 <section
                     className="programa-detalle__hero"
                     style={{
-                        '--hero-imagen': programa.heroDetalle ? `url(${programa.heroDetalle})` : 'none',
-                        '--hero-imagen-mobile': programa.heroDetalleMobile
-                            ? `url(${programa.heroDetalleMobile})`
-                            : programa.heroDetalle
-                                ? `url(${programa.heroDetalle})`
-                                : 'none',
+                        "--hero-imagen": `url(${rutaAsset(programa.imagenes.heroDesktop)})`,
+                        "--hero-imagen-mobile": `url(${rutaAsset(programa.imagenes.heroMobile)})`,
                     }}
                 >
-                    <div className="programa-detalle__hero-imagen" aria-hidden="true"></div>
+                    <div
+                        className="programa-detalle__hero-imagen"
+                        aria-hidden="true"
+                    ></div>
 
                     {rutaLogoPrograma && (
                         <img
@@ -124,24 +118,37 @@ function ProgramaDetalle() {
 
                     <div className="programa-detalle__contenido">
                         {programaEstaEnVivo && (
-                            <p className="programa-detalle__estado">{t('comun.vivo')}</p>
+                            <p className="programa-detalle__estado">{t("comun.vivo")}</p>
                         )}
 
                         <h1>
-                            {inicioNombre && <span className="programa-detalle__titulo-linea">{inicioNombre}</span>}
+                            {inicioNombre && (
+                                <span className="programa-detalle__titulo-linea">
+                                    {inicioNombre}
+                                </span>
+                            )}
                             <span className="programa-detalle__titulo-linea programa-detalle__titulo-linea--destacada">
                                 {ultimaPalabraNombre}
                             </span>
                         </h1>
 
                         <p className="programa-detalle__horario-hero">
-                            {programa.horario ? (
+                            {programa.tipo === "en-vivo" ? (
                                 <>
-                                    <span>{traducirDia(t, programa.dia)}</span>
-                                    <span>{traducirHorario(t, programa.horario)}</span>
+                                    <span>
+                                        {programa.dias.join(",") ===
+                                            "lunes,martes,miercoles,jueves,viernes"
+                                            ? traducirDia(t, "lunes a viernes")
+                                            : programa.dias
+                                                .map((dia) => traducirDia(t, dia))
+                                                .join(" - ")}
+                                    </span>
+                                    <span>
+                                        {traducirHorario(t, `${programa.inicio} a ${programa.fin}`)}
+                                    </span>
                                 </>
                             ) : (
-                                t('comun.onDemand')
+                                t("comun.onDemand")
                             )}
                         </p>
 
@@ -149,7 +156,10 @@ function ProgramaDetalle() {
                             {descripcionPrograma}
                         </p>
 
-                        <nav className="programa-detalle__redes" aria-label={t('detalle.redes', { programa: programa.nombre })}>
+                        <nav
+                            className="programa-detalle__redes"
+                            aria-label={t("detalle.redes", { programa: programa.nombre })}
+                        >
                             {redesPrograma.map((redSocial) => (
                                 <a
                                     href={redSocial.url}
@@ -157,7 +167,7 @@ function ProgramaDetalle() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={redSocial.nombre}
-                                    style={{ '--color-red-programa': redSocial.color }}
+                                    style={{ "--color-red-programa": redSocial.color }}
                                 >
                                     <i className={redSocial.icono} aria-hidden="true"></i>
                                 </a>
@@ -168,7 +178,7 @@ function ProgramaDetalle() {
                             <img
                                 className="programa-detalle__logo programa-detalle__logo--mobile"
                                 src={rutaLogoPrograma}
-                                alt={t('detalle.logo', { programa: programa.nombre })}
+                                alt={t("detalle.logo", { programa: programa.nombre })}
                             />
                         )}
                     </div>
@@ -177,37 +187,55 @@ function ProgramaDetalle() {
                 <section className="programa-detalle__cuerpo">
                     <div className="programa-detalle__principal">
                         <div className="programa-detalle__equipo">
-                            <h2>{t('detalle.equipo')}</h2>
+                            <h2>{t("detalle.equipo")}</h2>
 
                             <div className="programa-detalle__integrantes">
                                 {equipo.map((integrante) => (
-                                    <article className="programa-detalle__integrante" key={`${programa.slug}-${integrante.nombre}`}>
-                                        {integrante.foto ? (
+                                    <article
+                                        className="programa-detalle__integrante"
+                                        key={integrante.id}
+                                    >
+                                        {integrante.fotos?.conFondo ? (
                                             <img
                                                 className="programa-detalle__avatar"
-                                                src={integrante.foto}
+                                                src={rutaAsset(integrante.fotos.conFondo)}
                                                 alt={integrante.nombre}
                                                 loading="lazy"
                                             />
                                         ) : (
                                             <div className="programa-detalle__avatar"></div>
                                         )}
-                                        <h3>{integrante.nombre === 'Nombre Apellido' ? t('detalle.nombreApellido') : integrante.nombre}</h3>
-                                        <p>{traducirRol(t, integrante.rol)}</p>
+
+                                        <h3>{integrante.nombre}</h3>
+
+                                        {integrante.rol && <p>{traducirRol(t, integrante.rol)}</p>}
                                     </article>
                                 ))}
                             </div>
                         </div>
 
-                        <section className="programa-detalle__proximos" aria-labelledby="programa-detalle-proximos">
-                            <h2 id="programa-detalle-proximos">{t('detalle.proximos')}</h2>
+                        <section
+                            className="programa-detalle__proximos"
+                            aria-labelledby="programa-detalle-proximos"
+                        >
+                            <h2 id="programa-detalle-proximos">{t("detalle.proximos")}</h2>
 
                             <div className="programa-detalle__proximos-lista">
                                 {proximosProgramas.map((proximoPrograma) => (
-                                    <article className="programa-detalle__proximo" key={proximoPrograma.slug}>
-                                        <span>{traducirHorario(t, proximoPrograma.horario)}</span>
+                                    <article
+                                        className="programa-detalle__proximo"
+                                        key={proximoPrograma.slug}
+                                    >
+                                        <span>
+                                            {traducirHorario(
+                                                t,
+                                                `${proximoPrograma.inicio} a ${proximoPrograma.fin}`,
+                                            )}
+                                        </span>
                                         <strong>{proximoPrograma.nombre}</strong>
-                                        <p>{traducirDescripcion(t, proximoPrograma)}</p>
+                                        <p>
+                                            {t(`descripciones.${proximoPrograma.slug}`, {defaultValue: "",})}
+                                        </p>
                                     </article>
                                 ))}
                             </div>
@@ -215,16 +243,16 @@ function ProgramaDetalle() {
                     </div>
 
                     <aside className="programa-detalle__recientes">
-                        <h2>{t('detalle.recientes')}</h2>
+                        <h2>{t("detalle.recientes")}</h2>
 
                         <article className="programa-detalle__reciente">
                             <div className="programa-detalle__reciente-imagen"></div>
-                            <h3>{t('detalle.notaReciente')}</h3>
+                            <h3>{t("detalle.notaReciente")}</h3>
                         </article>
 
                         <article className="programa-detalle__reciente">
                             <div className="programa-detalle__reciente-imagen"></div>
-                            <h3>{t('detalle.otraCharla')}</h3>
+                            <h3>{t("detalle.otraCharla")}</h3>
                         </article>
                     </aside>
                 </section>
@@ -232,7 +260,7 @@ function ProgramaDetalle() {
 
             <Footer />
         </>
-    )
+    );
 }
 
-export default ProgramaDetalle
+export default ProgramaDetalle;

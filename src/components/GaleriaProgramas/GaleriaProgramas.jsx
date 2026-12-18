@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom'
-import programasGaleria from '../../data/programasGaleria'
-import rutaAsset from '../../utils/rutaAsset'
-import { traducirDia, traducirHorario } from '../../utils/traduccionesProgramas'
-import './GaleriaProgramas.css'
+import { Link } from "react-router-dom";
+import programasV2 from "../../data/programas-v2";
+import rutaAsset from "../../utils/rutaAsset";
+import {
+    traducirDia,
+    traducirHorario,
+} from "../../utils/traduccionesProgramas";
+import "./GaleriaProgramas.css";
 import { useTranslation } from "react-i18next";
 
 function GaleriaProgramas() {
@@ -12,51 +15,57 @@ function GaleriaProgramas() {
             <picture className="galeria-programas__fondo">
                 <source
                     media="(min-width: 1920px)"
-                    srcSet={rutaAsset('img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop-2560×1440.webp')}
+                    srcSet={rutaAsset(
+                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop-2560×1440.webp",
+                    )}
                     type="image/webp"
                 />
                 <source
                     media="(min-width: 1025px)"
-                    srcSet={rutaAsset('img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp')}
+                    srcSet={rutaAsset(
+                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp",
+                    )}
                     type="image/webp"
                 />
                 <img
-                    src={rutaAsset('img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp')}
-                    alt={t('galeria.fondo')}
+                    src={rutaAsset(
+                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp",
+                    )}
+                    alt={t("galeria.fondo")}
                 />
             </picture>
 
             <div className="galeria-programas__lista">
-                {programasGaleria.map((programa) => (
-                    <article className="galeria-programas__programa" key={programa.nombre}>
+                {programasV2.map((programa) => (
+                    <article className="galeria-programas__programa" key={programa.id}>
                         <Link to={`/programas/${programa.slug}`}>
                             <img
                                 className="galeria-programas__imagen"
-                                src={programa.fondo}
+                                src={rutaAsset(programa.imagenes.banner)}
                                 alt={programa.nombre}
                                 loading="lazy"
                             />
 
                             <div className="galeria-programas__superpuesta">
                                 <p className="galeria-programas__texto">
-                                    {programa.etiqueta ? (
-                                        <span>{t('comun.onDemand')}</span>
+                                    {programa.tipo === "on-demand" ? (
+                                        <span>{t("comun.onDemand")}</span>
                                     ) : (
                                         <>
-                                            <span>{traducirDia(t, programa.dia)}</span>
-                                            <span>{traducirHorario(t, programa.horario)}</span>
+                                            <span>
+                                                {programa.dias.join(',') === 'lunes,martes,miercoles,jueves,viernes'
+                                                    ? traducirDia(t, 'lunes a viernes')
+                                                    : programa.dias.map((dia) => traducirDia(t, dia)).join(' - ')}
+                                            </span>
+                                            <span>{traducirHorario(t, `${programa.inicio} a ${programa.fin}`,)}</span>
                                         </>
                                     )}
                                 </p>
 
                                 <img
                                     className="galeria-programas__elenco"
-                                    style={{
-                                        '--ancho-elenco': programa.anchoElenco,
-                                        '--derecha-elenco': programa.derechaElenco,
-                                    }}
-                                    src={programa.elenco}
-                                    alt={t('galeria.elenco', { programa: programa.nombre })}
+                                    src={rutaAsset(programa.imagenes.elenco)}
+                                    alt={t("galeria.elenco", { programa: programa.nombre })}
                                     loading="lazy"
                                 />
                             </div>
@@ -65,7 +74,7 @@ function GaleriaProgramas() {
                 ))}
             </div>
         </section>
-    )
+    );
 }
 
-export default GaleriaProgramas
+export default GaleriaProgramas;

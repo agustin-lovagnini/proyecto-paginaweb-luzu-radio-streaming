@@ -157,7 +157,8 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 - [x] Preparar la exportación de programas con sus propiedades originales y una propiedad `equipo` calculada a partir de sus IDs.
 - [x] Conectar `ProgramacionResumen` a los datos v2 y adaptar integrantes, imágenes, días, horarios, descripciones y colores por slug.
 - [ ] Comprobar en navegador los 18 paneles del resumen, los tres idiomas, las imágenes ausentes y el diseño responsive.
-- [ ] Conectar la galería y el detalle a los datos v2 y comprobar sus enlaces, incluidos los slug nuevos.
+- [x] Conectar la galería y el detalle a los datos v2 (18 de diciembre de 2026).
+- [ ] Comprobar en navegador sus enlaces, incluidos los slug nuevos, los tres idiomas, imágenes y diseño responsive.
 - [ ] Centralizar los datos de programas para evitar duplicación entre `src/data/programacionResumen.js` y `src/data/programasGaleria.js`.
 - [ ] Reutilizar los componentes existentes y adaptar sus consultas a la fuente central.
 - [ ] Separar visualmente los programas en vivo de los contenidos On Demand.
@@ -172,11 +173,19 @@ La implementación actual calcula el estado mediante `src/utils/estaEnVivo.js`; 
 
 Ya existen días y horarios visibles, etiquetas On Demand y un cálculo con la zona horaria de Buenos Aires. Al conectar los datos v2, revisar y adaptar lo existente antes de completar lo pendiente. La tarjeta de detalle se revisará más adelante con Impeccable.
 
-### Punto de continuación — 16 de diciembre de 2026
+### Punto de continuación — 18 de diciembre de 2026
 
 Los datos de la versión 2 relacionan programas e integrantes por ID y preparan el equipo completo al exportarlos. `ProgramacionResumen` ya consume `programas-v2.js`, con colores por slug y textos para días individuales en los tres idiomas. Están cargadas las imágenes de Un Mediodía Mejor y Tarde de Amigos. El lint pasó; queda comprobar visualmente el resumen, incluidos los textos nuevos, las imágenes faltantes y los enlaces.
 
-La galería y la página de detalle todavía consumen datos anteriores. Seguir con la conexión de la galería y luego el detalle; algunos enlaces del resumen pueden no encontrar su página hasta adaptar el detalle. Revisar antes la información que deba conservarse, como roles y descripciones, y retirar los archivos anteriores solo después de comprobar sus usos.
+La galería y la página de detalle ya consumen `programas-v2.js`. Se adaptaron imágenes mediante `rutaAsset`, días, horas, etiquetas On Demand, Instagram y descripciones traducidas. El detalle usa el equipo calculado, fotos con fondo e IDs de integrantes; ya no muestra personas de ejemplo. Los roles solo se muestran si existen, pero aún falta recuperar los roles de los datos anteriores y definirlos por participación en cada programa. Conservar los archivos antiguos como referencia hasta revisar la información y sus usos.
+
+El usuario confirmó que se acomodó la visualización de las dos emisiones de FM LUZU tras la recarga. Ambas comparten conductor y nombre, con distintos horarios y recursos gráficos. Queda la revisión visual completa de la galería y el detalle en celular, escritorio y los tres idiomas.
+
+`estaEnVivo.js` ya utiliza `dias`, `inicio` y `fin`, con horas separadas por dos puntos y zona horaria argentina. Se retiraron `DIAS_SEMANA`, `parsearDias()` y `parsearRangoHorario()`. Pasaron seis comprobaciones con fechas concretas y el lint final. El build pasó durante la migración de la galería; repetirlo después de completar el detalle. El cálculo actual está comprobado para las emisiones diurnas cargadas; si se incorporan emisiones que crucen medianoche, revisar también el día de inicio.
+
+**Retomar exactamente aquí:** cambiar la etiqueta del detalle de «Vivo» a «En horario», agregando una clave nueva y su traducción en español, inglés y portugués, porque el horario no confirma una transmisión activa. Todavía no se hizo ese cambio. Después corregir «Próximos programas» para usar el día y la hora reales de Argentina, contemplar días sin programación y mostrar el próximo horario. Actualmente filtra programas en vivo de v2, pero los selecciona por posición en la lista respecto del programa abierto.
+
+Siguen pendientes definir «Recientes» (continúa con ejemplos), recuperar roles, revisar enlaces de Instagram en tarjetas y realizar el rediseño con Impeccable, incluida la marquesina y su accesibilidad. No se hicieron commits, push ni despliegues en esta sesión.
 
 Se trabajó paso a paso sobre parámetros, argumentos, `return`, `.find()`, `.map()` y la exportación con `...programa`. Continuar con explicaciones y ejercicios pequeños: el usuario implementa y el asistente revisa directamente los archivos; dar soluciones completas o realizar cambios cuando el usuario lo solicite.
 
