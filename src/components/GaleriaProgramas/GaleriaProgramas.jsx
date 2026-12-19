@@ -10,6 +10,8 @@ import { useTranslation } from "react-i18next";
 
 function GaleriaProgramas() {
     const { t } = useTranslation();
+
+    
     return (
         <section className="galeria-programas">
             <picture className="galeria-programas__fondo">

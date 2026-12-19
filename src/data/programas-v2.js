@@ -8,7 +8,10 @@ const obtenerIntegrante = (id) => {
 
 const obtenerEquipo = (programa) => {
     return programa.integrantes.map((id) => {
-        return obtenerIntegrante(id);
+        return {
+            ...obtenerIntegrante(id),
+            rol: programa.rolesPorIntegrante?.[id],
+        }
     })
 }
 
@@ -24,6 +27,9 @@ const programas = [
         fin: "07:00",
         instagram: "https://www.instagram.com/luzuteactiva/",
         integrantes: ["lucas-ortega"],
+        rolesPorIntegrante: {
+            "lucas-ortega": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/luzu-te-activa/logo-luzu-te-activa-v2.webp",
@@ -43,6 +49,9 @@ const programas = [
         fin: "08:00",
         instagram: "https://www.instagram.com/fmluzu_/",
         integrantes: ["cris-vanadia"],
+        rolesPorIntegrante: {
+            "cris-vanadia": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/fm-luzu/logo-fm-luzu-v2.webp",
@@ -62,6 +71,12 @@ const programas = [
         fin: "10:00",
         instagram: "https://www.instagram.com/antesquenadie__/",
         integrantes: ["diego-leuco", "el-trinche", "yoyi-francella", "mica-vazquez"],
+        rolesPorIntegrante: {
+            "diego-leuco": "Conductor",
+            "el-trinche": "Panelista",
+            "yoyi-francella": "Panelista",
+            "mica-vazquez": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/antes-que-nadie/logo-antes-que-nadie-v2.webp",
@@ -81,6 +96,15 @@ const programas = [
         fin: "12:30",
         instagram: "https://www.instagram.com/nadiedicenada/",
         integrantes: ["nico-occhiato", "flor-jazmin-pena", "momi-giardina", "santi-talledo", "martin-garabal", "angela-torres", "marcos-giles"],
+        rolesPorIntegrante: {
+            "nico-occhiato": "Conductor",
+            "flor-jazmin-pena": "Panelista",
+            "momi-giardina": "Panelista",
+            "santi-talledo": "Panelista",
+            "martin-garabal": "Panelista",
+            "angela-torres": "Panelista",
+            "marcos-giles": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/nadie-dice-nada/logo-nadie-dice-nada-v2.webp",
@@ -100,6 +124,10 @@ const programas = [
         fin: "13:30",
         instagram: "https://www.instagram.com/unmediodiamejor/",
         integrantes: [ "pollo-alvarez", "mica-vazquez" ],
+        rolesPorIntegrante: {
+            "pollo-alvarez": "Conductor",
+            "mica-vazquez": "Conductora",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/un-mediodia-mejor/logo-un-mediodia-mejor-v2.webp",
@@ -119,6 +147,15 @@ const programas = [
         fin: "15:30",
         instagram: "https://www.instagram.com/patriayfamilia_/",
         integrantes: ["fede-popgold", "anita-esposito", "lucas-spadafora", "camila-mayan", "julieta-castro", "daniela-celis", "agustin-rodriguez"],
+        rolesPorIntegrante: {
+            "fede-popgold": "Conductor",
+            "anita-esposito": "Panelista",
+            "lucas-spadafora": "Panelista",
+            "camila-mayan": "Panelista",
+            "julieta-castro": "Panelista",
+            "daniela-celis": "Panelista",
+            "agustin-rodriguez": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/patria-y-familia/logo-patria-y-familia-v2.webp",
@@ -138,6 +175,13 @@ const programas = [
         fin: "17:30",
         instagram: "https://www.instagram.com/sefuelarga/",
         integrantes: ["ferbo", "domi-faena", "belen-negri", "lucas-lezin", "teo-delia"],
+        rolesPorIntegrante: {
+            "ferbo": "Conductor",
+            "domi-faena": "Panelista",
+            "belen-negri": "Panelista",
+            "lucas-lezin": "Panelista",
+            "teo-delia": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/se-fue-larga/logo-se-fue-larga-v2.webp",
@@ -157,6 +201,9 @@ const programas = [
         fin: "18:30",
         instagram: "https://www.instagram.com/fmluzu_/",
         integrantes: ["cris-vanadia"],
+        rolesPorIntegrante: {
+            "cris-vanadia": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/fm-luzu-al-atardecer/logo-fm-luzu-al-atardecer-v2.webp",
@@ -176,6 +223,12 @@ const programas = [
         fin: "20:00",
         instagram: "https://www.instagram.com/lanovela__/",
         integrantes: ["carina-zampini", "diego-castro", "gabriel-schultz", "agustin-battioni"],
+        rolesPorIntegrante: {
+            "carina-zampini": "Conductora",
+            "diego-castro": "Panelista",
+            "gabriel-schultz": "Panelista",
+            "agustin-battioni": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/la-novela/logo-la-novela-v2.webp",
@@ -195,6 +248,10 @@ const programas = [
         fin: "20:00",
         instagram: "https://www.instagram.com/losdelfondoluzu/",
         integrantes: ["pollo-alvarez", "jose-gimenez-zapiola"],
+        rolesPorIntegrante: {
+            "pollo-alvarez": "Conductor",
+            "jose-gimenez-zapiola": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/los-del-fondo/logo-los-del-fondo-v2.webp",
@@ -214,6 +271,12 @@ const programas = [
         fin: "19:30",
         instagram: "https://www.instagram.com/losnotalentos/",
         integrantes: ["tati-roust", "santino-marziotta", "ignacio-diaz", "luana-annichini"],
+        rolesPorIntegrante: {
+            "tati-roust": "Conductora",
+            "santino-marziotta": "Panelista",
+            "ignacio-diaz": "Panelista",
+            "luana-annichini": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/los-no-talentos/logo-los-no-talentos-v2.webp",
@@ -233,6 +296,10 @@ const programas = [
         fin: "11:00",
         instagram: "https://www.instagram.com/unsabadomejor/",
         integrantes: ["pollo-alvarez", "tati-roust"],
+        rolesPorIntegrante: {
+            "pollo-alvarez": "Conductor",
+            "tati-roust": "Conductora",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/un-sabado-mejor/logo-un-sabado-mejor-v2.webp",
@@ -252,6 +319,11 @@ const programas = [
         fin: "13:00",
         instagram: "https://www.instagram.com/lacmdeplp/",
         integrantes: ["flor-jazmin-pena", "anita-esposito", "la-joaqui"],
+        rolesPorIntegrante: {
+            "flor-jazmin-pena": "Conductora",
+            "anita-esposito": "Conductora",
+            "la-joaqui": "Conductora",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/plp/logo-plp-v2.webp",
@@ -271,6 +343,12 @@ const programas = [
         fin: "14:00",
         instagram: "https://www.instagram.com/tardedeamigosbot/",
         integrantes: ["luana-annichini", "evitta-luna", "teo-podolsky", "juan-cottet"],
+        rolesPorIntegrante: {
+            "luana-annichini": "Conductora",
+            "evitta-luna": "Panelista",
+            "teo-podolsky": "Panelista",
+            "juan-cottet": "Panelista",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/tarde-de-amigos/logo-tarde-de-amigos-v2.webp",
@@ -288,6 +366,10 @@ const programas = [
         categoria: "Humor y entretenimiento",
         instagram: "https://www.instagram.com/flashandosecuencia__/",
         integrantes: ["nachito-saralegui", "fran-gomez"],
+        rolesPorIntegrante: {
+            "nachito-saralegui": "Conductor",
+            "fran-gomez": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/flasheando-secuencia/logo-flasheando-secuencia-v2.webp",
@@ -305,6 +387,9 @@ const programas = [
         categoria: "Música y entrevistas",
         instagram: "https://www.instagram.com/algodemusica__/",
         integrantes: ["karina-la-princesita"],
+        rolesPorIntegrante: {
+            "karina-la-princesita": "Conductora",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/algo-de-musica/logo-algo-de-musica-v2.webp",
@@ -322,6 +407,9 @@ const programas = [
         categoria: "Humor y sketches",
         instagram: "https://www.instagram.com/edicionespecial__/",
         integrantes: ["martin-garabal"],
+        rolesPorIntegrante: {
+            "martin-garabal": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/edicion-especial/logo-edicion-especial-v2.webp",
@@ -339,6 +427,9 @@ const programas = [
         categoria: "Entretenimiento infantil",
         instagram: "https://www.instagram.com/luzu.kids/",
         integrantes: ["nico-occhiato"],
+        rolesPorIntegrante: {
+            "nico-occhiato": "Conductor",
+        },
         integrantesPendientes: false,
         imagenes: {
             logo: "v2/programas/luzu-kids/logo-luzu-kids-v2.webp",

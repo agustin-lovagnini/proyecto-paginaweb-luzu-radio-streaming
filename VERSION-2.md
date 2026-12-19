@@ -159,35 +159,46 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 - [ ] Comprobar en navegador los 18 paneles del resumen, los tres idiomas, las imágenes ausentes y el diseño responsive.
 - [x] Conectar la galería y el detalle a los datos v2 (18 de diciembre de 2026).
 - [ ] Comprobar en navegador sus enlaces, incluidos los slug nuevos, los tres idiomas, imágenes y diseño responsive.
-- [ ] Centralizar los datos de programas para evitar duplicación entre `src/data/programacionResumen.js` y `src/data/programasGaleria.js`.
-- [ ] Reutilizar los componentes existentes y adaptar sus consultas a la fuente central.
+- [x] Centralizar los datos de programas: eliminados los dos archivos anteriores sin referencias pendientes en `src`.
+- [x] Reutilizar los componentes existentes y adaptar sus consultas a la fuente central.
 - [ ] Separar visualmente los programas en vivo de los contenidos On Demand.
-- [ ] Permitir consultar por día y ordenar los programas cronológicamente.
-- [ ] Identificar el programa previsto en el momento actual y mostrar el próximo con su horario, incluyendo días sin programación.
-- [ ] Usar `America/Argentina/Buenos_Aires` independientemente de la ubicación del visitante.
-- [ ] Distinguir un programa previsto por horario de una transmisión efectivamente activa; el horario por sí solo no confirma que esté en vivo.
+- [ ] Permitir consultar por día y ordenar los programas cronológicamente en `GaleriaProgramas`; mantener `ProgramacionResumen` completo y sin filtro.
+- [x] Identificar el programa previsto en el detalle y mostrar las cuatro próximas emisiones con día y horario, incluyendo días sin programación.
+- [x] Usar `America/Argentina/Buenos_Aires` independientemente de la ubicación del visitante.
+- [x] Distinguir un programa previsto por horario mediante «En horario»; el horario por sí solo no confirma que esté en vivo.
 - [ ] Incluir nombre, integrantes, días, inicio, fin, tipo, imagen representativa y enlaces oficiales cuando estén disponibles y autorizados.
 - [ ] Comprobar diseño responsive y accesibilidad.
 
-La implementación actual calcula el estado mediante `src/utils/estaEnVivo.js`; la sección de próximos programas del detalle necesita contemplar el día y la hora reales.
+La implementación calcula el estado mediante `src/utils/estaEnVivo.js` y las próximas cuatro emisiones con `src/utils/obtenerProximosProgramas.js`, usando día y hora reales de Argentina.
 
 Ya existen días y horarios visibles, etiquetas On Demand y un cálculo con la zona horaria de Buenos Aires. Al conectar los datos v2, revisar y adaptar lo existente antes de completar lo pendiente. La tarjeta de detalle se revisará más adelante con Impeccable.
 
-### Punto de continuación — 18 de diciembre de 2026
+### Punto de continuación — 19 de diciembre de 2026
 
-Los datos de la versión 2 relacionan programas e integrantes por ID y preparan el equipo completo al exportarlos. `ProgramacionResumen` ya consume `programas-v2.js`, con colores por slug y textos para días individuales en los tres idiomas. Están cargadas las imágenes de Un Mediodía Mejor y Tarde de Amigos. El lint pasó; queda comprobar visualmente el resumen, incluidos los textos nuevos, las imágenes faltantes y los enlaces.
+El resumen, la galería y el detalle usan los datos v2. Los roles de los 18 programas están completos: Conductor, Conductora y Panelista. `obtenerEquipo()` combina los datos compartidos de cada persona con su rol en cada programa. Tati conduce Los No Talentos y Luana conduce Tarde de Amigos; sus compañeros son panelistas. Pollo y Mica conducen Un Mediodía Mejor.
 
-La galería y la página de detalle ya consumen `programas-v2.js`. Se adaptaron imágenes mediante `rutaAsset`, días, horas, etiquetas On Demand, Instagram y descripciones traducidas. El detalle usa el equipo calculado, fotos con fondo e IDs de integrantes; ya no muestra personas de ejemplo. Los roles solo se muestran si existen, pero aún falta recuperar los roles de los datos anteriores y definirlos por participación en cada programa. Conservar los archivos antiguos como referencia hasta revisar la información y sus usos.
+Eliminados `programasGaleria.js` y `programacionResumen.js` después de comprobar que no quedaban referencias. Lint y build pasaron tras la eliminación. No retirar imágenes antiguas sin revisar sus referencias por separado.
 
-El usuario confirmó que se acomodó la visualización de las dos emisiones de FM LUZU tras la recarga. Ambas comparten conductor y nombre, con distintos horarios y recursos gráficos. Queda la revisión visual completa de la galería y el detalle en celular, escritorio y los tres idiomas.
+El detalle muestra «En horario» en los tres idiomas y calcula las próximas cuatro emisiones por fecha real de Argentina, independientemente del programa abierto. Muestra día traducido y horario, con claves por slug y día. Pasaron seis escenarios y el usuario confirmó la revisión visual de esta parte en los tres idiomas y celular.
 
-`estaEnVivo.js` ya utiliza `dias`, `inicio` y `fin`, con horas separadas por dos puntos y zona horaria argentina. Se retiraron `DIAS_SEMANA`, `parsearDias()` y `parsearRangoHorario()`. Pasaron seis comprobaciones con fechas concretas y el lint final. El build pasó durante la migración de la galería; repetirlo después de completar el detalle. El cálculo actual está comprobado para las emisiones diurnas cargadas; si se incorporan emisiones que crucen medianoche, revisar también el día de inicio.
+`estaEnVivo.js` usa días en lista y horas HH:mm; exporta las funciones de fecha argentina y conversión de horas para reutilizarlas. Si se agregan emisiones que crucen medianoche, revisar también el día de inicio. Las validaciones anteriores son previas al estado incompleto del filtro de galería descrito abajo.
 
-**Retomar exactamente aquí:** cambiar la etiqueta del detalle de «Vivo» a «En horario», agregando una clave nueva y su traducción en español, inglés y portugués, porque el horario no confirma una transmisión activa. Todavía no se hizo ese cambio. Después corregir «Próximos programas» para usar el día y la hora reales de Argentina, contemplar días sin programación y mostrar el próximo horario. Actualmente filtra programas en vivo de v2, pero los selecciona por posición en la lista respecto del programa abierto.
+### Filtro en galería: decisión y siguiente paso
 
-Siguen pendientes definir «Recientes» (continúa con ejemplos), recuperar roles, revisar enlaces de Instagram en tarjetas y realizar el rediseño con Impeccable, incluida la marquesina y su accesibilidad. No se hicieron commits, push ni despliegues en esta sesión.
+El usuario cambió la ubicación del filtro: debe ir en `GaleriaProgramas`, arriba de las tarjetas, en la franja señalada en su captura. `ProgramacionResumen` queda como antes, completo y sin selector; ya se revirtieron allí el estado, el filtro y el botón de prueba.
 
-Se trabajó paso a paso sobre parámetros, argumentos, `return`, `.find()`, `.map()` y la exportación con `...programa`. Continuar con explicaciones y ejercicios pequeños: el usuario implementa y el asistente revisa directamente los archivos; dar soluciones completas o realizar cambios cuando el usuario lo solicite.
+- Al entrar, mostrar todos los programas, incluidos On Demand, en el orden actual de esa vista.
+- Agregar las opciones Todos, Lunes, Martes, Miércoles, Jueves, Viernes, Sábado y Domingo encima de las tarjetas.
+- Al elegir un día, filtrar programas de tipo `en-vivo` cuya lista `dias` incluya el día seleccionado y ordenar por hora de inicio.
+- «Todos» restaura la lista completa. On Demand sigue disponible en esa opción; no se acordó un botón adicional. La separación visual de los dos tipos sigue pendiente de diseño.
+- Mostrar un mensaje traducido si no hay programación para el día elegido, por ejemplo el domingo.
+- Preparar estilos responsive, selección accesible con `aria-pressed` y traducciones en los tres idiomas. El asistente realiza las traducciones cuando corresponda, según lo solicitado.
+
+**Retomar exactamente aquí:** en el archivo guardado `GaleriaProgramas.jsx` existe `const [diaSeleccionado, setDiaSeleccionado] = useState('todos')`, pero falta importar `useState`. No hay filtro ni botones, y el `.map()` sigue recorriendo `programasV2`. La estructura propuesta de `programasFiltrados` con el caso «todos» aún no se escribió. El usuario pidió detener la implementación para registrar el avance: no completar el filtro automáticamente. Primero revisar el archivo y luego guiar paso a paso para que el usuario razone e implemente esta parte.
+
+Siguen pendientes definir «Recientes» (continúa con ejemplos), Instagram accesible en tarjetas y rediseño con Impeccable, incluida la marquesina y su accesibilidad, además de la revisión final de enlaces e imágenes. Conservar los avisos de derechos y desarrollo. El asistente no hizo commits, push ni despliegues en esta sesión.
+
+Se trabajó sobre parámetros, argumentos, `return`, `.find()`, `.map()`, `.filter()`, `.includes()`, `&&`, estado, `.flatMap()`, `.sort()`, `.slice()`, exports y roles por ID. El usuario quiere razonar el filtro y el armado: continuar con preguntas y ejercicios pequeños; el usuario implementa y el asistente revisa los archivos. Dar soluciones completas o realizar cambios cuando el usuario lo solicite.
 
 ## Noticias de Resumido en «Recientes»
 

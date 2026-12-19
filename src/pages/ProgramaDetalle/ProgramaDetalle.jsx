@@ -13,6 +13,7 @@ import {
 import "./ProgramaDetalle.css";
 import programasV2 from "../../data/programas-v2";
 import rutaAsset from "../../utils/rutaAsset";
+import obtenerProximosProgramas from "../../utils/obtenerProximosProgramas";
 
 function ProgramaDetalle() {
     const { t } = useTranslation();
@@ -67,19 +68,7 @@ function ProgramaDetalle() {
         },
     ].filter((redSocial) => redSocial.url);
     const programaEstaEnVivo = estaEnVivo(programa, ahora);
-    const programasConHorario = programasV2.filter(
-        (programa) => programa.tipo === "en-vivo",
-    );
-    const indiceProgramaActual = programasConHorario.findIndex(
-        (programaGaleria) => programaGaleria.slug === programa.slug,
-    );
-    const proximosProgramas =
-        indiceProgramaActual === -1
-            ? programasConHorario.slice(0, 4)
-            : [
-                ...programasConHorario.slice(indiceProgramaActual + 1),
-                ...programasConHorario.slice(0, indiceProgramaActual),
-            ].slice(0, 4);
+    const proximosProgramas = obtenerProximosProgramas(programasV2, ahora);
 
     return (
         <>
@@ -118,7 +107,7 @@ function ProgramaDetalle() {
 
                     <div className="programa-detalle__contenido">
                         {programaEstaEnVivo && (
-                            <p className="programa-detalle__estado">{t("comun.vivo")}</p>
+                            <p className="programa-detalle__estado">{t("comun.enHorario")}</p>
                         )}
 
                         <h1>
@@ -143,6 +132,7 @@ function ProgramaDetalle() {
                                                 .map((dia) => traducirDia(t, dia))
                                                 .join(" - ")}
                                     </span>
+
                                     <span>
                                         {traducirHorario(t, `${programa.inicio} a ${programa.fin}`)}
                                     </span>
@@ -224,8 +214,9 @@ function ProgramaDetalle() {
                                 {proximosProgramas.map((proximoPrograma) => (
                                     <article
                                         className="programa-detalle__proximo"
-                                        key={proximoPrograma.slug}
+                                        key={`${proximoPrograma.slug}-${proximoPrograma.diaEmision}`}
                                     >
+                                        <span>{traducirDia(t, proximoPrograma.diaEmision)}</span>
                                         <span>
                                             {traducirHorario(
                                                 t,
@@ -234,7 +225,9 @@ function ProgramaDetalle() {
                                         </span>
                                         <strong>{proximoPrograma.nombre}</strong>
                                         <p>
-                                            {t(`descripciones.${proximoPrograma.slug}`, {defaultValue: "",})}
+                                            {t(`descripciones.${proximoPrograma.slug}`, {
+                                                defaultValue: "",
+                                            })}
                                         </p>
                                     </article>
                                 ))}

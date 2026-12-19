@@ -68,4 +68,5 @@ function estaEnVivo(programa, fecha = new Date()) {
     )
 }
 
+export { obtenerFechaArgentina, parsearHora }
 export default estaEnVivo
