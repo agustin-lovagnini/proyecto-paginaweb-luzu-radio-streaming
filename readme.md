@@ -83,6 +83,10 @@ npm install
 
 ## Ejecutar en desarrollo
 
+### «Recientes»
+
+Actualmente muestra dos noticias cargadas manualmente en `src/data/noticiasResumido.js`, con imágenes y enlaces a las notas originales.
+
 ```bash
 npm run dev
 ```

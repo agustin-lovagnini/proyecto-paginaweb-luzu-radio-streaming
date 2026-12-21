@@ -14,6 +14,7 @@ import "./ProgramaDetalle.css";
 import programasV2 from "../../data/programas-v2";
 import rutaAsset from "../../utils/rutaAsset";
 import obtenerProximosProgramas from "../../utils/obtenerProximosProgramas";
+import noticiasResumido from "../../data/noticiasResumido";
 
 function ProgramaDetalle() {
     const { t } = useTranslation();
@@ -237,16 +238,14 @@ function ProgramaDetalle() {
 
                     <aside className="programa-detalle__recientes">
                         <h2>{t("detalle.recientes")}</h2>
-
-                        <article className="programa-detalle__reciente">
-                            <div className="programa-detalle__reciente-imagen"></div>
-                            <h3>{t("detalle.notaReciente")}</h3>
-                        </article>
-
-                        <article className="programa-detalle__reciente">
-                            <div className="programa-detalle__reciente-imagen"></div>
-                            <h3>{t("detalle.otraCharla")}</h3>
-                        </article>
+                        {noticiasResumido.map((noticia) => (
+                        <a key={noticia.id} href={noticia.nota} target="_blank" rel="noopener noreferrer">
+                            <article className="programa-detalle__reciente">
+                                <img src={noticia.imagen} className="programa-detalle__reciente-imagen" loading="lazy"/>
+                                <h3>{noticia.titulo}</h3>
+                            </article>
+                        </a>
+                        ))}
                     </aside>
                 </section>
             </main>

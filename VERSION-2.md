@@ -146,7 +146,7 @@ Enlaces proporcionados y confirmados por el usuario para incorporarlos al proyec
 | Cuenta principal de LUZU | https://www.instagram.com/luzutv/ |
 
 - [x] Incorporar los enlaces proporcionados a los datos v2 de cada programa; falta conectarlos y comprobarlos en las pantallas.
-- [ ] Agregar a las tarjetas un enlace accesible con ícono de Instagram que abra el perfil en otra pestaña, sin anidar enlaces.
+Por decisión del usuario del 21 de diciembre de 2026, no se agregará Instagram a las tarjetas. Las tarjetas abren el detalle; el enlace de Instagram permanece dentro del detalle de cada programa.
 - [ ] Comparar especialmente los perfiles de PLP y LUZU Kids con los enlaces distintos que figuran en los datos actuales.
 
 ### Implementación propuesta
@@ -188,27 +188,67 @@ El detalle muestra «En horario» en los tres idiomas y calcula las próximas cu
 El usuario cambió la ubicación del filtro: debe ir en `GaleriaProgramas`, arriba de las tarjetas, en la franja señalada en su captura. `ProgramacionResumen` queda como antes, completo y sin selector; ya se revirtieron allí el estado, el filtro y el botón de prueba.
 
 - Al entrar, mostrar todos los programas, incluidos On Demand, en el orden actual de esa vista.
-- Agregar las opciones Todos, Lunes, Martes, Miércoles, Jueves, Viernes, Sábado y Domingo encima de las tarjetas.
+- [x] Agregadas las opciones Todos, lunes a sábado y On-demand. Domingo excluido por decisión del usuario.
 - Al elegir un día, filtrar programas de tipo `en-vivo` cuya lista `dias` incluya el día seleccionado y ordenar por hora de inicio.
-- «Todos» restaura la lista completa. On Demand sigue disponible en esa opción; no se acordó un botón adicional. La separación visual de los dos tipos sigue pendiente de diseño.
+- [x] Todos restaura la lista completa; On-demand filtra sus contenidos. La separación visual adicional queda para el rediseño.
 - Mostrar un mensaje traducido si no hay programación para el día elegido, por ejemplo el domingo.
 - Preparar estilos responsive, selección accesible con `aria-pressed` y traducciones en los tres idiomas. El asistente realiza las traducciones cuando corresponda, según lo solicitado.
 
-**Retomar exactamente aquí:** en el archivo guardado `GaleriaProgramas.jsx` existe `const [diaSeleccionado, setDiaSeleccionado] = useState('todos')`, pero falta importar `useState`. No hay filtro ni botones, y el `.map()` sigue recorriendo `programasV2`. La estructura propuesta de `programasFiltrados` con el caso «todos» aún no se escribió. El usuario pidió detener la implementación para registrar el avance: no completar el filtro automáticamente. Primero revisar el archivo y luego guiar paso a paso para que el usuario razone e implemente esta parte.
+**Estado al 21 de diciembre de 2026:** el filtro de galería ya está implementado y comprobado con lint y build. Incluye Todos, lunes a sábado y On-demand, orden por hora al elegir un día, traducciones, mensaje sin resultados y estilos por selección. No agregar domingo, por decisión del usuario. Retomar la integración de videos indicada al final del documento.
 
-Siguen pendientes definir «Recientes» (continúa con ejemplos), Instagram accesible en tarjetas y rediseño con Impeccable, incluida la marquesina y su accesibilidad, además de la revisión final de enlaces e imágenes. Conservar los avisos de derechos y desarrollo. El asistente no hizo commits, push ni despliegues en esta sesión.
+Recientes todavía muestra las dos noticias manuales. Se acordó reemplazarlas por videos de Luzu, pero la implementación se hará junto con el usuario; no está hecha. Siguen pendientes el rediseño con Impeccable, la marquesina accesible y la revisión final. Instagram en tarjetas queda fuera del alcance.
 
 Se trabajó sobre parámetros, argumentos, `return`, `.find()`, `.map()`, `.filter()`, `.includes()`, `&&`, estado, `.flatMap()`, `.sort()`, `.slice()`, exports y roles por ID. El usuario quiere razonar el filtro y el armado: continuar con preguntas y ejercicios pequeños; el usuario implementa y el asistente revisa los archivos. Dar soluciones completas o realizar cambios cuando el usuario lo solicite.
 
-## Noticias de Resumido en «Recientes»
+## Próximo trabajo en «Recientes»
 
-Esta sección se verá más adelante. La idea es mostrar noticias generales de [Resumido](https://resumido.info/); también se considera usar videos oficiales relacionados como alternativa.
+Actualmente siguen funcionando las dos noticias manuales de noticiasResumido.js. La sustitución por videos de YouTube está pendiente y se construirá junto con el usuario desde el principio, sin código ni configuración adelantados. No hay componentes, utilidades, estilos ni traducciones de esa integración nueva.
 
-- [ ] Definir si se mostrarán últimas notas o una selección variada.
-- [ ] Investigar si existe una API o RSS oficial, sus condiciones de uso y si permite consultas desde el navegador. En la revisión inicial no se confirmó que exista uno público.
-- [ ] Evaluar como primera opción una selección manual de títulos y enlaces en un archivo del proyecto.
-- [ ] Revisar permisos y condiciones antes de reproducir títulos, fragmentos, imágenes o notas. Enlazar a las publicaciones originales.
-- [ ] Si se considera extracción automática del sitio, revisar condiciones, mantenimiento y necesidad de un servicio externo o proceso de actualización para GitHub Pages.
-- [ ] Reemplazar las tarjetas de ejemplo de «Recientes» cuando se acuerde una fuente y su forma de actualización.
-- [ ] Evaluar videos del canal oficial de Resumido: selección manual, lista de reproducción oficial o últimos videos mediante YouTube Data API. Comprobar que permitan inserción, las condiciones de uso y que sean adecuados para noticias generales.
-- [ ] Si se automatiza con YouTube Data API, revisar configuración, clave, cuotas y qué mostrar cuando falle la consulta.
+### Plan acordado para videos — 21 de diciembre de 2026
+
+**Decisión:** usar YouTube Data API v3 para consultar videos públicos del canal oficial @luzutv. La alternativa del feed público se evaluó, pero no es el camino elegido actualmente. No usar scraping.
+
+Comportamiento previsto:
+
+- Obtener los últimos 16 videos, guardando título, enlace, dirección de miniatura e identificador. No descargar los archivos de video.
+- Mostrar dos videos distintos entre sí, elegidos al azar al entrar al detalle de cada programa. Mantener esa selección mientras se lee; volver a sortear al entrar a otro detalle. Pueden repetirse entre visitas: no se acordó historial sin repeticiones.
+- Cada tarjeta abrirá el video original en YouTube en otra pestaña. No insertar un reproductor ni reproducirlo en el sitio.
+- Actualizar la lista aproximadamente una vez por hora mediante GitHub Actions. Sus ejecuciones programadas pueden demorarse.
+- Consultar siempre los últimos 16: si se publican dos nuevos, entran esos dos y salen los dos más antiguos. No solicitar 16 videos adicionales para acumularlos cada hora.
+- Si la lista no cambia, no guardar cambios ni desplegar nuevamente. Si hay errores o cuota agotada, conservar la última lista válida y limitar los reintentos.
+- La web pública leerá un JSON generado por el proceso. Cambiar de página o sortear las tarjetas no hará solicitudes a YouTube Data API.
+
+### Privacidad, cuota y uso gratuito
+
+- La clave debe ser privada: guardarla en GitHub Secrets para el proceso externo. No ponerla en React, variables VITE_*, archivos públicos, commits, capturas, mensajes del chat ni registros de ejecución.
+- Restringir la clave a YouTube Data API v3 y usarla solo para consultar datos públicos. No solicitar OAuth ni permisos sobre Gmail, Drive o cuentas privadas de YouTube. No se necesita acceso a la cuenta de Luzu ni se envía una solicitud de permiso al canal por estas consultas públicas; Google sí registra el uso del proyecto.
+- Prioridad del usuario: funcionar gratis. No activar prueba de USD 300, vincular facturación ni habilitar servicios pagos para esta función. Verificar la cuota efectiva antes de activar las consultas automáticas.
+- El usuario confirmó que el repositorio es público. Usar ejecutores estándar de GitHub Actions y revisar límites de almacenamiento, permisos y configuración antes de habilitar la automatización.
+- La documentación consultada indica 10.000 unidades diarias predeterminadas para el grupo que incluye channels.list y playlistItems.list; cada llamada a esos dos métodos cuesta 1 unidad. No es dinero ni un límite verificado aún en la cuenta del usuario. Hay métodos con cuotas separadas.
+- Guardando el ID de la lista de subidas, una consulta horaria de una página con 16 videos supone unas 24 unidades al día, más la consulta inicial del canal. Si se consulta también el canal cada hora, unas 48 unidades. Son estimaciones sin pruebas adicionales, paginación ni reintentos.
+- La cuota corresponde al proyecto del usuario, no al canal de Luzu. Se reinicia a medianoche del Pacífico de EE. UU. No acumula unidades para el día siguiente; agotarla bloquea nuevas consultas, no habilita cobros automáticamente.
+- Una página de resultados de la API es un grupo devuelto por una consulta, no una página de nuestra web. Navegar entre detalles usa el archivo guardado y no consume cuota de API.
+- Consultar datos públicos no permite modificar la cuenta de Luzu. Aun así, no prometer ausencia total de riesgos o reclamos: respetar las condiciones de YouTube, identificar la fuente y mantener claro que es un proyecto independiente. El aviso educativo no reemplaza permisos de uso de marcas o imágenes. Revisar antes de publicar.
+
+### Camino de trabajo y punto exacto de continuación
+
+El usuario está usando APIs y Google Cloud por primera vez. Explicar cada concepto y pantalla antes de avanzar; guiarlo para que lo implemente él. No escribir scripts, componentes ni configuraciones por adelantado. Esta actualización autoriza solo documentación, no creación de claves, consultas automáticas, commits, push ni despliegues.
+
+1. [x] Entrar a Google Cloud con su cuenta y crear el proyecto «Web streaming».
+2. [x] Abrir APIs y servicios → Biblioteca. Este es el último estado confirmado por captura.
+3. [ ] Buscar y abrir YouTube Data API v3; explicar su ficha y habilitarla. No consta que esté habilitada todavía.
+4. [ ] Abrir las cuotas de esa API y verificar el límite asignado y el consumo real del proyecto. Los «12 proyectos restantes» vistos antes son un límite de creación de proyectos, no la cuota diaria de YouTube ni un plan pago.
+5. [ ] Crear una clave de API, restringirla y explicar cómo guardarla sin compartir su valor en el chat. No hay clave creada o configurada que se haya confirmado.
+6. [ ] Obtener y guardar el ID del canal y su lista de subidas; probar juntos una consulta que devuelva los últimos 16 videos.
+7. [ ] Construir el script que convierte la respuesta en un JSON público, compara cambios y conserva la última lista válida ante errores.
+8. [ ] Preparar GitHub Secrets y el workflow horario con permisos mínimos; definir cómo publicar solo los cambios de datos sin publicar anticipadamente la v2. La versión visible de main se conserva hasta autorización.
+9. [ ] Adaptar «Recientes» para leer el JSON y sortear dos videos por visita, con mensajes traducidos de carga, vacío y fallo. Conservar las noticias actuales hasta hacer la sustitución juntos.
+10. [ ] Comprobar enlaces, miniaturas, estabilidad del sorteo, cambio entre detalles, cuotas, errores, celular y accesibilidad. Actualizar documentación y publicar únicamente con autorización.
+
+Referencias consultadas:
+
+- Cuotas y costos: https://developers.google.com/youtube/data/determine_quota_cost
+- Configuración y conceptos: https://developers.google.com/youtube/data/getting-started
+- Clave para datos públicos: https://developers.google.com/youtube/data/guides/authentication
+- Condiciones: https://developers.google.com/youtube/terms/developer-policies
+- GitHub Actions: https://docs.github.com/en/billing/concepts/product-billing/github-actions

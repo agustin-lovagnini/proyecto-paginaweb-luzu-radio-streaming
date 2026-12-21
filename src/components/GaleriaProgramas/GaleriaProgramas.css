@@ -1,5 +1,6 @@
 .galeria-programas {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
 }
 
@@ -7,6 +8,7 @@
     position: absolute;
     inset: 0;
     z-index: 0;
+    pointer-events: none;
 }
 
 .galeria-programas__fondo img {
@@ -33,6 +35,19 @@
     gap: clamp(24px, 6vw, 38px);
     position: relative;
     z-index: 1;
+}
+
+.galeria-programas__sin-resultados {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: calc(100% - 36px);
+    margin: 28px auto 0;
+    padding: 16px 24px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: var(--bg-color-secundario);
+    text-align: center;
 }
 
 .galeria-programas__programa {
@@ -70,12 +85,10 @@
     border-radius: 14px;
     pointer-events: none;
     z-index: 2;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0) 56%,
-        rgba(0, 0, 0, 0.18) 72%,
-        rgba(0, 0, 0, 0.78)
-    );
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0) 56%,
+            rgba(0, 0, 0, 0.18) 72%,
+            rgba(0, 0, 0, 0.78));
 }
 
 .galeria-programas__texto {
@@ -116,6 +129,98 @@
     object-fit: contain;
     filter: drop-shadow(3px 2px 0 rgba(0, 0, 0, 0.82));
     z-index: 3;
+}
+
+.galeria-programas__filtros {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 18px 0;
+    list-style: none;
+}
+
+.galeria-programas__filtros button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--bg-color-icons);
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: var(--bg-color-secundario);
+    font: inherit;
+    font-weight: 700;
+    text-transform: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.galeria-programas__filtros li:nth-child(1) {
+    --filtro-color: 56, 209, 196;
+}
+
+.galeria-programas__filtros li:nth-child(2) {
+    --filtro-color: 247, 195, 23;
+}
+
+.galeria-programas__filtros li:nth-child(3) {
+    --filtro-color: 249, 215, 242;
+}
+
+.galeria-programas__filtros li:nth-child(4) {
+    --filtro-color: 234, 23, 62;
+}
+
+.galeria-programas__filtros li:nth-child(5) {
+    --filtro-color: 42, 195, 181;
+}
+
+.galeria-programas__filtros li:nth-child(6) {
+    --filtro-color: 255, 214, 64;
+}
+
+.galeria-programas__filtros li:nth-child(7) {
+    --filtro-color: 239, 166, 221;
+}
+
+.galeria-programas__filtros li:nth-child(8) {
+    --filtro-color: 255, 111, 135;
+}
+
+.galeria-programas__filtros button:active,
+.galeria-programas__filtros button:focus-visible,
+.galeria-programas__filtros button[aria-pressed="true"] {
+    background-color: rgb(var(--filtro-color));
+    border-color: rgb(var(--filtro-color));
+    color: #1c1c1c;
+    box-shadow:
+        0 5px 14px rgba(var(--filtro-color), 0.4),
+        0 2px 6px rgba(var(--filtro-color), 0.25);
+}
+
+.galeria-programas__filtros button[aria-pressed="true"] {
+    transform: translateY(-2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .galeria-programas__filtros button:hover {
+        background-color: rgb(var(--filtro-color));
+        border-color: rgb(var(--filtro-color));
+        box-shadow:
+            0 5px 14px rgba(var(--filtro-color), 0.4),
+            0 2px 6px rgba(var(--filtro-color), 0.25);
+    }
+}
+
+.galeria-programas__filtros button:focus-visible {
+    outline: 3px solid var(--bg-color-secundario);
+    outline-offset: 3px;
 }
 
 @media (min-width: 1025px) {
@@ -178,7 +283,8 @@
         transition: opacity 0.55s ease;
     }
 
-    .galeria-programas__programa:hover .galeria-programas__superpuesta {
+    .galeria-programas__programa:hover .galeria-programas__superpuesta,
+    .galeria-programas__programa:focus-within .galeria-programas__superpuesta {
         opacity: 1;
     }
 
@@ -188,5 +294,20 @@
 
     .galeria-programas__texto {
         bottom: 4%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .galeria-programas__filtros button,
+    .galeria-programas__programa,
+    .galeria-programas__imagen,
+    .galeria-programas__superpuesta {
+        transition: none;
+    }
+
+    .galeria-programas__filtros button[aria-pressed="true"],
+    .galeria-programas__programa:hover,
+    .galeria-programas__programa:hover .galeria-programas__imagen {
+        transform: none;
     }
 }

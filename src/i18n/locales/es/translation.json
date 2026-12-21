@@ -24,6 +24,9 @@
     "titulo": "Streaming en vivo de Luzu TV"
   },
   "galeria": {
+    "todos": "Todos",
+    "onDemand": "On-demand",
+    "sinProgramas": "No hay programas disponibles",
     "fondo": "Fondo principal de la página de inicio de Luzu TV",
     "elenco": "Elenco de {{programa}}"
   },

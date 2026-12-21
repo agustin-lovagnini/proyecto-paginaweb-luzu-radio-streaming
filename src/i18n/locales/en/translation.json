@@ -24,6 +24,9 @@
     "titulo": "Luzu TV live stream"
   },
   "galeria": {
+    "todos": "All",
+    "onDemand": "On-demand",
+    "sinProgramas": "No shows available",
     "fondo": "Main background of the Luzu TV home page",
     "elenco": "Cast of {{programa}}"
   },

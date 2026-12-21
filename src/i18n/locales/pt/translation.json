@@ -24,6 +24,9 @@
     "titulo": "Transmissão ao vivo da Luzu TV"
   },
   "galeria": {
+    "todos": "Todos",
+    "onDemand": "On-demand",
+    "sinProgramas": "Não há programas disponíveis",
     "fondo": "Fundo principal da página inicial da Luzu TV",
     "elenco": "Elenco de {{programa}}"
   },

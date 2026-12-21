@@ -2,6 +2,15 @@
 
 ## Versión 2
 
+### 21 de diciembre de 2026
+
+- Documentado el camino acordado para los videos: YouTube Data API v3, clave privada en GitHub Secrets y proceso horario en GitHub Actions que genera una lista pública de los últimos 16 videos. La web sorteará dos por visita al detalle sin consultar la API desde el navegador. Es un plan pendiente, no una integración implementada.
+- El usuario creó el proyecto «Web streaming» en Google Cloud y llegó a la Biblioteca de APIs. Queda habilitar YouTube Data API v3 y comprobar la cuota antes de crear credenciales. Prioridad: uso gratuito, consultas de datos públicos y aprendizaje acompañado paso a paso.
+- Completado el filtro de galería: Todos, lunes a sábado y On-demand; orden por hora para días, mensajes sin resultados y traducciones. Domingo excluido por decisión del usuario. Botones con colores Luzu al interactuar o seleccionar.
+- Incorporadas dos noticias manuales de Resumido en «Recientes», con imágenes, títulos y enlaces externos. El usuario comprobó sus enlaces; ajustados los estilos de imágenes y enlaces.
+- Acordado reemplazar esas noticias por dos videos aleatorios del canal @luzutv, con miniatura y título, enlaces externos a YouTube y actualización automática. La implementación queda pendiente para construirla juntos paso a paso; se actualizó únicamente la documentación de esta decisión.
+- Retirada del alcance la incorporación de Instagram en tarjetas, por decisión del usuario. Las tarjetas siguen abriendo el detalle y el enlace de Instagram permanece en el detalle de cada programa.
+
 ### 19 de diciembre de 2026
 
 - Cambiada la etiqueta del detalle a «En horario», con traducciones en español, inglés y portugués, para distinguir la programación de una transmisión confirmada.

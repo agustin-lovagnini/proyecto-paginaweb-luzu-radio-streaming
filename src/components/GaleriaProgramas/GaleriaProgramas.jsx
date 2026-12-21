@@ -7,11 +7,46 @@ import {
 } from "../../utils/traduccionesProgramas";
 import "./GaleriaProgramas.css";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { parsearHora } from "../../utils/estaEnVivo";
+
+const opcionesDias = [
+    "todos",
+    "lunes",
+    "martes",
+    "miercoles",
+    "jueves",
+    "viernes",
+    "sabado",
+    "on-demand",
+];
 
 function GaleriaProgramas() {
     const { t } = useTranslation();
+    const [diaSeleccionado, setDiaSeleccionado] = useState("todos");
 
-    
+    const programasFiltrados = programasV2.filter((programa) => {
+        if (diaSeleccionado === "todos") {
+            return true;
+        }
+
+        if (diaSeleccionado === "on-demand") {
+            return programa.tipo === "on-demand";
+        }
+
+        if (programa.tipo === "on-demand") {
+            return false;
+        }
+
+        return programa.dias.includes(diaSeleccionado);
+    });
+
+    if (diaSeleccionado !== "todos" && diaSeleccionado !== "on-demand") {
+        programasFiltrados.sort((a, b) => {
+            return parsearHora(a.inicio) - parsearHora(b.inicio);
+        });
+    }
+
     return (
         <section className="galeria-programas">
             <picture className="galeria-programas__fondo">
@@ -37,8 +72,32 @@ function GaleriaProgramas() {
                 />
             </picture>
 
+            <ul className="galeria-programas__filtros">
+                {opcionesDias.map((dia) => (
+                    <li key={dia}>
+                        <button
+                            type="button"
+                            aria-pressed={diaSeleccionado === dia}
+                            onClick={() => setDiaSeleccionado(dia)}
+                        >
+                            {dia === "todos"
+                                ? t("galeria.todos")
+                                : dia === "on-demand"
+                                    ? t("galeria.onDemand")
+                                    : traducirDia(t, dia)}
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            {programasFiltrados.length === 0 && (
+                <p className="galeria-programas__sin-resultados" role="status">
+                    {t("galeria.sinProgramas")}
+                </p>
+            )}
+
             <div className="galeria-programas__lista">
-                {programasV2.map((programa) => (
+                {programasFiltrados.map((programa) => (
                     <article className="galeria-programas__programa" key={programa.id}>
                         <Link to={`/programas/${programa.slug}`}>
                             <img
@@ -48,6 +107,7 @@ function GaleriaProgramas() {
                                 loading="lazy"
                             />
 
+                            { }
                             <div className="galeria-programas__superpuesta">
                                 <p className="galeria-programas__texto">
                                     {programa.tipo === "on-demand" ? (
@@ -55,11 +115,19 @@ function GaleriaProgramas() {
                                     ) : (
                                         <>
                                             <span>
-                                                {programa.dias.join(',') === 'lunes,martes,miercoles,jueves,viernes'
-                                                    ? traducirDia(t, 'lunes a viernes')
-                                                    : programa.dias.map((dia) => traducirDia(t, dia)).join(' - ')}
+                                                {programa.dias.join(",") ===
+                                                    "lunes,martes,miercoles,jueves,viernes"
+                                                    ? traducirDia(t, "lunes a viernes")
+                                                    : programa.dias
+                                                        .map((dia) => traducirDia(t, dia))
+                                                        .join(" - ")}
                                             </span>
-                                            <span>{traducirHorario(t, `${programa.inicio} a ${programa.fin}`,)}</span>
+                                            <span>
+                                                {traducirHorario(
+                                                    t,
+                                                    `${programa.inicio} a ${programa.fin}`,
+                                                )}
+                                            </span>
                                         </>
                                     )}
                                 </p>

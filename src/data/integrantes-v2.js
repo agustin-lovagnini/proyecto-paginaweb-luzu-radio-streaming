@@ -373,4 +373,4 @@ const integrantes = [
     },
 ]
 
-export default integrantes
+export default integrantes;
