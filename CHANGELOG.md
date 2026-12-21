@@ -4,6 +4,8 @@
 
 ### 21 de diciembre de 2026
 
+- Habilitada YouTube Data API v3 y verificada en consola la cuota diaria de 10.000 con uso inicial 0. El usuario creó una clave restringida a esa API y la guardó como YOUTUBE_API_KEY en GitHub Secrets.
+- Preparado junto con el usuario el script parcial scripts/actualizar-videos.mjs: consultas del canal y sus últimos 16 videos, control HTTP/timeout, transformación de datos y descarte de resultados incompletos. Aún no se ejecutó contra la API ni se guarda el JSON; se continuará con lectura, comparación y escritura del archivo público.
 - Documentado el camino acordado para los videos: YouTube Data API v3, clave privada en GitHub Secrets y proceso horario en GitHub Actions que genera una lista pública de los últimos 16 videos. La web sorteará dos por visita al detalle sin consultar la API desde el navegador. Es un plan pendiente, no una integración implementada.
 - El usuario creó el proyecto «Web streaming» en Google Cloud y llegó a la Biblioteca de APIs. Queda habilitar YouTube Data API v3 y comprobar la cuota antes de crear credenciales. Prioridad: uso gratuito, consultas de datos públicos y aprendizaje acompañado paso a paso.
 - Completado el filtro de galería: Todos, lunes a sábado y On-demand; orden por hora para días, mensajes sin resultados y traducciones. Domingo excluido por decisión del usuario. Botones con colores Luzu al interactuar o seleccionar.

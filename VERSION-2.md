@@ -236,14 +236,28 @@ El usuario está usando APIs y Google Cloud por primera vez. Explicar cada conce
 
 1. [x] Entrar a Google Cloud con su cuenta y crear el proyecto «Web streaming».
 2. [x] Abrir APIs y servicios → Biblioteca. Este es el último estado confirmado por captura.
-3. [ ] Buscar y abrir YouTube Data API v3; explicar su ficha y habilitarla. No consta que esté habilitada todavía.
-4. [ ] Abrir las cuotas de esa API y verificar el límite asignado y el consumo real del proyecto. Los «12 proyectos restantes» vistos antes son un límite de creación de proyectos, no la cuota diaria de YouTube ni un plan pago.
-5. [ ] Crear una clave de API, restringirla y explicar cómo guardarla sin compartir su valor en el chat. No hay clave creada o configurada que se haya confirmado.
+3. [x] Habilitada YouTube Data API v3; confirmado por captura.
+4. [x] Verificada la cuota del proyecto: Queries per day = 10.000, uso 0 al revisar. Los «12 proyectos restantes» eran un límite de creación de proyectos, no la cuota de YouTube.
+5. [x] Creada la clave «Videos Luzu - consulta», restringida a YouTube Data API v3, sin restricción de aplicación para la futura ejecución en GitHub Actions. Guardada como Repository secret YOUTUBE_API_KEY; confirmado por captura sin revelar su valor. No solicitarla en el chat.
 6. [ ] Obtener y guardar el ID del canal y su lista de subidas; probar juntos una consulta que devuelva los últimos 16 videos.
 7. [ ] Construir el script que convierte la respuesta en un JSON público, compara cambios y conserva la última lista válida ante errores.
 8. [ ] Preparar GitHub Secrets y el workflow horario con permisos mínimos; definir cómo publicar solo los cambios de datos sin publicar anticipadamente la v2. La versión visible de main se conserva hasta autorización.
 9. [ ] Adaptar «Recientes» para leer el JSON y sortear dos videos por visita, con mensajes traducidos de carga, vacío y fallo. Conservar las noticias actuales hasta hacer la sustitución juntos.
 10. [ ] Comprobar enlaces, miniaturas, estabilidad del sorteo, cambio entre detalles, cuotas, errores, celular y accesibilidad. Actualizar documentación y publicar únicamente con autorización.
+
+### Guardado para retomar — cierre del 21 de diciembre de 2026
+
+El usuario continuará en otra sesión. Revisado el archivo guardado `scripts/actualizar-videos.mjs`: contiene lectura de `process.env.YOUTUBE_API_KEY`, comprobación de clave, consulta del canal por forHandle=luzutv, extracción del ID de uploads y consulta de hasta 16 elementos de esa lista. Ambos fetch usan la clave en el encabezado x-goog-api-key, timeout de 10 segundos y comprobación HTTP. Después transforma los resultados a id, titulo, imagen (high/medium/default) y url, filtra los datos incompletos y detiene el script si no quedan videos válidos.
+
+**Retomar exactamente después de esta línea, que ya está guardada:**
+
+```js
+const rutaArchivo = new URL("../public/videos-luzu.json", import.meta.url);
+```
+
+Al principio ya está el import de `readFile` y `writeFile` desde `node:fs/promises`, pero aún no se usan. Siguiente paso: explicar y construir juntos la conversión de videosValidos a JSON, la lectura del archivo anterior (contemplar que todavía no exista), la comparación y la escritura solo cuando cambie. No agregar código por adelantado.
+
+El script NO se ejecutó contra YouTube y todavía no genera archivos. La comprobación previa de sintaxis no hizo solicitudes. No existe workflow ni ejecución programada; el secreto de GitHub no está disponible automáticamente en la computadora. Actualmente se consultaría el canal en cada ejecución (dos solicitudes); guardar su ID para reducir consultas es una mejora pendiente. Las noticias manuales siguen en el detalle. No hacer commit, push ni despliegue sin autorización.
 
 Referencias consultadas:
 
