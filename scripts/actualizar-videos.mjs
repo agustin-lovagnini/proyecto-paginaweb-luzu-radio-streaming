@@ -1,10 +1,36 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const claveApi = process.env.YOUTUBE_API_KEY;
+const claveSupabase = process.env.SUPABASE_SECRET_KEY;
+const urlSupabase = "https://axcquvcuucrinziqvsgn.supabase.co";
 
 if (!claveApi) {
     throw new Error("Falta configurar YOUTUBE_API_KEY");
 }
+
+if (!claveSupabase) {
+    throw new Error("Falta configurar SUPABASE_SECRET_KEY");
+}
+
+const urlArchivoSupabase = new URL(
+    "/storage/v1/object/authenticated/videos-luzu/videos-luzu.json",
+    urlSupabase
+);
+
+const respuestaArchivo = await fetch(urlArchivoSupabase, {
+    headers: {
+        apikey: claveSupabase,
+    },
+    signal: AbortSignal.timeout(10000),
+});
+
+if (!respuestaArchivo.ok) {
+    throw new Error(
+        `No se pudo leer el archivo de Supabase. Código HTTP: ${respuestaArchivo.status}`
+    );
+}
+
+const contenidoSupabase = await respuestaArchivo.text();
 
 // Preparamos la consulta para encontrar la lista de subidas del canal.
 const urlCanal = new URL(
@@ -71,8 +97,8 @@ const videos = (datosVideos.items || []).map((elemento) => {
         id: idVideo,
         titulo: elemento.snippet?.title,
         imagen: elemento.snippet?.thumbnails?.high?.url
-        || elemento.snippet?.thumbnails?.medium?.url
-        || elemento.snippet?.thumbnails?.default?.url,
+            || elemento.snippet?.thumbnails?.medium?.url
+            || elemento.snippet?.thumbnails?.default?.url,
         url: `https://www.youtube.com/watch?v=${idVideo}`,
     };
 });
@@ -108,4 +134,31 @@ if (contenidoAnterior !== contenidoNuevo) {
     console.log("Lista de videos actualizada.");
 } else {
     console.log("La lista de videos no cambió.");
+}
+
+if (contenidoSupabase !== contenidoNuevo) {
+    const urlSubida = new URL(
+        "/storage/v1/object/videos-luzu/videos-luzu.json",
+        urlSupabase
+    );
+    const respuestaSubida = await fetch(urlSubida, {
+        method: "POST",
+        headers: {
+            apikey: claveSupabase,
+            "Content-Type": "application/json",
+            "x-upsert": "true",
+        },
+        body: contenidoNuevo,
+        signal: AbortSignal.timeout(10000),
+    });
+    
+    if (!respuestaSubida.ok) {
+    throw new Error(
+        `No se pudo actualizar Supabase. Código HTTP: ${respuestaSubida.status}`
+    );
+}
+
+console.log("Lista de Supabase actualizada.");
+} else {
+    console.log("La lista de Supabase no cambió.");
 }
