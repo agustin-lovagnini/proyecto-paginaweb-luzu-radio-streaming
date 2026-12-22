@@ -1,0 +1,30 @@
+name: Actualizar videos de Luzu
+
+on:
+  push:
+    branches:
+      - version-2
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Consultar videos de YouTube
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/actualizar-videos.mjs
+
+      - name: Guardar el archivo de videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-luzu
+          path: public/videos-luzu.json
+          if-no-files-found: error

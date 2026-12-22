@@ -6,6 +6,7 @@ if (!claveApi) {
     throw new Error("Falta configurar YOUTUBE_API_KEY");
 }
 
+// Preparamos la consulta para encontrar la lista de subidas del canal.
 const urlCanal = new URL(
     "https://www.googleapis.com/youtube/v3/channels"
 );
@@ -13,6 +14,7 @@ const urlCanal = new URL(
 urlCanal.searchParams.set("part", "contentDetails");
 urlCanal.searchParams.set("forHandle", "luzutv");
 
+// Enviamos la clave en el encabezado y esperamos hasta 10 segundos.
 const respuestaCanal = await fetch(urlCanal, {
     headers: {
         "x-goog-api-key": claveApi,
@@ -26,8 +28,10 @@ if (!respuestaCanal.ok) {
     );
 }
 
+// Convertimos la respuesta JSON en datos que JavaScript puede usar.
 const datosCanal = await respuestaCanal.json();
 
+// ?. evita un error si falta alguno de los datos en la respuesta.
 const idListaVideos =
     datosCanal.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
 
@@ -35,6 +39,7 @@ if (!idListaVideos) {
     throw new Error("No se encontró la lista de videos del canal");
 }
 
+// Pedimos hasta 16 elementos de la lista de subidas.
 const urlVideos = new URL(
     "https://www.googleapis.com/youtube/v3/playlistItems"
 );
@@ -59,6 +64,7 @@ if (!respuestaVideos.ok) {
 
 const datosVideos = await respuestaVideos.json();
 
+// Transformamos cada resultado y conservamos solo los datos que usará la web.
 const videos = (datosVideos.items || []).map((elemento) => {
     const idVideo = elemento.snippet?.resourceId?.videoId;
     return {
@@ -71,6 +77,7 @@ const videos = (datosVideos.items || []).map((elemento) => {
     };
 });
 
+// Descartamos los videos que no tienen ID, título o miniatura.
 const videosValidos = videos.filter((video) => {
     return video.id && video.titulo && video.imagen;
 });
@@ -79,4 +86,26 @@ if (videosValidos.length === 0) {
     throw new Error("No se obtuvieron videos válidos. Se conserva la lista anterior.");
 }
 
+// Resolvemos la ubicación del archivo a partir de la ubicación de este script.
 const rutaArchivo = new URL("../public/videos-luzu.json", import.meta.url);
+
+
+const contenidoNuevo = JSON.stringify(videosValidos, null, 2);
+let contenidoAnterior = "";
+
+// Leemos la lista anterior para poder compararla con la nueva.
+try {
+    contenidoAnterior = await readFile(rutaArchivo, "utf8");
+} catch (error) {
+    if (error.code !== "ENOENT") {
+        throw error;
+    }
+}
+
+// Solo creamos o reemplazamos el archivo cuando el contenido es diferente.
+if (contenidoAnterior !== contenidoNuevo) {
+    await writeFile(rutaArchivo, contenidoNuevo, "utf8");
+    console.log("Lista de videos actualizada.");
+} else {
+    console.log("La lista de videos no cambió.");
+}
