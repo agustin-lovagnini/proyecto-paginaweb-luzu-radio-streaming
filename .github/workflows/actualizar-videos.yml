@@ -25,12 +25,5 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: node scripts/actualizar-videos.mjs
 
-      - name: Guardar el archivo de videos
-        uses: actions/upload-artifact@v6
-        with:
-          name: videos-luzu
-          path: public/videos-luzu.json
-          if-no-files-found: error
-          
       - name: Revisar cambios en la lista
         run: git status --short -- public/videos-luzu.json

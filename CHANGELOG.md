@@ -4,6 +4,14 @@
 
 ### 22 de diciembre de 2026
 
+- Integrada y comprobada la escritura de la lista de videos en Supabase Storage privado desde GitHub Actions. El script compara contenidos y reemplaza el mismo JSON solo cuando cambia, sin commits automáticos; permisos del workflow reducidos a `contents: read`.
+- Creada por el usuario y probada la Edge Function `obtener-videos`, que entrega la lista del bucket privado a la web sin exponer claves privadas. Conectado el detalle a esa función y agregado el respaldo JSON local; comprobado el respaldo bloqueando la petición externa en DevTools.
+- Confirmada una ejecución real exitosa en `version-2` (`0f3b835`), con actualización del JSON local y del archivo en Supabase.
+- Retirado el paso de artefacto descargable del workflow; se conserva el respaldo local del proyecto.
+- Elegidas tres actualizaciones diarias a las 08:00, 14:00 y 20:00 de Argentina, reemplazando el plan horario. Programación todavía pendiente: el workflow actual solo responde a push en `version-2`.
+- Acordada conservación de registros por 7 días, pendiente de configurar y confirmar en GitHub. Revisado que el workflow de publicación de `main` se activa ante push; no se modificó esa rama ni se publicó la v2.
+- Actualizado el punto de continuación en `VERSION-2.md` para retomar desde otra PC. Los apuntes siguientes de esta fecha describen la etapa inicial, previa a la integración de Supabase.
+
 - Probada exitosamente la consulta real de YouTube en GitHub Actions sobre `version-2`; el usuario descargó el artefacto con 16 videos y lo colocó como JSON local en `public`.
 - Conectado «Recientes» al JSON local y a una utilidad para elegir hasta dos videos. La sección se oculta durante la carga, si hay error o si la lista está vacía; se vuelve a sortear al cambiar de programa. El usuario confirmó su funcionamiento; lint y build pasaron.
 - Documentado el plan para actualizar una única lista externa sin commits automáticos, el posible uso de Supabase gratuito y el respaldo local pendiente. Ningún servicio externo ni programación horaria están configurados todavía.

@@ -1,5 +1,35 @@
 # Versión 2: plan y checklist
 
+## Punto de continuación vigente — cierre del 22 de diciembre de 2026
+
+Este apartado reemplaza los estados anteriores sobre videos. Retomar desde aquí en la otra PC. Continuar guiando al usuario paso a paso: él implementa y el asistente explica y revisa, salvo pedido de cambios directos.
+
+### Ya realizado y comprobado
+
+- Creado Supabase en el plan gratuito y el bucket **privado** `videos-luzu`, limitado a JSON de 1 MB, sin versionado de objetos. Contiene `videos-luzu.json`.
+- Creada y probada por el usuario la Edge Function `obtener-videos`: lee ese archivo privado y entrega la lista a la web. URL: `https://axcquvcuucrinziqvsgn.supabase.co/functions/v1/obtener-videos`. El archivo original y las claves quedan privados; los datos que recibe el navegador son públicos y se pueden consultar/copiar.
+- La función admite GET y OPTIONS, usa `Headers` para CORS y permite los orígenes `http://localhost:5173` y `https://agustin-lovagnini.github.io`. La verificación JWT legacy está desactivada para permitir visitantes sin iniciar sesión. Su código se cargó en el panel de Supabase: falta guardar una copia en el repositorio para poder mantenerlo desde otra PC.
+- Guardados en GitHub Repository secrets `YOUTUBE_API_KEY` y `SUPABASE_SECRET_KEY`. No copiar sus valores a archivos, React, documentación, mensajes ni registros. La clave de Supabase para Actions se llamó `github_actualizar_videos`; tiene permisos elevados, no limitados a este archivo.
+- `scripts/actualizar-videos.mjs` lee el JSON privado, consulta el canal @luzutv y su lista de subidas, transforma hasta 16 videos válidos y compara el contenido. Escribe el JSON local y reemplaza el de Supabase solo cuando cada uno cambia. No genera commits ni hace push.
+- Prueba real exitosa en Actions, commit `0f3b835` de `version-2`: aparecieron los registros «Lista de videos actualizada.» y «Lista de Supabase actualizada.». Las claves se mostraron enmascaradas.
+- `ProgramaDetalle.jsx` consulta la función; si falla, intenta `public/videos-luzu.json` como respaldo local. Sortea hasta dos videos distintos al cambiar de programa, con enlaces externos a YouTube. Oculta Recientes durante carga o si ambas fuentes fallan o están vacías.
+- Confirmada la respuesta HTTP 200 y comprobado el respaldo bloqueando la petición a Supabase desde DevTools. Se indicó retirar ese bloqueo al terminar. Las dos peticiones vistas en desarrollo corresponden al comportamiento de StrictMode; no consultan YouTube Data API.
+- El workflow conserva `contents: read`. El usuario eliminó el paso `upload-artifact`: ya no se genera una copia descargable por ejecución. El respaldo `public/videos-luzu.json` sigue en el proyecto.
+
+### Decisiones y tareas pendientes
+
+- **Actualizar tres veces por día: 08:00, 14:00 y 20:00 de Argentina. No cada hora.** Con las dos consultas actuales a YouTube por ejecución serían unas 6 unidades diarias, sin contar pruebas o reintentos. Todavía no hay programación automática: el workflow solo se dispara con push a `version-2`.
+- No crear commits automáticos de videos. La actualización reemplaza el mismo objeto de Supabase. El respaldo local publicado queda en la versión incluida en el último despliegue; no se actualiza automáticamente por escribirlo en una ejecución temporal de Actions.
+- **Paso inmediato pendiente:** configurar 7 días de conservación de registros en GitHub → Settings → Actions (debajo de Tags, no Secrets and variables) → General → Artifact and log retention → 7 → Save. La última captura mostraba la pantalla de secretos; el cambio a 7 días NO está confirmado. Afecta los registros y artefactos del repositorio, no los archivos de Supabase o del proyecto.
+- Los registros se ven en Actions → ejecución → trabajo `actualizar` → paso «Consultar videos de YouTube». Permiten ver actualización, ausencia de cambios o errores de YouTube/Supabase. Usar la palabra «registros» al explicarlos. No confundir su caducidad con borrar necesariamente la fila de la ejecución.
+- Después, preparar juntos los horarios. GitHub ejecuta `schedule` desde la rama predeterminada (`main`); no basta con agregarlo solo en `version-2`. Se conversó un workflow mínimo en `main` que use el script de `version-2`, sin fusionar la app nueva. Aún no está creado.
+- Se revisó `main:.github/workflows/deploy.yml`: publica GitHub Pages ante cualquier push a `main`. Tener esto en cuenta antes de modificar esa rama: no publicar la v2 ni fusionar sin autorización. Diseñar primero cómo incorporar el reloj sin una publicación involuntaria.
+- Antes de borrar `version-2`, una vez integrada la versión definitiva, cambiar el workflow para usar `main` y comprobarlo. Las ejecuciones programadas pueden demorarse; no prometer exactitud al minuto.
+- Mejora pendiente: guardar el ID de la lista de subidas para evitar consultar el canal en cada ejecución. No es necesario para que funcione.
+- Mantener uso gratuito, sin activar facturación, pruebas pagas ni servicios pagos. Nunca solicitar secretos en el chat.
+
+Para retomar en otra PC: hacer commit y push de estos cambios desde esta computadora, traer la rama `version-2` en la otra y leer este apartado. No se hizo commit ni push desde el asistente.
+
 Este archivo reúne las ideas, los datos proporcionados y las tareas pendientes de la versión 2. Marcar una casilla cuando el trabajo esté terminado y comprobado.
 
 Usar este archivo como checklist de tareas pendientes. A medida que se completen cambios, registrarlos en `CHANGELOG.md` como historial de lo realizado; crearlo cuando se registre el primer cambio de la aplicación.
@@ -206,7 +236,7 @@ Se trabajó sobre parámetros, argumentos, `return`, `.find()`, `.map()`, `.filt
 
 El estado actual y el punto de continuación están en el apartado «Guardado para retomar — 22 de diciembre de 2026». Los apuntes anteriores se conservan como historial y pueden describir etapas ya superadas.
 
-### Guardado para retomar — 22 de diciembre de 2026
+### Registro histórico — primera sesión del 22 de diciembre de 2026 (superado)
 
 - Trabajar paso a paso con el usuario: él implementa y el asistente explica y revisa, salvo pedido explícito de cambios directos. Mantener React, Vite, JavaScript y CSS; no publicar ni fusionar la versión 2 sin autorización.
 - `scripts/actualizar-videos.mjs` ya consulta el canal y su lista de subidas, obtiene hasta 16 elementos, filtra incompletos y escribe `public/videos-luzu.json` solo cuando cambia. La clave se lee de `YOUTUBE_API_KEY`; nunca pedirla ni ponerla en código o capturas. El ID de la lista todavía se consulta en cada ejecución.
