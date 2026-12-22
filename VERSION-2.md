@@ -202,7 +202,23 @@ Se trabajó sobre parámetros, argumentos, `return`, `.find()`, `.map()`, `.filt
 
 ## Próximo trabajo en «Recientes»
 
-Actualmente siguen funcionando las dos noticias manuales de noticiasResumido.js. La sustitución por videos de YouTube está pendiente y se construirá junto con el usuario desde el principio, sin código ni configuración adelantados. No hay componentes, utilidades, estilos ni traducciones de esa integración nueva.
+**Acuerdo para la actualización automática:** mientras se desarrolla la versión 2, preparar un workflow programado en `main` que use el script de `version-2`, sin fusionar ni publicar la aplicación nueva. Antes de borrar `version-2`, después de integrar y comprobar la versión definitiva en `main`, cambiar el workflow para que use el script y los datos de `main` y verificar que la actualización siga funcionando. Queda pendiente definir y comprobar cómo se conserva el JSON y cómo llega al sitio publicado.
+
+El estado actual y el punto de continuación están en el apartado «Guardado para retomar — 22 de diciembre de 2026». Los apuntes anteriores se conservan como historial y pueden describir etapas ya superadas.
+
+### Guardado para retomar — 22 de diciembre de 2026
+
+- Trabajar paso a paso con el usuario: él implementa y el asistente explica y revisa, salvo pedido explícito de cambios directos. Mantener React, Vite, JavaScript y CSS; no publicar ni fusionar la versión 2 sin autorización.
+- `scripts/actualizar-videos.mjs` ya consulta el canal y su lista de subidas, obtiene hasta 16 elementos, filtra incompletos y escribe `public/videos-luzu.json` solo cuando cambia. La clave se lee de `YOUTUBE_API_KEY`; nunca pedirla ni ponerla en código o capturas. El ID de la lista todavía se consulta en cada ejecución.
+- Se hizo una prueba real en GitHub Actions sobre `version-2`, commit `55e574e`, con resultado exitoso y un artefacto descargable. Google Cloud mostró dos solicitudes y cero errores. El JSON descargado contenía 16 registros y fue colocado manualmente en `public/videos-luzu.json`.
+- En `ProgramaDetalle.jsx`, «Recientes» ya lee ese JSON local, usa `src/utils/elegirVideosAleatorios.js` para seleccionar hasta dos videos distintos y vuelve a sortear al cambiar el slug. No mostrar mensajes de carga ni error: ocultar el `<aside>` completo durante carga, ante error o si no hay videos. El usuario confirmó que funciona en el navegador; lint y build pasaron. Los videos no se actualizan automáticamente todavía.
+- El workflow actual en `version-2` se dispara con cada push a esa rama; la ejecución inicial generó un artefacto, no actualiza por sí sola el sitio ni guarda el JSON en el repositorio. Las actualizaciones locales a `checkout@v5`, `setup-node@v5` y `upload-artifact@v6` no se probaron todavía en GitHub. El workflow tiene localmente `contents: write` y un paso de `git status` añadidos durante una alternativa abandonada de commits; no hay paso de commit ni push. Antes de seguir, revisar y retirar esos permisos y pasos si se confirma el almacenamiento externo; aplicar permisos mínimos.
+- El usuario no quiere commits automáticos de videos. Se conversó usar Supabase Storage para reemplazar un mismo JSON público de hasta 16 videos, sin acumular versiones; no se ha creado cuenta, proyecto, bucket ni credencial y la elección no está definitivamente confirmada. Comprobar primero condiciones del plan gratuito, necesidad de tarjeta, límites, acceso público/CORS, caché y versionado; no vincular facturación ni activar planes pagos. El secreto de escritura permanecería en GitHub, nunca en el navegador.
+- Plan conversado: un workflow programado mínimo en `main` como reloj ejecutaría el script de `version-2`, sin fusionar ni publicar la app. No está creado. Antes de modificar `main`, comprobar el mecanismo de publicación real y su efecto. Antes de borrar `version-2`, una vez integrada y comprobada la versión definitiva, cambiar el reloj para usar `main` y verificarlo.
+- El usuario quiere que, si falla el almacenamiento externo o se alcanza una cuota, pueda mostrarse el JSON local como respaldo; esto todavía no está implementado. Si ambos fallan, ocultar la sección. No prometer que Supabase siempre permita leer datos anteriores si restringe el servicio.
+- Cifras conversadas: el JSON de la prueba ocupó 3.866 bytes; con 5 GB de transferencia y una descarga completa por lectura se estimaron unas 1,29 millones de lecturas por ciclo, sin contar otros usos ni caché. Supabase distingue cuotas de transferencia con y sin caché. Son aproximaciones, no garantías; verificar los límites vigentes, restricciones y condiciones antes de decidir.
+- Punto de continuación: explicar y acordar con el usuario el servicio de almacenamiento y revisar su plan gratuito sin solicitar ni crear credenciales por adelantado. Luego diseñar juntos escritura segura, comparación, fallback, pruebas y automatización; mantener separadas la actualización de datos y la publicación de la web.
+- Estado local al cierre: cambios sin commit en `.github/workflows/actualizar-videos.yml`, `src/pages/ProgramaDetalle/ProgramaDetalle.jsx`, `VERSION-2.md` y `CHANGELOG.md`; archivos nuevos `public/videos-luzu.json` y `src/utils/elegirVideosAleatorios.js`. Sin subir estos cambios no estarán disponibles en la otra computadora. No hacer commit ni push sin autorización explícita.
 
 ### Plan acordado para videos — 21 de diciembre de 2026
 
@@ -245,7 +261,7 @@ El usuario está usando APIs y Google Cloud por primera vez. Explicar cada conce
 9. [ ] Adaptar «Recientes» para leer el JSON y sortear dos videos por visita, con mensajes traducidos de carga, vacío y fallo. Conservar las noticias actuales hasta hacer la sustitución juntos.
 10. [ ] Comprobar enlaces, miniaturas, estabilidad del sorteo, cambio entre detalles, cuotas, errores, celular y accesibilidad. Actualizar documentación y publicar únicamente con autorización.
 
-### Guardado para retomar — cierre del 21 de diciembre de 2026
+### Registro histórico — cierre del 21 de diciembre de 2026 (superado)
 
 El usuario continuará en otra sesión. Revisado el archivo guardado `scripts/actualizar-videos.mjs`: contiene lectura de `process.env.YOUTUBE_API_KEY`, comprobación de clave, consulta del canal por forHandle=luzutv, extracción del ID de uploads y consulta de hasta 16 elementos de esa lista. Ambos fetch usan la clave en el encabezado x-goog-api-key, timeout de 10 segundos y comprobación HTTP. Después transforma los resultados a id, titulo, imagen (high/medium/default) y url, filtra los datos incompletos y detiene el script si no quedan videos válidos.
 

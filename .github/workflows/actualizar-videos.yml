@@ -8,12 +8,14 @@ on:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Descargar el código del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Preparar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "22"
 
@@ -23,8 +25,11 @@ jobs:
         run: node scripts/actualizar-videos.mjs
 
       - name: Guardar el archivo de videos
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: videos-luzu
           path: public/videos-luzu.json
           if-no-files-found: error
+          
+      - name: Revisar cambios en la lista
+        run: git status --short -- public/videos-luzu.json

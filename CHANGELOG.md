@@ -2,6 +2,13 @@
 
 ## Versión 2
 
+### 22 de diciembre de 2026
+
+- Probada exitosamente la consulta real de YouTube en GitHub Actions sobre `version-2`; el usuario descargó el artefacto con 16 videos y lo colocó como JSON local en `public`.
+- Conectado «Recientes» al JSON local y a una utilidad para elegir hasta dos videos. La sección se oculta durante la carga, si hay error o si la lista está vacía; se vuelve a sortear al cambiar de programa. El usuario confirmó su funcionamiento; lint y build pasaron.
+- Documentado el plan para actualizar una única lista externa sin commits automáticos, el posible uso de Supabase gratuito y el respaldo local pendiente. Ningún servicio externo ni programación horaria están configurados todavía.
+- Acordado estudiar un reloj mínimo en `main` que use el script de `version-2`, sin publicar la aplicación nueva, y cambiarlo a `main` antes de borrar esa rama. Pendiente revisar la publicación y los permisos.
+
 ### 21 de diciembre de 2026
 
 - Habilitada YouTube Data API v3 y verificada en consola la cuota diaria de 10.000 con uso inicial 0. El usuario creó una clave restringida a esa API y la guardó como YOUTUBE_API_KEY en GitHub Secrets.

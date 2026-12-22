@@ -5,26 +5,61 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import redesSociales from "../../data/redesSociales";
 import estaEnVivo from "../../utils/estaEnVivo";
-import {
-    traducirDia,
-    traducirHorario,
-    traducirRol,
-} from "../../utils/traduccionesProgramas";
+import { traducirDia, traducirHorario, traducirRol } from "../../utils/traduccionesProgramas";
 import "./ProgramaDetalle.css";
 import programasV2 from "../../data/programas-v2";
 import rutaAsset from "../../utils/rutaAsset";
 import obtenerProximosProgramas from "../../utils/obtenerProximosProgramas";
-import noticiasResumido from "../../data/noticiasResumido";
+import elegirVideosAleatorios from "../../utils/elegirVideosAleatorios";
 
 function ProgramaDetalle() {
     const { t } = useTranslation();
     const { slug } = useParams();
     const navegar = useNavigate();
     const [ahora, setAhora] = useState(() => new Date());
+    const [videos, setVideos] = useState([]);
+    const [errorVideos, setErrorVideos] = useState(false);
+    const [cargandoVideos, setCargandoVideos] = useState(true);
 
     const programa = programasV2.find((programa) => programa.slug === slug);
     const equipo = programa?.equipo || [];
 
+    // Carga y sortea videos al cambiar de programa; ignora cargas anteriores.
+    useEffect(() => {
+        let activa = true;
+        async function cargarVideos() {
+            setCargandoVideos(true);
+            setErrorVideos(false);
+            try {
+                const respuesta = await fetch(rutaAsset("videos-luzu.json"));
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo cargar la lista de videos");
+                }
+
+                const datos = await respuesta.json();
+                if (activa) {
+                    setVideos(elegirVideosAleatorios(datos));
+                }
+            } catch (error) {
+                if (activa) {
+                    console.error("Error al cargar los videos:", error);
+                    setErrorVideos(true);
+                }
+            } finally {
+                if (activa) {
+                    setCargandoVideos(false);
+                }
+            }
+        }
+
+        cargarVideos();
+        return () => {
+            activa = false;
+        };
+    }, [slug]);
+
+    // Actualiza la hora cada minuto para mantener la programación al día.
     useEffect(() => {
         const intervalo = window.setInterval(() => {
             setAhora(new Date());
@@ -33,6 +68,7 @@ function ProgramaDetalle() {
         return () => window.clearInterval(intervalo);
     }, []);
 
+    // Vuelve al inicio de la página al abrir otro programa.
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }, [slug]);
@@ -236,17 +272,29 @@ function ProgramaDetalle() {
                         </section>
                     </div>
 
-                    <aside className="programa-detalle__recientes">
-                        <h2>{t("detalle.recientes")}</h2>
-                        {noticiasResumido.map((noticia) => (
-                        <a key={noticia.id} href={noticia.nota} target="_blank" rel="noopener noreferrer">
-                            <article className="programa-detalle__reciente">
-                                <img src={noticia.imagen} className="programa-detalle__reciente-imagen" loading="lazy"/>
-                                <h3>{noticia.titulo}</h3>
-                            </article>
-                        </a>
-                        ))}
-                    </aside>
+                    {!cargandoVideos && !errorVideos && videos.length > 0 && (
+                        <aside className="programa-detalle__recientes">
+                            <h2>{t("detalle.recientes")}</h2>
+                            {videos.map((video) => (
+                                <a
+                                    key={video.id}
+                                    href={video.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <article className="programa-detalle__reciente">
+                                        <img
+                                            src={video.imagen}
+                                            alt=""
+                                            className="programa-detalle__reciente-imagen"
+                                            loading="lazy"
+                                        />
+                                        <h3>{video.titulo}</h3>
+                                    </article>
+                                </a>
+                            ))}
+                        </aside>
+                    )}
                 </section>
             </main>
 
