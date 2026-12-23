@@ -2,6 +2,14 @@
 
 ## Versión 2
 
+### 23 de diciembre de 2026
+
+- Preparada la rama `redisenio-impeccable` para conservar `version-2`; instalado Impeccable en el proyecto con hooks para Codex.
+- Documentadas paleta, contexto del producto y decisiones de diseño. Aprobadas y guardadas las imágenes de inicio y detalle en `.impeccable/mocks/approved/`.
+- Acordados filtros con catálogo completo, tarjetas con horarios permanentes y hover de elenco/degradado con borde coral a turquesa. Inicio con dos videos debajo de la grilla y detalle con tres en columna lateral.
+- Sin cambios en React ni CSS: implementación y revisión móvil pendientes. Probada otra ejecución manual del reloj de videos con actualización de Supabase; ejecución automática todavía sin confirmar.
+- Registrado el punto de continuación para retomar en casa con las referencias aprobadas y sin repetir la definición visual.
+
 ### 22 de diciembre de 2026
 
 - Creado `reloj-videos.yml` en `main` con horarios de 08:00, 14:00 y 20:00 de Argentina, ejecución manual y descarga del script desde `version-2`. Prueba manual exitosa con actualización de Supabase; queda por comprobar una ejecución programada. La publicación de la versión existente de `main` terminó correctamente.

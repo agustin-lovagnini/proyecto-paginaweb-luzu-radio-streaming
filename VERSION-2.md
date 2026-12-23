@@ -1,5 +1,62 @@
 # Versión 2: plan y checklist
 
+## Punto de continuación vigente — rediseño aprobado, 23 de diciembre de 2026
+
+Este apartado es el punto de continuación más reciente. Rama de trabajo: `redisenio-impeccable`, creada desde `version-2` para conservar esa versión. El usuario quiere continuar en casa y seguir aprendiendo paso a paso: él implementa, el asistente explica y revisa, salvo pedido de cambios directos.
+
+### Realizado en esta sesión
+
+- Instalado Impeccable 4.13.20 para Codex a nivel de proyecto en `.agents/skills/impeccable`, con hooks en `.codex/hooks.json`. La instalación incluye herramientas e instrucciones; no se modificó la interfaz React ni sus CSS.
+- Creado `PRODUCT.md` con contexto, restricciones y decisiones aprobadas. Leerlo antes de continuar.
+- Guardadas las referencias aprobadas: `.impeccable/mocks/approved/inicio-aprobado.png` y `.impeccable/mocks/approved/detalle-aprobado.png`, con sus archivos de aprobación `.json`. Esas imágenes son la referencia, no las propuestas intermedias rechazadas.
+- Inicio: estilo claro y colorido de la primera propuesta A, vivo arriba, grilla amplia con todos los programas y videos debajo. «Todos» muestra el catálogo completo, los días filtran sus programas y On-demand muestra su categoría; las seis tarjetas de la imagen solo son una muestra. Recientes queda después de todas las filas.
+- Tarjetas: nombre, días y horario visibles debajo de la imagen, «Ver programa →» a la derecha. Hover: aparecen elenco y degradado y el borde cambia de `#FD8088` a `#29D1C5`, sin elevar, ampliar o desplazar la tarjeta ni cambiar la posición del logo.
+- Inicio con dos videos: miniatura arriba, título real debajo y enlace a YouTube al final.
+- Detalle: banner con elenco a la derecha; logo centrado a la izquierda, cápsula compacta de días/horario y redes debajo. Cuerpo en dos columnas: izquierda con título, descripción, equipo pequeño y cuatro próximos programas; derecha con tres videos recientes apilados desde la altura de la descripción.
+- Mantener los recursos originales y datos reales, no las recreaciones de logos, personas ni los textos de muestra generados. Conservar los tres idiomas y los cálculos de programación. Aún no se implementaron estos diseños ni se verificó su adaptación móvil.
+- Probada otra ejecución manual exitosa del reloj (#2): «Lista de videos actualizada.» y «Lista de Supabase actualizada.». No quedó confirmada una ejecución automática; revisar Actions → Reloj de videos y buscar un evento `schedule`.
+- Desactivadas las estadísticas de Impeccable en la configuración de usuario de esta PC. El usuario autorizó aparte la consulta al catálogo visual y funcionó. Esa preferencia de estadísticas es local al usuario y no viaja con Git: comprobarla en casa, sin volver a solicitar una decisión ya tomada.
+
+### Cómo continuar en casa
+
+1. Subir esta rama desde la PC actual con los comandos de Git entregados al usuario; el asistente no ejecutó add, commit ni push.
+2. En casa: `git fetch origin`, `git switch redisenio-impeccable`, `git pull --ff-only`. Si la rama aún no existe localmente, crearla siguiendo `origin/redisenio-impeccable`.
+3. Leer este apartado y `PRODUCT.md`; abrir las dos imágenes aprobadas. La skill y los hooks viajan en el repositorio si se incluyen en el commit. No reinstalar ni rediseñar innecesariamente.
+4. Empezar la implementación por secciones con explicación y revisión. No se acordó aún cuál componente implementar primero. El detalle necesita pasar de dos a tres videos sin alterar los dos del inicio. La adaptación móvil queda por revisar con la interfaz real.
+5. No modificar `version-2` ni el reloj de `main`, que sigue leyendo su script desde `version-2`. No fusionar ni publicar sin autorización.
+
+La paleta y la propuesta tipográfica se documentan abajo y en `PRODUCT.md`. La base oscura sugerida inicialmente quedó descartada para el contenido principal: prevalecen las imágenes claras aprobadas.
+
+## Paleta de referencia para el rediseño — 23 de diciembre de 2026
+
+Guardada por pedido del usuario en la rama `redisenio-impeccable`. Es una referencia para preparar propuestas; no implica aplicar cambios visuales ni publicar la v2.
+
+### Colores proporcionados por el usuario
+
+| Color | Código | Referencia o uso propuesto |
+|---|---|---|
+| Celeste cielo | `#87CEEB` | Propuesto como color principal de la interfaz |
+| Naranja durazno | `#FFB17A` | Propuesto para destacados |
+| Rosa | `#FF8DA8` | Acento; posible uso en En vivo, tomando la imagen compartida como referencia |
+| Turquesa | `#38D1C4` | Referencia de identidad Luzu |
+| Amarillo | `#F7C317` | Referencia de identidad Luzu |
+| Rosa claro | `#F9D7F2` | Posibles fondos suaves o detalles |
+| Rojo | `#EA173E` | Posibles acentos puntuales |
+| Verde lima | `#C6FF00` | Color de Resumido, reservado para esa sección |
+
+### Base propuesta por el asistente
+
+Estos tonos y sus usos son una propuesta, no colores de marca confirmados por el usuario:
+
+| Uso | Color | Código |
+|---|---|---|
+| Fondo general | Negro suave | `#121212` |
+| Tarjetas y menú | Gris oscuro | `#202020` |
+| Texto principal | Blanco suave | `#F5F5F5` |
+| Texto secundario | Gris claro | `#BDBDBD` |
+
+Orientación propuesta: mantener una base oscura, elegir uno o dos acentos por sección y conservar los colores propios de los programas. No usar todos los acentos con la misma intensidad. Usar texto oscuro sobre los tonos claros y comprobar el contraste de las combinaciones finales. La asignación definitiva se revisará con el usuario antes de implementar el rediseño.
+
 ## Punto de continuación vigente — cierre del 22 de diciembre de 2026
 
 Este apartado reemplaza los estados anteriores sobre videos. Retomar desde aquí en la otra PC. Continuar guiando al usuario paso a paso: él implementa y el asistente explica y revisa, salvo pedido de cambios directos.
