@@ -151,14 +151,14 @@ if (contenidoSupabase !== contenidoNuevo) {
         body: contenidoNuevo,
         signal: AbortSignal.timeout(10000),
     });
-    
-    if (!respuestaSubida.ok) {
-    throw new Error(
-        `No se pudo actualizar Supabase. Código HTTP: ${respuestaSubida.status}`
-    );
-}
 
-console.log("Lista de Supabase actualizada.");
+    if (!respuestaSubida.ok) {
+        throw new Error(
+            `No se pudo actualizar Supabase. Código HTTP: ${respuestaSubida.status}`
+        );
+    }
+
+    console.log("Lista de Supabase actualizada.");
 } else {
     console.log("La lista de Supabase no cambió.");
 }

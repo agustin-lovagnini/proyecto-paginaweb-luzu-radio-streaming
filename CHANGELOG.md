@@ -4,6 +4,8 @@
 
 ### 22 de diciembre de 2026
 
+- Creado `reloj-videos.yml` en `main` con horarios de 08:00, 14:00 y 20:00 de Argentina, ejecución manual y descarga del script desde `version-2`. Prueba manual exitosa con actualización de Supabase; queda por comprobar una ejecución programada. La publicación de la versión existente de `main` terminó correctamente.
+- Confirmada por el usuario la conservación de 7 días en GitHub; la política vigente alcanza a nuevas ejecuciones, comprobaciones, estados, artefactos y registros. Antes de borrar `version-2`, cambiar el reloj a `main` y probarlo.
 - Integrada y comprobada la escritura de la lista de videos en Supabase Storage privado desde GitHub Actions. El script compara contenidos y reemplaza el mismo JSON solo cuando cambia, sin commits automáticos; permisos del workflow reducidos a `contents: read`.
 - Creada por el usuario y probada la Edge Function `obtener-videos`, que entrega la lista del bucket privado a la web sin exponer claves privadas. Conectado el detalle a esa función y agregado el respaldo JSON local; comprobado el respaldo bloqueando la petición externa en DevTools.
 - Confirmada una ejecución real exitosa en `version-2` (`0f3b835`), con actualización del JSON local y del archivo en Supabase.
