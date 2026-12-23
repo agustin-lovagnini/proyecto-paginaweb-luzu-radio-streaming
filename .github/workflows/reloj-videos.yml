@@ -1,0 +1,29 @@
+name: Reloj de videos
+
+on:
+  schedule:
+    - cron: "0 11,17,23 * * *"
+  workflow_dispatch:
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Descargar el código de version-2
+        uses: actions/checkout@v5
+        with:
+          ref: version-2
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Actualizar videos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/actualizar-videos.mjs
