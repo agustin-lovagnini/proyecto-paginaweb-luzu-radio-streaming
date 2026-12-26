@@ -21,6 +21,8 @@ Es un proyecto de desarrollo y estudio, sin fines de lucro y no oficial. Conserv
 
 ## Capacidades y restricciones
 
+- Tamaños acordados el 26 de diciembre de 2026 para inicio y detalle: mobile first, estilos base para menos de 768px; tablet desde `min-width: 768px`; escritorio desde `min-width: 1025px`. Mantener estos puntos de corte en el trabajo siguiente. Adaptar cada composición al espacio disponible y a las referencias aprobadas, sin asumir que todas las secciones deben conservar columnas de escritorio en tablet. Header y footer ya usan fila desde tablet; En vivo flotante solo en móvil, pues desde tablet está visible en el header.
+
 - Mantener React, Vite, JavaScript y CSS común. No incorporar Next.js, TypeScript ni Tailwind ni dependencias innecesarias.
 - Conservar la programación, los datos reales de programas e integrantes, los enlaces y las funciones existentes durante el rediseño.
 - Mantener español, inglés y portugués, con la preferencia de idioma guardada. Actualizar las traducciones cuando cambien textos.
@@ -61,6 +63,16 @@ Referencia aprobada por el usuario: `.impeccable/mocks/approved/detalle-aprobado
 - Adaptación móvil pendiente de revisión al implementar; conservar contenido y legibilidad, sin forzar dos columnas en pantallas estrechas.
 
 ## Forma de trabajo
+
+Estado al 26 de diciembre de 2026: el usuario dio por terminados header y footer. Continuar con el contenido del inicio. Decisión posterior que prevalece sobre las imágenes: el aviso de desarrollo permanece fijo y superpuesto al pie de la pantalla. Redes del header blancas con sombra negra en ambos tamaños. Separadores entre grupos del header solo en escritorio; footer sin barra lateral, con redes circulares centradas en móvil y menor separación en escritorio. Shop permanece en el header.
+
+Detalle móvil seleccionado y guardado el 26 de diciembre de 2026: `referencias-diseno/detalle-mobile.png`. Orden: header cerrado y volver; presentación rosa con logo, horario, redes y elenco apilados; nombre y descripción; equipo compacto en grilla de dos columnas; cuatro próximos programas en dos columnas; tres videos recientes apilados; footer aprobado con redes circulares. Botón En vivo flotante. La imagen representa tres tramos consecutivos del mismo scroll; no tres pantallas independientes. Sustituir las recreaciones y marcadores por recursos y datos reales.
+
+Menú y footer móviles aprobados el 26 de diciembre de 2026: `referencias-diseno/menu-footer-mobile.png`. Menú desplegado con logo, cierre, En vivo, selector ES/EN/PT, siete redes circulares de color y Shop. Footer con logo blanco, siete redes circulares grises y avisos dentro del flujo normal. No usar iconos cuadrados ni agregar enlace Programas al encabezado. Usar los logos e imagen de Shop originales. Esta aprobación reemplaza las propuestas móviles anteriores de esos bloques.
+
+Actualización del 26 de diciembre de 2026: antes de continuar implementando, definir todas las previews móviles de inicio, menú y detalle. Después retomar primero header y footer, y luego el contenido. El encabezado conserva Shop y no lleva enlace «Programas».
+
+Referencia del inicio móvil: `referencias-diseno/inicio-mobile.png`, organizada en tres tramos consecutivos del mismo scroll. Quitar la tira horizontal de logos solo en celular; reemplazar los botones de días por un selector nativo con Todos, lunes a sábado y On-demand. Mantener el catálogo completo en dos columnas y los dos videos apilados debajo. «En vivo» es un botón flotante rojo abajo a la derecha, con texto y punto blancos, no un título encima del reproductor. Evitar que el flotante oculte datos o controles. Menú abierto y detalle móvil siguen pendientes de definición; no aprobar por extensión los detalles recreados por la generación de imágenes.
 
 - Explicar y guiar paso a paso: el usuario está aprendiendo a usar Impeccable.
 - Revisar las propuestas antes de implementar cambios de interfaz. El usuario implementa con acompañamiento, salvo que pida cambios directos.

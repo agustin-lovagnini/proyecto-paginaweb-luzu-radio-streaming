@@ -2,6 +2,25 @@
 
 ## Versión 2
 
+### 26 de diciembre de 2026
+
+- Resumido: toda la franja verde abre su sitio, con foco visible, conservando frase superior y decoraciones. Ajustada la base móvil y la marca sin reducir flechas ni R por decisión del usuario.
+- Conservada react-fast-marquee; alturas 24/26/30px para móvil/tablet/escritorio. Se descartó reemplazarla con CSS propio.
+- Ajustado el vivo como mobile first: proporción 16/9, tamaños y espacios responsive, máximo de escritorio elegido de 760px, alineado a izquierda y fondo priorizado a la derecha.
+- Iniciada la adaptación de la galería únicamente por su fondo decorativo: alt vacío, ancho completo y alto proporcional sobre blanco, evitando ampliar las notas según la cantidad de tarjetas. Pendientes revisión visual, título, selector móvil, tarjetas y recientes.
+
+- Confirmados los puntos de corte para inicio y detalle: base móvil, tablet desde 768px y escritorio desde 1025px. Header y footer en fila desde tablet, con ajustes compactos; botón flotante solo en móvil. Usuario confirmó la adaptación y pidió mantener estas proporciones en el trabajo restante.
+
+- Reorganizados Header.css y Footer.css como mobile first: estilos móviles en la base y ajustes de escritorio desde 1025px; eliminados sus bloques max-width sin cambiar el diseño aprobado.
+
+- Guardada la imagen proporcionada `public/img/ilustraciones/luzu-offline.webp`. El inicio la muestra cuando ningún programa coincide con el horario argentino y vuelve al reproductor en horario, revisando cada 30 segundos. Es una decisión por programación, no detección del estado real ni de errores de YouTube. Texto alternativo traducido; la imagen proporcionada mantiene su texto en español.
+
+- Header y footer declarados terminados por el usuario, revisados durante el trabajo en escritorio y celular. Header con selector ES/EN/PT, En vivo, redes y Shop; sin enlace Programas. Separadores entre grupos en escritorio. Menú móvil con cierre, apertura suave, desplazamiento en pantallas bajas y redes en filas de cuatro y tres.
+- Iconos del header blancos con sombra negra en ambos tamaños, sin contorno negro. Footer con redes circulares grises, centradas en móvil y más juntas en escritorio; descartada la barra lateral del footer.
+- Por decisión expresa del usuario, conservar el aviso de desarrollo fijo y superpuesto abajo, aunque las previews lo mostraran dentro del flujo del footer.
+- Definidas referencias móviles de inicio, menú/footer y detalle, guardadas en referencias-diseno. Inicio móvil sin tira horizontal de logos, selector desplegable de días, catálogo completo en dos columnas, dos videos apilados y En vivo flotante. Detalle móvil con equipo y próximos en dos columnas y tres videos apilados.
+- Header y footer cerrados; no reabrir su diseño salvo pedido. El punto de continuación actualizado del contenido está en VERSION-2.md.
+
 ### 23 de diciembre de 2026
 
 - Preparada la rama `redisenio-impeccable` para conservar `version-2`; instalado Impeccable en el proyecto con hooks para Codex.

@@ -1,5 +1,32 @@
 # Versión 2: plan y checklist
 
+## Continuación actual — 26 de diciembre de 2026
+
+Actualización de tamaños confirmada: continuar inicio y detalle como mobile first con base móvil por debajo de 768px, tablet desde 768px y escritorio desde 1025px. Header y footer ya se adaptaron a esos tres tamaños y el usuario los confirmó. Mantener estos cortes al continuar con Resumido y el resto del contenido; adaptar la composición de cada sección sin alterar las decisiones de las referencias aprobadas.
+
+- Base sin media query: celular. Agregar ajustes con `@media (min-width: 768px)` y después `@media (min-width: 1025px)`; evitar duplicar la base en bloques max-width.
+- Los cortes indican el ancho de la ventana, no detectan el dispositivo. Tablet hereda la base y escritorio hereda también los ajustes de tablet; escribir solo las diferencias necesarias.
+- Header de tablet en fila con dimensiones compactas, footer en fila y En vivo flotante oculto desde 768px porque ya hay acceso visible en el header.
+- Al guiar cada cambio, explicar con palabras simples qué hace y por qué se recomienda antes de dar el código. Continuar por partes, sin adelantar cambios de otras secciones.
+
+El usuario confirmó header y footer terminados. Continuar con el contenido del inicio, de arriba hacia abajo: revisar Resumido, marquesinas, vivo, galería y videos. Seguir explicando paso a paso para que el usuario implemente; editar directamente cuando lo pida.
+
+Decisiones finales que prevalecen sobre las previews: conservar Shop; no agregar Programas al header; separadores y espacios entre En vivo, idiomas, redes y Shop en escritorio. Iconos del header blancos con sombra negra en escritorio y móvil. Footer con redes circulares grises, centradas en móvil, más juntas en escritorio y sin barra lateral. Mantener el aviso de desarrollo fijo y superpuesto abajo por pedido expreso del usuario.
+
+Las referencias están en `referencias-diseno/`, reorganizadas por el usuario en carpetas de escritorio y móvil; revisar las rutas actuales antes de abrirlas. El inicio móvil elimina la tira de logos (se conserva en escritorio), usa un selector de días en lugar de filas de botones y mantiene todos los programas en dos columnas. En vivo flotante rojo, sin título grande duplicado sobre el reproductor. Dos videos apilados después del catálogo completo. Detalle móvil aprobado con presentación vertical, descripción, equipo y próximos en grillas de dos columnas, tres recientes apilados y footer.
+
+### Avance de contenido y punto exacto para retomar
+
+- Resumido: franja verde completa convertida en enlace externo, sin enlaces anidados y con foco visible. Conservada la frase superior. Base de 54px y tipografía adaptable; el usuario decidió conservar tamaños existentes de flechas y R porque se ven bien en celular.
+- Marquesina: conservar `react-fast-marquee`, que el usuario confirmó que funciona bien. Se descartó la propuesta de reemplazarla con dos listas y CSS propio. Alturas de 24px móvil, 26px tablet y 30px escritorio; velocidad actual sin cambios.
+- Vivo: base sin altura mínima forzada y proporción 16/9; tablet con más espacio y borde; escritorio alineado a izquierda, padding `24px 5%`, ancho `min(66%, 760px)`. El usuario eligió ese tamaño tras descartar 900px por demasiado grande y 640px por pequeño. Fondo centrado en la base y `right center` en escritorio para priorizar el gráfico de la derecha.
+- Offline: imagen del usuario guardada en `public/img/ilustraciones/luzu-offline.webp`; se muestra si ningún programa está en horario argentino. Comprobación local cada 30 segundos con la utilidad existente. No consulta YouTube ni detecta su estado real o sus errores. Traducciones del texto alternativo en es/en/pt; texto de la imagen en español.
+- Grilla: únicamente iniciado el ajuste del fondo. Imagen decorativa con `alt=""`, ancho 100% y alto automático, sin `object-fit: cover`, fondo blanco de sección. Así no aumenta la escala de notas al agregar tarjetas; puede quedar blanco al final. Mantener imágenes existentes; probar Todos y días con pocos resultados antes de decidir si repetir el fondo.
+- **Retomar aquí:** confirmar visualmente el fondo de la grilla con Todos y filtros. Luego implementar título «Encontrá tu programa», selector de días en móvil, tarjetas con pie permanente y hover aprobado, distribución responsive y videos del inicio. El resto de la galería aún conserva el diseño anterior; no darlo por implementado.
+- Detalle: diseño aprobado en imágenes, implementación del rediseño todavía pendiente.
+
+No se ejecutaron commits ni push desde el asistente.
+
 ## Punto de continuación vigente — rediseño aprobado, 23 de diciembre de 2026
 
 Este apartado es el punto de continuación más reciente. Rama de trabajo: `redisenio-impeccable`, creada desde `version-2` para conservar esa versión. El usuario quiere continuar en casa y seguir aprendiendo paso a paso: él implementa, el asistente explica y revisa, salvo pedido de cambios directos.

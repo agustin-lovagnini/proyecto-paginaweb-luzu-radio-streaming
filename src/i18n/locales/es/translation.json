@@ -21,7 +21,8 @@
   "resumido": { "titulo": "TODAS LAS NOTICIAS RESUMIDAS EN UN SOLO LUGAR" },
   "streaming": {
     "fondo": "Fondo de la sección de streaming en vivo de Luzu TV",
-    "titulo": "Streaming en vivo de Luzu TV"
+    "titulo": "Streaming en vivo de Luzu TV",
+    "offline": "En este momento no estamos en vivo. ¡Te esperamos en el próximo vivo!"
   },
   "galeria": {
     "todos": "Todos",

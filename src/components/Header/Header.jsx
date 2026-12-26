@@ -28,43 +28,67 @@ function Header() {
                 aria-expanded={menuAbierto}
                 onClick={() => cambiarMenuAbierto(!menuAbierto)}
             >
-                {menuAbierto ? "X" : "\u2630"}
+                <i
+                    className={`fa-solid ${menuAbierto ? "fa-xmark" : "fa-bars"}`}
+                    aria-hidden="true"
+                />
             </button>
 
             <nav
                 className={`encabezado-sitio__menu ${menuAbierto ? "encabezado-sitio__menu--abierto" : ""}`}
                 aria-label={t("comun.redesSociales")}
             >
-                <div role="group" aria-label={t("idiomas.selector")}>
+
+                <a
+                    href="https://www.youtube.com/channel/UCTHaNTsP7hsVgBxARZTuajw/live"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="encabezado-sitio__boton-vivo"
+                >
+                    <span className="fa fa-circle" aria-hidden="true"></span>
+                    <span>{t("comun.enVivo")}</span>
+                </a>
+
+                <div
+                    className="encabezado-sitio__idiomas"
+                    role="group"
+                    aria-label={t("idiomas.selector")}
+                >
                     <button
                         type="button"
+                        aria-label={t("idiomas.es")}
+                        lang="es"
                         onClick={() => {
                             i18n.changeLanguage("es");
                             localStorage.setItem("idioma", "es");
                         }}
                         aria-pressed={i18n.resolvedLanguage === "es"}
                     >
-                        {t("idiomas.es")}
+                        ES
                     </button>
                     <button
                         type="button"
+                        aria-label={t("idiomas.en")}
+                        lang="en"
                         onClick={() => {
                             i18n.changeLanguage("en");
                             localStorage.setItem("idioma", "en");
                         }}
                         aria-pressed={i18n.resolvedLanguage === "en"}
                     >
-                        {t("idiomas.en")}
+                        EN
                     </button>
                     <button
                         type="button"
+                        aria-label={t("idiomas.pt")}
+                        lang="pt"
                         onClick={() => {
                             i18n.changeLanguage("pt");
                             localStorage.setItem("idioma", "pt");
                         }}
                         aria-pressed={i18n.resolvedLanguage === "pt"}
                     >
-                        {t("idiomas.pt")}
+                        PT
                     </button>
                 </div>
                 <ul className="encabezado-sitio__redes">
@@ -82,16 +106,6 @@ function Header() {
                         </li>
                     ))}
                 </ul>
-
-                <a
-                    href="https://www.youtube.com/channel/UCTHaNTsP7hsVgBxARZTuajw/live"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="encabezado-sitio__boton-vivo"
-                >
-                    <span className="fa fa-circle" aria-hidden="true"></span>
-                    <span>{t("comun.enVivo")}</span>
-                </a>
 
                 <a
                     href="https://luzutv.shop/"

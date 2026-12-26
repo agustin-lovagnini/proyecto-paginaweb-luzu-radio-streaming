@@ -68,7 +68,7 @@ function GaleriaProgramas() {
                     src={rutaAsset(
                         "img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp",
                     )}
-                    alt={t("galeria.fondo")}
+                    alt=""
                 />
             </picture>
 

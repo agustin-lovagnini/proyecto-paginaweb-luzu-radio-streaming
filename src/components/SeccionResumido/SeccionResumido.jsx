@@ -10,7 +10,12 @@ function SeccionResumido() {
                 {t('resumido.titulo')}
             </h2>
 
-            <div className="seccion-resumido__contenido">
+            <a
+                className="seccion-resumido__contenido"
+                href="https://www.resumido.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <div className="seccion-resumido__decoracion">
                     <img
                         className="seccion-resumido__r"
@@ -33,13 +38,7 @@ function SeccionResumido() {
                 </div>
 
                 <h3 className="seccion-resumido__marca">
-                    <a
-                        href="https://www.resumido.info/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        RESUMIDO
-                    </a>
+                    RESUMIDO
                 </h3>
 
                 <div className="seccion-resumido__decoracion">
@@ -62,7 +61,7 @@ function SeccionResumido() {
                         aria-hidden="true"
                     />
                 </div>
-            </div>
+            </a>
         </section>
     )
 }
