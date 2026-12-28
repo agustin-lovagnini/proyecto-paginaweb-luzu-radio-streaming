@@ -27,6 +27,63 @@
     background: rgba(255, 255, 255, 0);
 }
 
+.galeria-programas__titulo {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 28px auto 16px;
+    padding: 12px 24px;
+    border: 4px solid var(--bg-color-icons);
+    border-radius: 18px;
+    background-color: var(--bg-color-primario);
+    color: #1c1c1c;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.galeria-programas__selector {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 32px);
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.galeria-programas__selector label {
+    display: block;
+    width: fit-content;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1c1c1c;
+    font-weight: 700;
+}
+
+.galeria-programas__selector select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 2px solid var(--bg-color-icons);
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #1c1c1c;
+    font: inherit;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.galeria-programas__selector select:focus-visible {
+    outline: 3px solid #29d1c5;
+    outline-offset: 3px;
+}
+
 .galeria-programas__lista {
     padding: clamp(34px, 6vw, 56px) clamp(18px, 6vw, 34px) 64px;
     display: flex;
@@ -134,7 +191,7 @@
 .galeria-programas__filtros {
     position: relative;
     z-index: 1;
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
@@ -221,6 +278,16 @@
 .galeria-programas__filtros button:focus-visible {
     outline: 3px solid var(--bg-color-secundario);
     outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .galeria-programas__selector {
+        display: none;
+    }
+
+    .galeria-programas__filtros {
+        display: flex;
+    }
 }
 
 @media (min-width: 1025px) {

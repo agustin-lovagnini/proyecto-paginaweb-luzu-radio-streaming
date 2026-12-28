@@ -72,6 +72,31 @@ function GaleriaProgramas() {
                 />
             </picture>
 
+            <h2 className="galeria-programas__titulo">{t("galeria.titulo")}</h2>
+
+            <div className="galeria-programas__selector">
+                <label htmlFor="filtro-programas">
+                    {t("galeria.mostrarProgramas")}
+                </label>
+
+                <select
+                    id="filtro-programas"
+                    value={diaSeleccionado}
+                    onChange={(evento) => setDiaSeleccionado(evento.target.value)}
+                >
+                    {opcionesDias.map((dia) => (
+                        <option key={dia} value={dia}>
+                            {dia === "todos"
+                                ? t("galeria.todosProgramas")
+                                : dia === "on-demand"
+                                    ? t("galeria.onDemand")
+                                    : traducirDia(t, dia)}
+                        </option>
+                    ))}
+
+                </select>
+            </div>
+
             <ul className="galeria-programas__filtros">
                 {opcionesDias.map((dia) => (
                     <li key={dia}>

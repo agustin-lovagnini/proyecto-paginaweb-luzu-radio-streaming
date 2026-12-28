@@ -25,6 +25,9 @@
     "offline": "En este momento no estamos en vivo. ¡Te esperamos en el próximo vivo!"
   },
   "galeria": {
+    "titulo": "Encontrá tu programa",
+    "mostrarProgramas": "Mostrar programas",
+    "todosProgramas": "Todos los programas",
     "todos": "Todos",
     "onDemand": "On-demand",
     "sinProgramas": "No hay programas disponibles",

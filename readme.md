@@ -97,6 +97,25 @@ Luego abrir la URL que muestra Vite, normalmente:
 http://localhost:5173/
 ```
 
+### Abrir desde el celular en la misma red Wi-Fi
+
+1. Conectar la computadora y el celular al mismo Wi-Fi.
+2. En Bash, dentro de la carpeta del proyecto, ejecutar:
+
+   ```bash
+   npm run dev -- --host 0.0.0.0
+   ```
+
+3. Abrir en el navegador del celular la dirección `Network` que muestra Vite. Por ejemplo, si la IPv4 de la computadora es `192.168.0.10`:
+
+   ```text
+   http://192.168.0.10:5173
+   ```
+
+La dirección es un ejemplo: puede cambiar entre redes o computadoras. Para consultar la actual en Windows, ejecutar `ipconfig` y buscar «Dirección IPv4» en el adaptador Wi-Fi. Si Vite usa otro puerto, reemplazar `5173` por el que indique la terminal.
+
+Mantener la computadora encendida y la terminal abierta. Si Windows solicita permiso de firewall, permitir el acceso en redes privadas. Desde el celular se usa la IP de la computadora, no `localhost` ni `0.0.0.0`.
+
 ## Validar el proyecto
 
 ```bash

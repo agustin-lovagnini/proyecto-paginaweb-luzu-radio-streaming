@@ -25,6 +25,9 @@
     "offline": "We are not live right now. See you at the next live stream!"
   },
   "galeria": {
+    "titulo": "Find your show",
+    "mostrarProgramas": "Show programs",
+    "todosProgramas": "All programs",
     "todos": "All",
     "onDemand": "On-demand",
     "sinProgramas": "No shows available",
