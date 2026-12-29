@@ -1,6 +1,29 @@
 # Versión 2: plan y checklist
 
-## Continuación actual — 26 de diciembre de 2026
+## Continuación vigente — 29 de diciembre de 2026
+
+**Inicio terminado y confirmado por el usuario. Próximo paso: implementar ProgramaDetalle con el diseño aprobado.** Este apartado prevalece sobre los pendientes históricos de abajo. Conservar la rama de trabajo `redisenio-impeccable`; no fusionar ni cambiar `version-2` o `main` sin autorización.
+
+### Inicio completado y decisiones finales
+
+- Header y footer aprobados; conservar Shop, idiomas, redes y aviso fijo de desarrollo. Resumido completo clickeable, marquesinas con `react-fast-marquee` y vivo/offline según programación argentina.
+- Galería: dos columnas en móvil y tablet, tres en escritorio. Selector de días móvil, botones desde tablet. Todos muestra el catálogo completo; días filtran y ordenan por horario; On-demand muestra su categoría. No agregar domingo.
+- Retirado por pedido del usuario el título «Encontrá tu programa». No restaurarlo.
+- Tarjetas con nombre, días y horario permanentes debajo de la imagen; alturas iguales por fila. Hover/foco con borde de `#fd8088` a `#29d1c5`, degradado y elenco, sin ampliar ni desplazar la tarjeta. Esquinas de imágenes redondeadas; elenco de TDA alineado abajo y ampliado al 60 % del ancho. Transición suave del degradado y respeto de movimiento reducido.
+- Franja de programas de escritorio conservada. Limpiados nombres y descripciones ocultos que no se mostraban; siguen logos, elenco y horarios. Agregada reducción de movimiento.
+- Creado `src/components/VideosRecientes/`, después de todo el catálogo y antes de la marquesina final. Usa los primeros dos elementos de la lista de subidas, sin sorteo. Diseño B elegido: franja celeste, «Lo último de LUZU» con ícono de YouTube, tarjetas blancas con borde coral, miniatura arriba con ícono de reproducción y título real debajo. El usuario quitó «Ver en YouTube» y su ícono externo; la tarjeta sigue siendo enlace. Una columna móvil y dos desde 768px; ancho máximo actual de 900px. Encabezado traducido a es/en/pt.
+- Fondo común de galería y videos en `.pagina-inicio__contenido`, dentro de `main.pagina-inicio`. Conservadas imágenes existentes por tamaño, con ancho proporcional y repetición vertical. Gradiente blanco en extremos de cada repetición para suavizar uniones; `--alto-fondo` conserva la proporción y `--desvanecido` controla la suavidad. El resto de secciones conserva sus fondos.
+- Carga compartida extraída a `src/utils/obtenerVideos.js`: consulta Supabase con espera máxima de 10 segundos por intento y respaldo `public/videos-luzu.json`. Inicio y detalles usan la utilidad. `elegirVideosAleatorios.js` solo selecciona videos de una lista; detalles conserva sus dos aleatorios hasta implementar el diseño de tres.
+- Limpieza: retirados estilos antiguos `galeria-programas__texto`, transición de zoom sin uso, variable `--logo-offset`, traducción `galeria.fondo` y datos manuales `src/data/noticiasResumido.js`. Corregida la referencia obsoleta en README.
+
+### Validación y siguiente paso
+
+- Build de producción y ESLint de `src` pasaron durante el trabajo. El usuario confirmó visualmente el inicio; no se realizó una verificación automatizada del navegador por parte del asistente.
+- Mantener mobile first: base móvil, tablet desde 768px y escritorio desde 1025px. Conservar recursos originales, datos reales y traducciones. Seguir explicando por partes qué se cambia y por qué; editar directamente cuando lo pida.
+- **Retomar en detalles:** banner con logo, días/horario y redes a la izquierda y elenco a la derecha; descripción, equipo compacto y próximos programas a la izquierda; tres videos recientes a la derecha. Móvil: presentación vertical, equipo y próximos en dos columnas y videos apilados. Usar las referencias aprobadas; no reabrir el diseño de inicio, header ni footer sin pedido.
+- El asistente no hizo add, commit, push, fusión ni publicación. Los cambios todavía deben guardarse en Git por decisión del usuario.
+
+## Registro histórico — 26 de diciembre de 2026
 
 Actualización de tamaños confirmada: continuar inicio y detalle como mobile first con base móvil por debajo de 768px, tablet desde 768px y escritorio desde 1025px. Header y footer ya se adaptaron a esos tres tamaños y el usuario los confirmó. Mantener estos cortes al continuar con Resumido y el resto del contenido; adaptar la composición de cada sección sin alterar las decisiones de las referencias aprobadas.
 

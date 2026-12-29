@@ -36,9 +36,7 @@ function ProgramacionResumen() {
                 <ul className="programacion-resumen__lista">
                     {programas.map((programa) => {
                         const esOnDemand = programa.tipo === 'on-demand'
-                        const equipo = programa.equipo || []
-                        const elenco = equipo.map((integrante) => integrante.nombre).join(', ')
-
+                        
                         const logo = programa.imagenes?.logo
                             ? rutaAsset(programa.imagenes.logo)
                             : null
@@ -128,14 +126,7 @@ function ProgramacionResumen() {
                                             )}
                                         </span>
 
-                                        <span className="programacion-resumen__expandido">
-                                            <strong className="programacion-resumen__elenco-texto">
-                                                {elenco}
-                                            </strong>
-                                            <span className="programacion-resumen__descripcion">
-                                                {t(`descripciones.${slug}`, { defaultValue: '' })}
-                                            </span>
-                                        </span>
+                                        
                                     </span>
 
                                     <span className="sr-only">{`${programa.nombre}: ${horario}`}</span>

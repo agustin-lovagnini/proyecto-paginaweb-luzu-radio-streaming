@@ -1,4 +1,7 @@
 {
+  "videosRecientes": {
+    "titulo": "Novidades da LUZU"
+  },
   "saludo": "Olá",
   "idiomas": {
     "selector": "Idioma",
@@ -25,13 +28,12 @@
     "offline": "Não estamos ao vivo neste momento. Esperamos você na próxima transmissão!"
   },
   "galeria": {
-    "titulo": "Encontre seu programa",
+    "verPrograma": "Ver programa",
     "mostrarProgramas": "Mostrar programas",
     "todosProgramas": "Todos os programas",
     "todos": "Todos",
     "onDemand": "On-demand",
     "sinProgramas": "Não há programas disponíveis",
-    "fondo": "Fundo principal da página inicial da Luzu TV",
     "elenco": "Elenco de {{programa}}"
   },
   "programacion": {

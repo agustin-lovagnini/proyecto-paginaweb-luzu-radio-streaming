@@ -1,4 +1,7 @@
 {
+  "videosRecientes": {
+    "titulo": "Latest from LUZU"
+  },
   "saludo": "Hello",
   "idiomas": {
     "selector": "Language",
@@ -25,13 +28,12 @@
     "offline": "We are not live right now. See you at the next live stream!"
   },
   "galeria": {
-    "titulo": "Find your show",
+    "verPrograma": "View show",
     "mostrarProgramas": "Show programs",
     "todosProgramas": "All programs",
     "todos": "All",
     "onDemand": "On-demand",
     "sinProgramas": "No shows available",
-    "fondo": "Main background of the Luzu TV home page",
     "elenco": "Cast of {{programa}}"
   },
   "programacion": {

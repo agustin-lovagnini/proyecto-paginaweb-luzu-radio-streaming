@@ -2,6 +2,15 @@
 
 ## Versión 2
 
+### 29 de diciembre de 2026
+
+- Inicio terminado y confirmado por el usuario. Galería responsive con filtros, horarios permanentes, alturas parejas, hover de elenco/degradado, bordes coral/turquesa y movimiento reducido. Retirado «Encontrá tu programa» por decisión del usuario.
+- Videos recientes con diseño B: fondo celeste, tarjetas con borde coral, miniatura y reproducción arriba y título real debajo. Dos primeras subidas; una columna móvil y dos desde tablet. Retirado el texto «Ver en YouTube»; la tarjeta completa mantiene el enlace.
+- Extraída la consulta Supabase/respaldo local a `obtenerVideos.js`, compartida por inicio y detalles; conservado el sorteo independiente en detalles.
+- Fondo continuo para grilla y videos, con imágenes responsive repetidas y desvanecido blanco para suavizar las uniones.
+- Limpiados estilos, variables, traducciones y datos de noticias manuales sin uso; actualizada su referencia en README.
+- Compilación y ESLint pasaron durante el trabajo. Próximo paso registrado: rediseño de detalles según referencias aprobadas, con tres videos. Sin commit, push ni publicación del asistente.
+
 ### 26 de diciembre de 2026
 
 - Resumido: toda la franja verde abre su sitio, con foco visible, conservando frase superior y decoraciones. Ajustada la base móvil y la marca sin reducir flechas ni R por decisión del usuario.

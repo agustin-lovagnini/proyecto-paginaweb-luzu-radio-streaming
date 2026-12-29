@@ -2,4 +2,36 @@
   min-height: 100vh;
   display: flex; 
   flex-direction: column;
+  background-color: #ffffff;
+}
+
+.pagina-inicio__contenido {
+  display: flow-root;
+  background-color: #ffffff;
+  --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp');
+  --alto-fondo: 608.974359vw;
+  --desvanecido: clamp(24px, 4vw, 72px);
+  background-image:
+    linear-gradient(to bottom,
+      #ffffff 0,
+      transparent var(--desvanecido),
+      transparent calc(100% - var(--desvanecido)),
+      #ffffff 100%),
+    var(--fondo-imagen);
+  background-position: center top;
+  background-size: 100% var(--alto-fondo);
+  background-repeat: repeat-y;
+}
+
+@media (min-width: 1025px) {
+  .pagina-inicio__contenido {
+    --alto-fondo: 56.25vw;
+    --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp');
+  }
+}
+
+@media (min-width: 1920px) {
+  .pagina-inicio__contenido {
+    --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop-2560×1440.webp');
+  }
 }

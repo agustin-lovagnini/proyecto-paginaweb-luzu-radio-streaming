@@ -49,30 +49,6 @@ function GaleriaProgramas() {
 
     return (
         <section className="galeria-programas">
-            <picture className="galeria-programas__fondo">
-                <source
-                    media="(min-width: 1920px)"
-                    srcSet={rutaAsset(
-                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop-2560×1440.webp",
-                    )}
-                    type="image/webp"
-                />
-                <source
-                    media="(min-width: 1025px)"
-                    srcSet={rutaAsset(
-                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp",
-                    )}
-                    type="image/webp"
-                />
-                <img
-                    src={rutaAsset(
-                        "img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp",
-                    )}
-                    alt=""
-                />
-            </picture>
-
-            <h2 className="galeria-programas__titulo">{t("galeria.titulo")}</h2>
 
             <div className="galeria-programas__selector">
                 <label htmlFor="filtro-programas">
@@ -123,46 +99,62 @@ function GaleriaProgramas() {
 
             <div className="galeria-programas__lista">
                 {programasFiltrados.map((programa) => (
-                    <article className="galeria-programas__programa" key={programa.id}>
+                    <article
+                        className="galeria-programas__programa"
+                        data-programa={programa.slug}
+                        key={programa.id}
+                    >
                         <Link to={`/programas/${programa.slug}`}>
-                            <img
-                                className="galeria-programas__imagen"
-                                src={rutaAsset(programa.imagenes.banner)}
-                                alt={programa.nombre}
-                                loading="lazy"
-                            />
-
-                            { }
-                            <div className="galeria-programas__superpuesta">
-                                <p className="galeria-programas__texto">
-                                    {programa.tipo === "on-demand" ? (
-                                        <span>{t("comun.onDemand")}</span>
-                                    ) : (
-                                        <>
-                                            <span>
-                                                {programa.dias.join(",") ===
-                                                    "lunes,martes,miercoles,jueves,viernes"
-                                                    ? traducirDia(t, "lunes a viernes")
-                                                    : programa.dias
-                                                        .map((dia) => traducirDia(t, dia))
-                                                        .join(" - ")}
-                                            </span>
-                                            <span>
-                                                {traducirHorario(
-                                                    t,
-                                                    `${programa.inicio} a ${programa.fin}`,
-                                                )}
-                                            </span>
-                                        </>
-                                    )}
-                                </p>
-
+                            <div className="galeria-programas__visual">
                                 <img
-                                    className="galeria-programas__elenco"
-                                    src={rutaAsset(programa.imagenes.elenco)}
-                                    alt={t("galeria.elenco", { programa: programa.nombre })}
+                                    className="galeria-programas__imagen"
+                                    src={rutaAsset(programa.imagenes.banner)}
+                                    alt={programa.nombre}
                                     loading="lazy"
                                 />
+
+                                <div className="galeria-programas__superpuesta">
+                                    <img
+                                        className="galeria-programas__elenco"
+                                        src={rutaAsset(programa.imagenes.elenco)}
+                                        alt={t("galeria.elenco", { programa: programa.nombre })}
+                                        loading="lazy"
+                                    />
+                                </div>
+                            </div>
+                            <div className="galeria-programas__pie">
+                                <div className="galeria-programas__informacion">
+                                    <h3>{programa.nombre}</h3>
+                                    <p className="galeria-programas__horario">
+                                        {programa.tipo === "on-demand" ? (
+                                            <span>{t("comun.onDemand")}</span>
+                                        ) : (
+                                            <>
+                                                <span>
+                                                    {programa.dias.join(",") ===
+                                                        "lunes,martes,miercoles,jueves,viernes"
+                                                        ? traducirDia(t, "lunes a viernes")
+                                                        : programa.dias
+                                                            .map((dia) => traducirDia(t, dia))
+                                                            .join(" - ")}
+                                                </span>
+                                                <span>
+                                                    {traducirHorario(
+                                                        t,
+                                                        `${programa.inicio} a ${programa.fin}`,
+                                                    )}
+                                                </span>
+                                            </>
+                                        )}
+                                    </p>
+                                </div>
+
+                                <span className="galeria-programas__ver">
+                                    <span className="galeria-programas__ver-texto">
+                                        {t("galeria.verPrograma")}
+                                    </span>
+                                    <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </span>
                             </div>
                         </Link>
                     </article>

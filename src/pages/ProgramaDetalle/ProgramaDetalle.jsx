@@ -15,27 +15,7 @@ import programasV2 from "../../data/programas-v2";
 import rutaAsset from "../../utils/rutaAsset";
 import obtenerProximosProgramas from "../../utils/obtenerProximosProgramas";
 import elegirVideosAleatorios from "../../utils/elegirVideosAleatorios";
-
-const URL_VIDEOS =
-    "https://axcquvcuucrinziqvsgn.supabase.co/functions/v1/obtener-videos";
-
-async function leerVideos(url) {
-    const respuesta = await fetch(url, {
-        signal: AbortSignal.timeout(10000),
-    });
-
-    if (!respuesta.ok) {
-        throw new Error("No se pudo cargar la lista de videos");
-    }
-
-    const datos = await respuesta.json();
-
-    if (!Array.isArray(datos) || datos.length === 0) {
-        throw new Error("La lista de videos está vacía o no es válida");
-    }
-
-    return datos;
-}
+import obtenerVideos from "../../utils/obtenerVideos";
 
 function ProgramaDetalle() {
     const { t } = useTranslation();
@@ -56,13 +36,7 @@ function ProgramaDetalle() {
             setCargandoVideos(true);
             setErrorVideos(false);
             try {
-                let datos;
-
-                try {
-                    datos = await leerVideos(URL_VIDEOS);
-                } catch {
-                    datos = await leerVideos(rutaAsset("videos-luzu.json"));
-                }
+                const datos = await obtenerVideos();
                 if (activa) {
                     setVideos(elegirVideosAleatorios(datos));
                 }
