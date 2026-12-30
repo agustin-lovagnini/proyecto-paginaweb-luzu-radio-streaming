@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import redesSociales from "../../data/redesSociales";
@@ -20,7 +20,6 @@ import obtenerVideos from "../../utils/obtenerVideos";
 function ProgramaDetalle() {
     const { t } = useTranslation();
     const { slug } = useParams();
-    const navegar = useNavigate();
     const [ahora, setAhora] = useState(() => new Date());
     const [videos, setVideos] = useState([]);
     const [errorVideos, setErrorVideos] = useState(false);
@@ -38,7 +37,7 @@ function ProgramaDetalle() {
             try {
                 const datos = await obtenerVideos();
                 if (activa) {
-                    setVideos(elegirVideosAleatorios(datos));
+                    setVideos(elegirVideosAleatorios(datos, 3));
                 }
             } catch (error) {
                 if (activa) {
@@ -107,21 +106,16 @@ function ProgramaDetalle() {
         <>
             <Header />
 
-            <main className="programa-detalle">
-                <button
-                    type="button"
-                    className="programa-detalle__boton-volver"
-                    aria-label={t("detalle.volver")}
-                    onClick={() => navegar(-1)}
-                >
+            <main
+                className="programa-detalle"
+                style={{ "--programa-color": programa.color || "#fce8ef" }}
+            >
+                <Link to="/" className="programa-detalle__boton-volver">
                     <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                </button>
+                    <span>{t("detalle.volver")}</span>
+                </Link>
 
-                <section
-                    className="programa-detalle__hero"
-                >
-
-
+                <section className="programa-detalle__hero">
                     <div className="programa-detalle__contenido">
                         {rutaLogoPrograma && (
                             <img
@@ -173,18 +167,16 @@ function ProgramaDetalle() {
                                 </a>
                             ))}
                         </nav>
-</div>
-                        <img
-    className="programa-detalle__hero-imagen"
-    src={rutaAsset(programa.imagenes.elenco)}
-    alt=""
-/>
-                    
+                    </div>
+                    <img
+                        className="programa-detalle__hero-imagen"
+                        src={rutaAsset(programa.imagenes.elenco)}
+                        alt=""
+                    />
                 </section>
 
                 <section className="programa-detalle__cuerpo">
                     <div className="programa-detalle__principal">
-
                         <div className="programa-detalle__presentacion">
                             <h1>{programa.nombre}</h1>
                             <p className="programa-detalle__descripcion">
@@ -232,19 +224,34 @@ function ProgramaDetalle() {
                                         className="programa-detalle__proximo"
                                         key={`${proximoPrograma.slug}-${proximoPrograma.diaEmision}`}
                                     >
-                                        <span>{traducirDia(t, proximoPrograma.diaEmision)}</span>
-                                        <span>
-                                            {traducirHorario(
-                                                t,
-                                                `${proximoPrograma.inicio} a ${proximoPrograma.fin}`,
-                                            )}
-                                        </span>
-                                        <strong>{proximoPrograma.nombre}</strong>
-                                        <p>
-                                            {t(`descripciones.${proximoPrograma.slug}`, {
-                                                defaultValue: "",
-                                            })}
-                                        </p>
+                                        <Link to={`/programas/${proximoPrograma.slug}`}>
+                                            <img
+                                                className="programa-detalle__proximo-imagen"
+                                                src={rutaAsset(proximoPrograma.imagenes.banner)}
+                                                alt=""
+                                                loading="lazy"
+                                            />
+
+                                            <div className="programa-detalle__proximo-pie">
+                                                <div>
+                                                    <h3>{proximoPrograma.nombre}</h3>
+
+                                                    <p>
+                                                        {traducirDia(t, proximoPrograma.diaEmision)}
+                                                        {" · "}
+                                                        {traducirHorario(
+                                                            t,
+                                                            `${proximoPrograma.inicio} a ${proximoPrograma.fin}`,
+                                                        )}
+                                                    </p>
+                                                </div>
+
+                                                <i
+                                                    className="fa-solid fa-arrow-right"
+                                                    aria-hidden="true"
+                                                />
+                                            </div>
+                                        </Link>
                                     </article>
                                 ))}
                             </div>
@@ -253,7 +260,10 @@ function ProgramaDetalle() {
 
                     {!cargandoVideos && !errorVideos && videos.length > 0 && (
                         <aside className="programa-detalle__recientes">
-                            <h2>{t("detalle.recientes")}</h2>
+                            <h2>
+    <i className="fa-brands fa-youtube" aria-hidden="true"></i>
+    <span>{t("videosRecientes.titulo")}</span>
+</h2>
                             {videos.map((video) => (
                                 <a
                                     key={video.id}
@@ -262,12 +272,19 @@ function ProgramaDetalle() {
                                     rel="noopener noreferrer"
                                 >
                                     <article className="programa-detalle__reciente">
-                                        <img
-                                            src={video.imagen}
-                                            alt=""
-                                            className="programa-detalle__reciente-imagen"
-                                            loading="lazy"
-                                        />
+                                        <div className="programa-detalle__miniatura">
+                                            <img
+                                                src={video.imagen}
+                                                alt=""
+                                                className="programa-detalle__reciente-imagen"
+                                                loading="lazy"
+                                            />
+
+                                            <i
+                                                className="fa-regular fa-circle-play programa-detalle__reproducir"
+                                                aria-hidden="true"
+                                            />
+                                        </div>
                                         <h3>{video.titulo}</h3>
                                     </article>
                                 </a>

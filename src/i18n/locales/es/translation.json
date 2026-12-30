@@ -58,7 +58,7 @@
   },
   "detalle": {
     "noEncontrado": "Programa no encontrado",
-    "volver": "Volver a la página anterior",
+    "volver": "Volver a programas",
     "redes": "Redes de {{programa}}",
     "logo": "Logo de {{programa}}",
     "equipo": "El equipo",

@@ -5,27 +5,6 @@ import './ProgramacionResumen.css'
 import programasV2 from '../../data/programas-v2'
 import rutaAsset from '../../utils/rutaAsset'
 
-const coloresProgramas = {
-    'luzu-te-activa': '#34e0c5',
-    'fm-luzu': '#ffffff',
-    'antes-que-nadie': '#ff6ea8',
-    'nadie-dice-nada': '#7a5cff',
-    'un-mediodia-mejor': '#a497ed',
-    'patria-y-familia': '#3756d8',
-    'se-fue-larga': '#8a6bff',
-    'fm-luzu-al-atardecer': '#ff8b27',
-    'la-novela': '#e4b64c',
-    'los-del-fondo': '#54b56b',
-    'los-no-talentos': '#ff846f',
-    'un-sabado-mejor': '#f1c232',
-    plp: '#ff5fc8',
-    'tarde-de-amigos': '#a6c8ed',
-    'flasheando-secuencia': '#ffffff',
-    'algo-de-musica': '#5e8fff',
-    'edicion-especial': '#f2a744',
-    'luzu-kids': '#ef4cff',
-}
-
 function ProgramacionResumen() {
     const { t } = useTranslation()
     const programas = programasV2
@@ -61,7 +40,7 @@ function ProgramacionResumen() {
 
                         const horario = esOnDemand ? t('comun.onDemand') : `${diasPrograma} · ${traducirHorario(t, horarioPrograma)}`
 
-                        const colorPrograma = coloresProgramas[programa.slug] || '#ff756b'
+                        const colorPrograma = programa.color || '#ff756b'
 
                         return (
                             <li

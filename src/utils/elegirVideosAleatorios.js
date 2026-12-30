@@ -1,18 +1,21 @@
-function elegirVideosAleatorios(videos) {
-    if (videos.length <= 1) {
-        return videos;
+function elegirVideosAleatorios(videos, cantidad = 2) {
+    const disponibles = [...videos];
+    const seleccionados = [];
+
+    while (
+        seleccionados.length < cantidad &&
+        disponibles.length > 0
+    ) {
+        const posicion = Math.floor(
+            Math.random() * disponibles.length
+        );
+
+        const [video] = disponibles.splice(posicion, 1);
+
+        seleccionados.push(video);
     }
 
-    const primeraPosicion = Math.floor(Math.random() * videos.length);
-    const primerVideo = videos[primeraPosicion];
-
-    const restantes = videos.filter((video, posicion) => {
-        return posicion !== primeraPosicion;
-    });
-
-    const segundaPosicion = Math.floor(Math.random() * restantes.length);
-    const segundoVideo = restantes[segundaPosicion];
-    return [primerVideo, segundoVideo];
+    return seleccionados;
 }
 
 export default elegirVideosAleatorios;

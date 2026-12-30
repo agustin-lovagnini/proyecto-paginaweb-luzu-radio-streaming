@@ -2,6 +2,30 @@
 
 ## Continuación vigente — 30 de diciembre de 2026
 
+**Actualización al cierre: retomar la revisión visual de ProgramaDetalle.** Este bloque prevalece sobre el registro anterior de esta misma fecha, que se conserva abajo como historial. Inicio, header y footer siguen aprobados; el detalle aún no está confirmado como terminado.
+
+### Avances de esta sesión
+
+- Agregada la propiedad `color` a los 18 programas de `src/data/programas-v2.js`, con los valores que antes estaban en el mapa `coloresProgramas`. `ProgramacionResumen.jsx` ahora usa `programa.color` y ya no conserva ese mapa duplicado.
+- El `main` del detalle recibe la variable CSS `--programa-color` únicamente cuando se encuentra el programa. El estado de programa inexistente no intenta acceder a `programa.color`. El banner toma ese color; la presentación usa `color-mix` con 20 % de color y 80 % de blanco.
+- El botón de volver pasó a ser `Link to="/"`, con flecha y texto, visible en todos los tamaños y dentro del flujo, sin posición fija. Alineado con el borde del banner usando `margin-left: max(16px, calc((100% - 1440px) / 2))`. Traducciones actualizadas: «Volver a programas», «Back to shows» y «Voltar aos programas». Retirados `useNavigate` y `navegar(-1)`.
+- Logo desde tablet con ancho `min(100%, 340px)` y altura máxima de 280px, evitando la reducción brusca anterior. El cartel «EN HORARIO» conserva su pulso CSS de 1,6 segundos, escala de 1 a 1,06 y desactivación mediante `prefers-reduced-motion`; se explicó su funcionamiento sin cambiarlo.
+- Cuerpo alineado con el banner: máximo de 1440px y 16px laterales mínimos. Padding móvil `24px 0 48px` y escritorio `32px 0 64px`; separación del contenido principal de 32px.
+- Equipo en dos columnas móviles y adaptable desde tablet; avatares circulares de hasta 120px en móvil y 140px desde tablet, borde coral de 3px. Nombres sin mayúsculas forzadas y roles más discretos con color oscuro. Títulos de secciones reducidos, sin mayúsculas forzadas; equipo y próximos centrados y sin barra lateral.
+- Próximos programas convertidos a tarjetas con `Link` al detalle, imagen `imagenes.banner`, nombre, día, horario y flecha. Se retiró su descripción larga. Dos columnas desde móvil, borde coral y foco visible; mantiene el cálculo de próximas emisiones y las traducciones existentes.
+- `elegirVideosAleatorios(videos, cantidad = 2)` ahora elige una cantidad configurable sin repetir posiciones ni modificar la lista original. Detalles llama con `3`; inicio conserva los primeros dos mediante `slice(0, 2)` y no usa este sorteo.
+- Columna de videos con fondo celeste, encabezado traducido «Lo último de LUZU» e ícono de YouTube. Miniaturas 16:9 con borde coral e ícono de reproducción centrado, títulos reales centrados. Los enlaces siguen abriendo YouTube.
+- **Último paso confirmado en el archivo:** agregada `.programa-detalle__reciente` (sin s), con margen superior de 16px, padding de 8px, radio de 18px y fondo blanco para cada tarjeta. `.programa-detalle__recientes` (con s) es el contenedor celeste de los tres videos; no confundir las clases.
+
+### Cómo retomar
+
+- Seguir junto al usuario, con instrucciones pequeñas que expliquen qué reemplazar y por qué. **No editar código directamente salvo pedido explícito.** Se autorizó al asistente a agregar los colores solo en data, cambiar las traducciones de volver y actualizar este documento; los demás pasos se hicieron guiados.
+- Revisar visualmente banner, equipo, próximos y videos en móvil, tablet y escritorio, con varios programas y elencos. Confirmar proporciones, textos largos, enlaces y ausencia de desbordes. El fondo general del detalle todavía es gris (`#f3f3f3`); no se implementó el fondo decorativo de la referencia. Definir ese ajuste junto al usuario, sin dar el detalle por terminado.
+- Build de producción y ESLint de `src` pasaron durante esta sesión antes de los últimos retoques de encabezado y tarjeta blanca. Repetir las comprobaciones al cerrar los cambios. No se realizó revisión visual automatizada de navegador.
+- El avance traído de casa está en el commit `e4ec8ab`. Los cambios de esta sesión siguen locales sin commit en data, ProgramacionResumen, detalle, utilidad de sorteo, traducciones y este documento. El asistente no hizo add, commit ni push. Mantener la rama `redisenio-impeccable`; no fusionar, publicar ni modificar el reloj de `main` como parte de este trabajo.
+
+### Registro anterior de la misma fecha — superado por la actualización de arriba
+
 **Retomar el rediseño de `ProgramaDetalle`, empezando por el botón para volver.** Este apartado prevalece sobre los registros anteriores. Trabajar en `redisenio-impeccable`; no fusionar, publicar, hacer commit ni push sin autorización. El usuario prefiere avanzar por partes, con explicaciones para implementar y revisar juntos; hacer cambios directamente cuando los solicite.
 
 ### Estado del detalle
