@@ -1,5 +1,28 @@
 # Versión 2: plan y checklist
 
+## Continuación vigente — 30 de diciembre de 2026
+
+**Retomar el rediseño de `ProgramaDetalle`, empezando por el botón para volver.** Este apartado prevalece sobre los registros anteriores. Trabajar en `redisenio-impeccable`; no fusionar, publicar, hacer commit ni push sin autorización. El usuario prefiere avanzar por partes, con explicaciones para implementar y revisar juntos; hacer cambios directamente cuando los solicite.
+
+### Estado del detalle
+
+- Inicio, header y footer siguen aprobados. El inicio quedó guardado en el commit `94b53c7`.
+- El detalle está en desarrollo en `src/pages/ProgramaDetalle/ProgramaDetalle.jsx` y `ProgramaDetalle.css`, con cambios locales sin commit. El banner todavía no está terminado ni confirmado visualmente.
+- El usuario volvió a mostrar la referencia aprobada: en celular, tarjeta rosa con borde coral, logo, horario y redes centrados y elenco debajo; en escritorio, logo, horario y redes a la izquierda y elenco a la derecha. Conservar los recursos reales del proyecto; las personas recreadas en la referencia son solo ilustrativas. Referencias guardadas en `.impeccable/mocks/approved/detalle-aprobado.png` y `referencias-diseno/mobile/detalle-mobile.png`.
+- El banner usa un solo logo, una cápsula de horario con borde turquesa, botones blancos de redes con nombre e icono, y `programa.imagenes.elenco` como imagen separada; ya no usa las imágenes hero como fondo. Tiene fondo rosa, borde coral, esquinas redondeadas y distribución en columna móvil y fila desde 1025px. Comprobar visualmente proporciones, recortes y espacios transparentes de los elencos en varios programas y tamaños antes de considerarlo terminado.
+- El nombre y la descripción pasaron al cuerpo, dentro de `programa-detalle__presentacion` con fondo rosa. Se retiraron reglas CSS que ya no usaban el título y la descripción anteriores. El cuerpo, el equipo, los próximos programas y la columna de videos aún necesitan adaptarse a la referencia; detalle debe mostrar tres videos y el inicio mantener dos.
+- Mantener mobile first: base móvil, tablet desde 768px y escritorio desde 1025px. Conservar programación, enlaces, idiomas y comportamiento existente. No reabrir el diseño del inicio, header ni footer sin pedido.
+
+### Punto exacto para continuar
+
+- El botón de volver todavía muestra solo una flecha, es fijo y se oculta en escritorio; usa `navegar(-1)`. La referencia muestra un botón compacto con texto sobre el banner, visible también en escritorio. Se indicó al usuario agregar `<span>{t("detalle.volver")}</span>` debajo del icono, pero **aún no está agregado en el archivo**. Retomar ahí, comprobar el cambio y después adaptar el CSS y revisar el comportamiento de volver.
+- La última compilación `npm run build` pasó después de limpiar el CSS. No se realizó una revisión visual automatizada de esta versión; no afirmar que el diseño está aprobado. Queda un espacio en blanco al final de una línea del JSX que `git diff --check` detectó.
+- Impeccable está presente en el proyecto, pero al intentar iniciar su contexto el motor 0.1.55 no estaba instalado en esta computadora y no pudo crear su caché; se consultaron directamente los documentos y archivos existentes. No afirmar que el motor fue ejecutado correctamente.
+
+### Git y archivos
+
+Al guardar esta nota hay modificaciones locales sin commit en `ProgramaDetalle.jsx`, `ProgramaDetalle.css` y `VERSION-2.md`. No estarán disponibles en otra computadora mediante Git hasta que el usuario las confirme y suba. El reloj de videos de `main` sigue dependiendo de `version-2`; no cambiarlo como parte de este rediseño.
+
 ## Continuación vigente — 29 de diciembre de 2026
 
 **Inicio terminado y confirmado por el usuario. Próximo paso: implementar ProgramaDetalle con el diseño aprobado.** Este apartado prevalece sobre los pendientes históricos de abajo. Conservar la rama de trabajo `redisenio-impeccable`; no fusionar ni cambiar `version-2` o `main` sin autorización.
@@ -21,7 +44,7 @@
 - Build de producción y ESLint de `src` pasaron durante el trabajo. El usuario confirmó visualmente el inicio; no se realizó una verificación automatizada del navegador por parte del asistente.
 - Mantener mobile first: base móvil, tablet desde 768px y escritorio desde 1025px. Conservar recursos originales, datos reales y traducciones. Seguir explicando por partes qué se cambia y por qué; editar directamente cuando lo pida.
 - **Retomar en detalles:** banner con logo, días/horario y redes a la izquierda y elenco a la derecha; descripción, equipo compacto y próximos programas a la izquierda; tres videos recientes a la derecha. Móvil: presentación vertical, equipo y próximos en dos columnas y videos apilados. Usar las referencias aprobadas; no reabrir el diseño de inicio, header ni footer sin pedido.
-- El asistente no hizo add, commit, push, fusión ni publicación. Los cambios todavía deben guardarse en Git por decisión del usuario.
+- Registro de ese momento: el asistente no hizo add, commit, push, fusión ni publicación. El inicio fue guardado posteriormente en el commit `94b53c7`; consultar el apartado vigente para los cambios pendientes.
 
 ## Registro histórico — 26 de diciembre de 2026
 

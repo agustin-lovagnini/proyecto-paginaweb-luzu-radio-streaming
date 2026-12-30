@@ -80,9 +80,6 @@ function ProgramaDetalle() {
         );
     }
 
-    const palabrasNombre = programa.nombre.split(" ");
-    const ultimaPalabraNombre = palabrasNombre.pop();
-    const inicioNombre = palabrasNombre.join(" ");
     const rutaLogoPrograma = rutaAsset(programa.imagenes.logo);
     const descripcionPrograma = t(`descripciones.${programa.slug}`, {
         defaultValue: t("detalle.descripcionPredeterminada"),
@@ -122,41 +119,21 @@ function ProgramaDetalle() {
 
                 <section
                     className="programa-detalle__hero"
-                    style={{
-                        "--hero-imagen": `url(${rutaAsset(programa.imagenes.heroDesktop)})`,
-                        "--hero-imagen-mobile": `url(${rutaAsset(programa.imagenes.heroMobile)})`,
-                    }}
                 >
-                    <div
-                        className="programa-detalle__hero-imagen"
-                        aria-hidden="true"
-                    ></div>
 
-                    {rutaLogoPrograma && (
-                        <img
-                            className="programa-detalle__logo programa-detalle__logo--desktop"
-                            src={rutaLogoPrograma}
-                            alt=""
-                            aria-hidden="true"
-                        />
-                    )}
 
                     <div className="programa-detalle__contenido">
+                        {rutaLogoPrograma && (
+                            <img
+                                className="programa-detalle__logo"
+                                src={rutaLogoPrograma}
+                                alt=""
+                            />
+                        )}
+
                         {programaEstaEnVivo && (
                             <p className="programa-detalle__estado">{t("comun.enHorario")}</p>
                         )}
-
-                        <h1>
-                            {inicioNombre && (
-                                <span className="programa-detalle__titulo-linea">
-                                    {inicioNombre}
-                                </span>
-                            )}
-                            <span className="programa-detalle__titulo-linea programa-detalle__titulo-linea--destacada">
-                                {ultimaPalabraNombre}
-                            </span>
-                        </h1>
-
                         <p className="programa-detalle__horario-hero">
                             {programa.tipo === "en-vivo" ? (
                                 <>
@@ -178,10 +155,6 @@ function ProgramaDetalle() {
                             )}
                         </p>
 
-                        <p className="programa-detalle__descripcion programa-detalle__descripcion--hero">
-                            {descripcionPrograma}
-                        </p>
-
                         <nav
                             className="programa-detalle__redes"
                             aria-label={t("detalle.redes", { programa: programa.nombre })}
@@ -196,22 +169,29 @@ function ProgramaDetalle() {
                                     style={{ "--color-red-programa": redSocial.color }}
                                 >
                                     <i className={redSocial.icono} aria-hidden="true"></i>
+                                    <span>{redSocial.nombre}</span>
                                 </a>
                             ))}
                         </nav>
-
-                        {rutaLogoPrograma && (
-                            <img
-                                className="programa-detalle__logo programa-detalle__logo--mobile"
-                                src={rutaLogoPrograma}
-                                alt={t("detalle.logo", { programa: programa.nombre })}
-                            />
-                        )}
-                    </div>
+</div>
+                        <img
+    className="programa-detalle__hero-imagen"
+    src={rutaAsset(programa.imagenes.elenco)}
+    alt=""
+/>
+                    
                 </section>
 
                 <section className="programa-detalle__cuerpo">
                     <div className="programa-detalle__principal">
+
+                        <div className="programa-detalle__presentacion">
+                            <h1>{programa.nombre}</h1>
+                            <p className="programa-detalle__descripcion">
+                                {descripcionPrograma}
+                            </p>
+                        </div>
+
                         <div className="programa-detalle__equipo">
                             <h2>{t("detalle.equipo")}</h2>
 
