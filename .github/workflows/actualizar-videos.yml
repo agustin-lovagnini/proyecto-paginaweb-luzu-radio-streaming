@@ -26,4 +26,4 @@ jobs:
         run: node scripts/actualizar-videos.mjs
 
       - name: Revisar cambios en la lista
-        run: git status --short -- public/videos-luzu.json
+        run: git status --short -- public/respaldo-videos-youtube.json

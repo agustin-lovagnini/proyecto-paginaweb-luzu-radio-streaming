@@ -1,156 +1,124 @@
-# Luzu TV Streaming - Migracion a React
+# Luzu TV Streaming
 
-Proyecto de practica hecho con React y Vite. Es una migracion paso a paso de una pagina estatica previa a una estructura basada en componentes.
+Aplicación web de práctica inspirada en Luzu TV, desarrollada con React y Vite. Permite explorar la programación, consultar horarios y equipos, acceder a la transmisión y descubrir videos recientes.
 
-> Este proyecto esta creado exclusivamente como material de desarrollo y estudio. No es un sitio oficial, no tiene fines de lucro y no utiliza informacion para otros propositos.
+> Proyecto independiente, no oficial, realizado con fines de desarrollo y estudio. No tiene fines de lucro.
 
-## Vista previa
+**Estado:** versión 2 preparada en desarrollo; la versión publicada puede ser anterior.
 
-### Desktop
+**Sitio publicado:** [Ver en GitHub Pages](https://agustin-lovagnini.github.io/proyecto-paginaweb-luzu-radio-streaming/)
 
-![Vista desktop](public/img/readme/vista-desktop/presentacion-index.png)
+## Pendientes para publicar la versión 2
 
-### Mobile
+- Actualizar la rama local `main` y conservar el workflow de publicación de GitHub Pages que está en `origin/main` al unir los cambios.
+- Durante la unión, adaptar `.github/workflows/reloj-videos.yml` para que consulte el código de `main` en lugar de `version-2`.
+- Tras la unión, ejecutar el reloj manualmente y comprobar que actualice la lista en Supabase. Conservar la rama `version-2` hasta verificarlo.
+- Comprobar que el workflow de Pages ejecute `npm run build` y publique `dist`, incluyendo las páginas de programas generadas.
+- Después de publicar, abrir y recargar un enlace directo de un programa y verificar las vistas previas compartidas del inicio y de un detalle.
 
-![Vista mobile](public/img/readme/vista-mobile/presentacion-index-mobile.png)
+## Evolución visual
 
-## Tecnologias
+Las capturas muestran el diseño anterior y el rediseño de la versión 2. El contenido, los videos y los horarios pueden variar respecto de las imágenes.
 
-- React
-- Vite
-- CSS modular por componente
-- Font Awesome por CDN
+### Escritorio
 
-## Paleta de colores
-
-### Colores principales
-
-| Uso | Variable / referencia | Color |
-| --- | --- | --- |
-| Fondo principal | `--bg-color-primario` | `#f1f1f1` |
-| Fondo oscuro | `--bg-color-secundario` | `#1c1c1c` |
-| Acento coral | `--bg-color-icons` | `#ff8a80` |
-| Iconos del footer | `--bg-color-icons-footer` | `#9e9e9e` |
-| Blanco | Textos sobre fondos oscuros | `#ffffff` |
-| Negro | Sombras y contrastes | `#000000` |
-
-### Colores de apoyo
-
-| Uso | Color |
+| Versión 1 · diseño anterior | Versión 2 · rediseño |
 | --- | --- |
-| Turquesa / redes | `#38d1c4` |
-| Amarillo / redes | `#f7c317` |
-| Rosa claro / redes | `#f9d7f2` |
-| Rojo Luzu / acento | `#ea173e` |
-| Verde lima / seccion destacada | `#c6ff00` |
-| Cian detalle programas | `#35f2d0` |
-| Azul detalle programas | `#0b65d8` |
-| Rosa Instagram | `#e1306c` |
-| Rojo YouTube / vivo | `#ff0000` |
-| Violeta Twitch | `#9146ff` |
+| ![Inicio anterior en escritorio](public/img/readme/vista-desktop/version-1/presentacion-index.png) | ![Inicio rediseñado en escritorio](public/img/readme/vista-desktop/version-2/presentacion-index-v2.webp) |
 
-## Estructura del proyecto
+[Ver galería anterior](public/img/readme/vista-desktop/version-1/contenido-galeria-index.png) · [Ver detalle de programa en la versión 2](public/img/readme/vista-desktop/version-2/detalle-programa-v2.webp)
 
-```txt
-public/
-  img/                 # Assets publicos usados por la app y README
-src/
-  components/          # Componentes reutilizables
-  data/                # Datos para redes, programacion y galeria
-  pages/               # Paginas de la app
-  App.jsx
-  main.jsx
-index.html
-vite.config.js
-```
+### Móvil
 
-## Componentes principales
+| Versión 1 · diseño anterior | Versión 2 · rediseño |
+| --- | --- |
+| ![Inicio anterior en móvil](public/img/readme/vista-mobile/version-1/presentacion-index-mobile.png) | ![Inicio rediseñado en móvil](public/img/readme/vista-mobile/version-2/presentacion-index-mobile-v2.webp) |
 
-- `Header`: logo, redes, tienda, menu mobile y boton de vivo.
-- `BotonVivo`: boton flotante de vivo para mobile/tablet.
-- `SeccionResumido`: bloque superior de Resumido.
-- `MarquesinaOndemand`: marquesina reutilizable de EN VIVO / ON DEMAND.
-- `StreamingEnVivo`: seccion con fondo responsivo e iframe de YouTube.
-- `ProgramacionResumen`: resumen de dias y horarios de programas.
-- `GaleriaProgramas`: tarjetas de programas generadas desde datos.
-- `Footer`: logo, redes y aviso de desarrollo.
+[Ver galería anterior](public/img/readme/vista-mobile/version-1/contenido-galeria-index-mobile.png) · [Ver menú anterior](public/img/readme/vista-mobile/version-1/menu-hamburguesa-mobile.png) · [Ver menú actual](public/img/readme/vista-mobile/version-2/menu-hamburguesa-mobile-v2.webp) · [Ver detalle actual](public/img/readme/vista-mobile/version-2/detalle-programa-mobile-v2.webp)
 
-## Instalacion local
+## Funcionalidades
+
+- **Inicio y transmisión:** sección de vivo y acceso a la programación; se muestra una imagen alternativa fuera del horario programado.
+- **Programas:** catálogo con filtros por día y opción on demand, horarios y acceso al detalle de cada programa.
+- **Detalle:** presentación, descripción, integrantes, redes sociales y próximos programas.
+- **Videos recientes:** consulta a una función de Supabase con respaldo local si la consulta falla. La lista de respaldo puede quedar desactualizada.
+- **Idiomas:** español, inglés y portugués, con preferencia guardada en el navegador.
+- **Diseño adaptable:** interfaz para móvil, tablet y escritorio, con menú y selector adaptados a pantallas más pequeñas.
+- **Enlaces compartidos:** metadatos SEO, Open Graph y Twitter Cards con imagen general de LUZU TV; cada detalle generado tiene su propia dirección canónica y `og:url`. La comprobación pública queda pendiente de la publicación.
+
+## Tecnologías
+
+- React y React Router
+- Vite y JavaScript
+- CSS por componente
+- i18next para traducciones
+- YouTube Data API, Supabase y GitHub Actions para los videos recientes
+- Font Awesome para iconos
+
+## Recorrido del proyecto
+
+Las fechas corresponden al historial de desarrollo; no representan fechas de publicación de la versión 2.
+
+| Fecha | Avance |
+| --- | --- |
+| Junio de 2026 | Desarrollo de la galería de la versión anterior. |
+| 9–19 de diciembre de 2026 | Datos de programas e integrantes, idiomas, programación y detalles de la versión 2. |
+| 21–22 de diciembre de 2026 | Consulta de videos de YouTube, integración con Supabase, respaldo local y reloj de actualización. |
+| 26–30 de diciembre de 2026 | Rediseño adaptable del encabezado, pie, inicio, galería y detalles; incorporación de videos recientes. |
+| 31 de diciembre de 2026 | Ajustes para tablet e imágenes; preparación de metadatos y enlaces directos de programas para la versión 2. |
+
+## Ejecutar el proyecto
+
+Requisitos: Node.js y npm. Los workflows utilizan Node.js 22.
 
 ```bash
 npm install
-```
-
-## Ejecutar en desarrollo
-
-```bash
 npm run dev
 ```
 
-Luego abrir la URL que muestra Vite, normalmente:
+Abrí la dirección local que indique Vite, normalmente `http://localhost:5173/`.
 
-```txt
-http://localhost:5173/
+Para abrirlo desde un celular conectado a la misma red Wi-Fi:
+
+```bash
+npm run dev -- --host 0.0.0.0
 ```
 
-### Abrir desde el celular en la misma red Wi-Fi
+Abrí en el celular la dirección **Network** que muestre Vite. La computadora y el celular deben estar en la misma red y la terminal debe permanecer abierta.
 
-1. Conectar la computadora y el celular al mismo Wi-Fi.
-2. En Bash, dentro de la carpeta del proyecto, ejecutar:
-
-   ```bash
-   npm run dev -- --host 0.0.0.0
-   ```
-
-3. Abrir en el navegador del celular la dirección `Network` que muestra Vite. Por ejemplo, si la IPv4 de la computadora es `192.168.0.10`:
-
-   ```text
-   http://192.168.0.10:5173
-   ```
-
-La dirección es un ejemplo: puede cambiar entre redes o computadoras. Para consultar la actual en Windows, ejecutar `ipconfig` y buscar «Dirección IPv4» en el adaptador Wi-Fi. Si Vite usa otro puerto, reemplazar `5173` por el que indique la terminal.
-
-Mantener la computadora encendida y la terminal abierta. Si Windows solicita permiso de firewall, permitir el acceso en redes privadas. Desde el celular se usa la IP de la computadora, no `localhost` ni `0.0.0.0`.
-
-## Validar el proyecto
+## Comprobar y compilar
 
 ```bash
 npm run lint
 npm run build
+npm run preview
 ```
 
-`npm run build` genera la carpeta `dist/`, que es la version optimizada para publicar. Esa carpeta no se edita a mano y esta ignorada por Git.
+`build` genera `dist/` y crea dentro de esa carpeta las páginas necesarias para abrir directamente cada programa. `preview` permite probar localmente esa compilación. `dist/` es una carpeta generada, ignorada por Git, que no se edita a mano.
 
-## GitHub Pages
+## Videos y publicación
 
-El proyecto esta preparado para publicarse en GitHub Pages con el paquete `gh-pages`.
+El script `scripts/actualizar-videos.mjs` consulta los videos recientes de YouTube y actualiza la lista en Supabase. La aplicación consulta esa lista mediante una función de Supabase; si falla, utiliza `public/respaldo-videos-youtube.json`. Ese respaldo se incluye en la publicación y puede contener videos más antiguos.
 
-### Configuracion en GitHub
+El reloj de GitHub Actions requiere los secretos `YOUTUBE_API_KEY` y `SUPABASE_SECRET_KEY`. Sus valores privados no se incluyen en el código ni deben exponerse en el navegador.
 
-1. Subir el proyecto a GitHub.
-2. Ir al repositorio en GitHub.
-3. Entrar a `Settings > Pages`.
-4. En `Build and deployment`, elegir `Source: Deploy from a branch`.
-5. Elegir la rama `gh-pages` y la carpeta `/ (root)`.
+GitHub Pages está configurado con GitHub Actions. El workflow de publicación disponible en `origin/main` compila el proyecto y publica `dist`; su conservación y la adaptación del reloj se revisarán al unir las ramas.
 
-### Publicar cambios
+## Estructura principal
 
-Cada vez que quieras publicar una nueva version:
-
-```bash
-npm run deploy
+```text
+.github/workflows/       # Automatizaciones de GitHub Actions
+public/
+  img/                  # Imágenes, logos y capturas del README
+  respaldo-videos-youtube.json
+scripts/                # Actualización de videos y generación de páginas
+src/
+  app/                  # Rutas y composición de la aplicación
+  components/           # Componentes reutilizables
+  data/                 # Datos de programas, integrantes y redes
+  i18n/                 # Traducciones
+  pages/                # Inicio y detalle de programa
+  utils/                # Funciones compartidas
+index.html              # Entrada HTML y metadatos generales
+vite.config.js          # Configuración de Vite
 ```
-
-Ese comando ejecuta `npm run build` y sube el contenido de `dist/` a la rama `gh-pages`.
-
-La URL final deberia tener esta forma:
-
-```txt
-https://TU_USUARIO.github.io/proyecto-paginaweb-luzu-radio-streaming/
-```
-
-## Notas de organizacion
-
-- Los assets se guardan en `public/img` para que Vite los copie correctamente al build.
-- Las rutas de imagenes usan `img/...` en vez de `/img/...` para funcionar bien en GitHub Pages.
-- Los archivos heredados del proyecto estatico anterior fueron removidos cuando dejaron de ser necesarios.

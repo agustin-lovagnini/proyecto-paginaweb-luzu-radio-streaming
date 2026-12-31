@@ -263,10 +263,6 @@
         height: clamp(170px, 16vw, 225px);
     }
 
-    .programacion-resumen__contenido {
-        padding: 0;
-    }
-
     .programacion-resumen__lista:hover .programacion-resumen__item:not(:hover) {
         flex-grow: 0.72;
         opacity: 0.84;

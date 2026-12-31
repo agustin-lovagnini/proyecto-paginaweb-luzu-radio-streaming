@@ -1,4 +1,4 @@
-import integrantes from "./data-integrantes"
+import integrantes from "./data-integrantes.js"
 
 const obtenerIntegrante = (id) => {
     return integrantes.find(

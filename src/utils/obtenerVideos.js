@@ -25,6 +25,6 @@ export default async function obtenerVideos() {
     try {
         return await leerVideos(URL_VIDEOS);
     } catch {
-        return await leerVideos(rutaAsset("videos-luzu.json"));
+        return await leerVideos(rutaAsset("respaldo-videos-youtube.json"));
     }
 }

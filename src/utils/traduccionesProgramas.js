@@ -26,6 +26,12 @@ export function traducirDia(t, dia) {
     return clave ? t(`programacion.${clave}`) : dia
 }
 
+export function traducirDias(t, diasPrograma = []) {
+    return diasPrograma.join(',') === 'lunes,martes,miercoles,jueves,viernes'
+        ? traducirDia(t, 'lunes a viernes')
+        : diasPrograma.map((dia) => traducirDia(t, dia)).join(' - ')
+}
+
 export function traducirHorario(t, horario) {
     if (!horario) return ''
     const partes = horario.split(/\s+a\s+/i)

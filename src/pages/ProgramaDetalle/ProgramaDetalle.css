@@ -2,13 +2,10 @@
     min-height: 100vh;
     color: #141824;
     background-color: #ffffff;
-
     --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-mobile-tablet.webp');
     --alto-fondo: 608.974359vw;
     --desvanecido: clamp(24px, 4vw, 72px);
-
-    background-image:
-        linear-gradient(
+    background-image: linear-gradient(
             to bottom,
             transparent calc(100% - var(--desvanecido)),
             #ffffff 100%
@@ -35,7 +32,7 @@
     max-width: calc(100% - 32px);
     min-height: 44px;
     margin: 16px 16px 0;
-margin-left: max(16px, calc((100% - 1440px) / 2));
+    margin-left: max(16px, calc((100% - 1440px) / 2));
     padding: 8px 14px;
     border: 2px solid #fd8088;
     border-radius: 999px;
@@ -56,43 +53,47 @@ margin-left: max(16px, calc((100% - 1440px) / 2));
 .programa-detalle__hero {
     flex-direction: column;
     position: relative;
-    min-height: 500px;
-    padding: 24px 16px 0;
     background: var(--programa-color, #fce8ef);
-color: #141824;
+    color: #141824;
     overflow: hidden;
     display: flex;
     align-items: center;
     width: min(100% - 32px, 1440px);
-margin: 24px auto 0;
-border: 2px solid #fd8088;
-border-radius: 20px;
+    margin: 24px auto 0;
+    border: 2px solid #fd8088;
+    border-radius: 20px;
+    min-height: 0;
+    padding: 12px 16px;
 }
 
 .programa-detalle__hero-imagen {
-    display: block;
     width: 100%;
     height: auto;
     margin-top: 24px;
     object-fit: contain;
+    display: none;
 }
 
 .programa-detalle__contenido {
     position: relative;
     z-index: 2;
-    width: min(100%, 1555px);
-    margin: 0 auto;
     text-align: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
 }
 
 .programa-detalle__logo {
     display: block;
-    width: clamp(250px, 82vw, 340px);
     max-height: 280px;
     object-fit: contain;
     filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.35));
-    margin: 0 auto;
+    width: 100%;
     max-width: 100%;
+    margin: 0 auto;
 }
 
 .programa-detalle__estado {
@@ -111,7 +112,6 @@ border-radius: 20px;
 }
 
 @keyframes programa-detalle-estado-pulso {
-
     0%,
     100% {
         transform: scale(1);
@@ -132,15 +132,16 @@ border-radius: 20px;
     width: fit-content;
     max-width: 100%;
     margin: 22px auto 0;
-    padding: 10px 18px;
     border: 2px solid #fd8088;
     border-radius: 999px;
     background: #ffffff;
     color: #141824;
-    font-size: 16px;
     font-weight: 800;
-    line-height: 1.4;
     text-align: center;
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: clamp(13px, 3.5vw, 16px);
+    line-height: 1.3;
 }
 
 .programa-detalle__horario-hero span {
@@ -158,7 +159,7 @@ border-radius: 20px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-margin-top: 16px;
+    margin-top: 16px;
     justify-content: center;
 }
 
@@ -190,6 +191,10 @@ margin-top: 16px;
 
 .programa-detalle__redes--presentacion {
     justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 16px;
 }
 
 .programa-detalle__cuerpo {
@@ -209,13 +214,11 @@ margin-top: 16px;
 .programa-detalle__presentacion {
     padding: 24px;
     border-radius: 20px;
-    background: color-mix(
-    in srgb,
-    var(--programa-color, #fce8ef) 20%,
-    #ffffff);
+    background: color-mix(in srgb, var(--programa-color, #fce8ef) 20%, #ffffff);
     position: relative;
-padding-left: 40px;
+    padding-left: 40px;
 }
+
 .programa-detalle__presentacion::before {
     content: "";
     position: absolute;
@@ -253,9 +256,6 @@ padding-left: 40px;
 
 .programa-detalle__equipo h2 {
     text-align: center;
-}
-
-.programa-detalle__equipo h2 {
     color: #253767;
 }
 
@@ -272,8 +272,8 @@ padding-left: 40px;
 .programa-detalle__integrantes {
     display: grid;
     margin-top: 24px;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 24px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
 }
 
 .programa-detalle__integrante {
@@ -317,7 +317,7 @@ div.programa-detalle__avatar::before {
     line-height: 1.1;
     font-weight: 900;
     text-transform: none;
-overflow-wrap: anywhere;
+    overflow-wrap: anywhere;
 }
 
 .programa-detalle__integrante p {
@@ -517,25 +517,6 @@ overflow-wrap: anywhere;
     pointer-events: none;
 }
 
-.programa-detalle__hero {
-    min-height: 0;
-    padding: 12px 16px;
-}
-
-.programa-detalle__redes--presentacion {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: 16px;
-}
-
-.programa-detalle__horario-hero {
-    margin-top: 0;
-    padding: 8px 12px;
-    font-size: clamp(13px, 3.5vw, 16px);
-    line-height: 1.3;
-}
-
 .programa-detalle__redes--presentacion a {
     min-width: 0;
     gap: 3px;
@@ -548,29 +529,10 @@ overflow-wrap: anywhere;
     font-size: clamp(14px, 3.2vw, 18px);
 }
 
-.programa-detalle__contenido {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-}
-
-.programa-detalle__logo {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
 .programa-detalle__datos-hero {
     min-width: 0;
     padding-left: 12px;
     border-left: 2px solid #fd8088;
-}
-
-.programa-detalle__hero-imagen {
-    display: none;
 }
 
 @media (min-width: 768px) {
@@ -585,30 +547,44 @@ overflow-wrap: anywhere;
 }
 
 @media (min-width: 1025px) {
-
     .programa-detalle__hero {
-        min-height: 600px;
-        padding: 32px 32px 0;
+        width: min(100% - 32px, 1000px);
+        min-height: 360px;
+        padding: 0 0 0 24px;
+        flex-direction: row;
     }
 
     .programa-detalle__hero-imagen {
         display: block;
+        width: 52%;
+        height: 350px;
+        flex-shrink: 0;
+        margin-top: 0;
+        align-self: flex-end;
+        object-position: right bottom;
+        transform: translateX(-50px);
     }
 
     .programa-detalle__contenido {
-        display: block;
-        width: min(100%, 1555px);
         max-width: none;
         column-gap: normal;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-self: stretch;
+        width: 48%;
+        margin: 0;
     }
 
     .programa-detalle__datos-hero {
         padding-left: 0;
         border-left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .programa-detalle__horario-hero {
-        margin-top: 22px;
         padding: 10px 18px;
         font-size: 16px;
         line-height: 1.4;
@@ -616,7 +592,7 @@ overflow-wrap: anywhere;
 
     .programa-detalle__redes--presentacion {
         display: flex;
-        gap: 8px;
+        gap: 14px;
     }
 
     .programa-detalle__redes--presentacion a {
@@ -631,78 +607,19 @@ overflow-wrap: anywhere;
     }
 
     .programa-detalle__logo {
-    width: min(100%, 340px);
-    max-height: 280px;
-}
-
-    .programa-detalle__integrantes {
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    }
-
-    .programa-detalle__avatar {
-        width: min(100%, 140px);
-    }
-
-    .programa-detalle__proximos-lista {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1025px) {
-
-.programa-detalle {
-    --alto-fondo: 56.25vw;
-    --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp');
-}
-
-.programa-detalle__hero {
-    width: min(100% - 32px, 1000px);
-    min-height: 360px;
-    padding: 0 0 0 24px;
-    flex-direction: row;
-}
-
-.programa-detalle__hero-imagen {
-    width: 52%;
-    height: 350px;
-    flex-shrink: 0;
-    margin-top: 0;
-    align-self: flex-end;
-    object-fit: contain;
-    object-position: right bottom;
-    transform: translateX(-50px);
-}
-
-    .programa-detalle__contenido {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        align-self: stretch;
-        width: 48%;
-        margin: 0;
-        text-align: center;
-    }
-
-    .programa-detalle__logo {
         width: min(100%, 420px);
         height: 260px;
         max-height: 260px;
         margin: 0;
     }
 
-    .programa-detalle__datos-hero {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+    .programa-detalle__integrantes {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     }
 
-    .programa-detalle__horario-hero {
-        margin-top: 0;
-    }
-
-    .programa-detalle__redes--presentacion {
-        gap: 14px;
+    .programa-detalle {
+        --alto-fondo: 56.25vw;
+        --fondo-imagen: url('/img/fondos/fondos-main/fondo-pagina-index/fondo-main-desktop.webp');
     }
 
     .programa-detalle__horario-hero span {
@@ -717,7 +634,6 @@ overflow-wrap: anywhere;
         width: min(100% - 32px, 1000px);
         grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
         gap: 32px;
-        padding: 24px 0 48px;
     }
 
     .programa-detalle__boton-volver {
@@ -758,10 +674,6 @@ overflow-wrap: anywhere;
     .programa-detalle__equipo,
     .programa-detalle__proximos {
         padding: 20px;
-    }
-
-    .programa-detalle__avatar {
-        width: min(100%, 120px);
     }
 
     .programa-detalle__integrantes {

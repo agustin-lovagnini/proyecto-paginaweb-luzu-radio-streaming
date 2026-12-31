@@ -3,6 +3,7 @@ import programas from "../../data/data-programas";
 import rutaAsset from "../../utils/rutaAsset";
 import {
     traducirDia,
+    traducirDias,
     traducirHorario,
 } from "../../utils/traduccionesProgramas";
 import "./GaleriaProgramas.css";
@@ -131,12 +132,7 @@ function GaleriaProgramas() {
                                         ) : (
                                             <>
                                                 <span>
-                                                    {programa.dias.join(",") ===
-                                                        "lunes,martes,miercoles,jueves,viernes"
-                                                        ? traducirDia(t, "lunes a viernes")
-                                                        : programa.dias
-                                                            .map((dia) => traducirDia(t, dia))
-                                                            .join(" - ")}
+                                                    {traducirDias(t, programa.dias)}
                                                 </span>
                                                 <span>
                                                     {traducirHorario(

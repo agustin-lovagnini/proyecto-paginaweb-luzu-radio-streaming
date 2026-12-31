@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { traducirDia, traducirHorario } from '../../utils/traduccionesProgramas'
+import { traducirDias, traducirHorario } from '../../utils/traduccionesProgramas'
 import './ProgramacionResumen.css'
 import programas from '../../data/data-programas'
 import rutaAsset from '../../utils/rutaAsset'
@@ -26,9 +26,7 @@ function ProgramacionResumen() {
                             ? rutaAsset(programa.imagenes.elenco)
                             : null
 
-                        const diasPrograma = programa.dias?.join(',') === 'lunes,martes,miercoles,jueves,viernes'
-                            ? traducirDia(t, 'lunes a viernes')
-                            : (programa.dias || []).map((dia) => traducirDia(t, dia)).join(' - ')
+                        const diasPrograma = traducirDias(t, programa.dias || [])
 
                         const slug = programa.slug
 

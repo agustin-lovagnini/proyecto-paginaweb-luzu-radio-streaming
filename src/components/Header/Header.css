@@ -240,7 +240,6 @@
     height: 100%;
     position: static;
     flex-direction: row;
-    align-items: center;
     gap: var(--separacion-grupos);
     margin-left: 12px;
     padding: 10px 0;
@@ -287,8 +286,6 @@
 
   .encabezado-sitio__redes {
     width: auto;
-    margin: 0;
-    padding: 0;
     flex-wrap: nowrap;
     gap: 8px;
   }
@@ -324,15 +321,11 @@
   .encabezado-sitio__tienda img {
     width: 100px;
     height: 45px;
-    object-fit: contain;
   }
 
   .boton-vivo-flotante {
     display: none;
   }
-}
-
-@media (min-width: 1025px) {
   .encabezado-sitio__logo img {
     width: 150px;
     height: 29px;

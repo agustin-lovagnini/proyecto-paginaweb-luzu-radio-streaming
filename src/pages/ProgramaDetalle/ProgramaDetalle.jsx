@@ -7,6 +7,7 @@ import redesSociales from "../../data/redesSociales";
 import estaEnVivo from "../../utils/estaEnVivo";
 import {
     traducirDia,
+    traducirDias,
     traducirHorario,
     traducirRol,
 } from "../../utils/traduccionesProgramas";
@@ -146,12 +147,7 @@ function ProgramaDetalle() {
                                     {programa.tipo === "en-vivo" ? (
                                         <>
                                             <span>
-                                                {programa.dias.join(",") ===
-                                                    "lunes,martes,miercoles,jueves,viernes"
-                                                    ? traducirDia(t, "lunes a viernes")
-                                                    : programa.dias
-                                                        .map((dia) => traducirDia(t, dia))
-                                                        .join(" - ")}
+                                                {traducirDias(t, programa.dias)}
                                             </span>
 
                                             <span>

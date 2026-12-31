@@ -113,7 +113,7 @@ if (videosValidos.length === 0) {
 }
 
 // Resolvemos la ubicación del archivo a partir de la ubicación de este script.
-const rutaArchivo = new URL("../public/videos-luzu.json", import.meta.url);
+const rutaArchivo = new URL("../public/respaldo-videos-youtube.json", import.meta.url);
 
 
 const contenidoNuevo = JSON.stringify(videosValidos, null, 2);

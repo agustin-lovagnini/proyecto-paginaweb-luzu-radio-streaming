@@ -321,7 +321,6 @@ height: 100%;
     }
 
 .galeria-programas__lista {
-        display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         column-gap: clamp(16px, 2vw, 28px);
         row-gap: clamp(28px, 3vw, 40px);
@@ -334,7 +333,6 @@ height: 100%;
 
     .galeria-programas__programa {
         grid-column: span 2;
-        width: 100%;
         max-width: 382px;
         transition: border-color 180ms ease;
     }
