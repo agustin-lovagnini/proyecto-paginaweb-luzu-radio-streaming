@@ -149,7 +149,7 @@
 
 .encabezado-sitio__redes i {
   color: #ffffff;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));
 }
 
 .encabezado-sitio__boton-vivo {
