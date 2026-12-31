@@ -13,6 +13,10 @@
   --desvanecido: clamp(24px, 4vw, 72px);
   background-image:
     linear-gradient(to bottom,
+      transparent calc(100% - var(--desvanecido)),
+      #ffffff 100%),
+    var(--fondo-imagen),
+    linear-gradient(to bottom,
       #ffffff 0,
       transparent var(--desvanecido),
       transparent calc(100% - var(--desvanecido)),
@@ -20,7 +24,7 @@
     var(--fondo-imagen);
   background-position: center top;
   background-size: 100% var(--alto-fondo);
-  background-repeat: repeat-y;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
 }
 
 @media (min-width: 1025px) {

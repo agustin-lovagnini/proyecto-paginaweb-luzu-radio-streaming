@@ -2,6 +2,19 @@
 
 ## Versión 2
 
+### 31 de diciembre de 2026
+
+- Reemplazadas y organizadas las imágenes de elenco; recursos actuales en `public/img`, sin sufijo `-v2`, y datos renombrados a `data-programas.js` y `data-integrantes.js`.
+- Ajustados el menú, selector y detalle para tablet, el hover de Próximos programas, la tira de elencos, Shop y Resumido. FM Luzu al Atardecer reutiliza la imagen de FM Luzu en su hero.
+- Ajustado el fondo repetido para que la primera imagen no comience con el desvanecido blanco. Build y ESLint de `src` pasaron; queda revisar visualmente el último cambio.
+- Comprobadas ejecuciones programadas del reloj de videos, su registro de actualización y la retención de siete días. Pendientes y decisiones registradas en la sección vigente de `VERSION-2.md`.
+
+### 30 de diciembre de 2026
+
+- El usuario dio por terminado el trabajo de diseño con Impeccable. Actualizados el detalle y el inicio según sus decisiones: colores por programa, fondo decorativo, distribución responsive, redes en la descripción, integrantes y próximos programas, legibilidad y proporciones de tarjetas y logos.
+- Compactado el detalle y la grilla de inicio en escritorio; el usuario confirmó que se registrara el cierre del diseño. Los pendientes funcionales, de accesibilidad, videos y publicación están en el apartado vigente de `VERSION-2.md`.
+- Build, ESLint de `src` y `git diff --check` pasaron al cierre; los cambios permanecen locales sin commit.
+
 ### 29 de diciembre de 2026
 
 - Inicio terminado y confirmado por el usuario. Galería responsive con filtros, horarios permanentes, alturas parejas, hover de elenco/degradado, bordes coral/turquesa y movimiento reducido. Retirado «Encontrá tu programa» por decisión del usuario.

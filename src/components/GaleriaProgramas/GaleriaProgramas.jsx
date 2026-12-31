@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import programasV2 from "../../data/programas-v2";
+import programas from "../../data/data-programas";
 import rutaAsset from "../../utils/rutaAsset";
 import {
     traducirDia,
@@ -25,7 +25,7 @@ function GaleriaProgramas() {
     const { t } = useTranslation();
     const [diaSeleccionado, setDiaSeleccionado] = useState("todos");
 
-    const programasFiltrados = programasV2.filter((programa) => {
+    const programasFiltrados = programas.filter((programa) => {
         if (diaSeleccionado === "todos") {
             return true;
         }

@@ -2,13 +2,11 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { traducirDia, traducirHorario } from '../../utils/traduccionesProgramas'
 import './ProgramacionResumen.css'
-import programasV2 from '../../data/programas-v2'
+import programas from '../../data/data-programas'
 import rutaAsset from '../../utils/rutaAsset'
 
 function ProgramacionResumen() {
     const { t } = useTranslation()
-    const programas = programasV2
-
     return (
         <section className="programacion-resumen" aria-label={t('programacion.descripcion')}>
             <div className="programacion-resumen__contenido">
@@ -40,13 +38,13 @@ function ProgramacionResumen() {
 
                         const horario = esOnDemand ? t('comun.onDemand') : `${diasPrograma} · ${traducirHorario(t, horarioPrograma)}`
 
-                        const colorPrograma = programa.color || '#ff756b'
+                        const colorPrograma = programa.colorFondo || programa.color || '#ff756b'
 
                         return (
                             <li
                                 className="programacion-resumen__item"
                                 key={programa.id}
-                                style={{ '--programa-color': colorPrograma }}
+                                style={{ '--programa-color-base': colorPrograma }}
                             >
                                 <Link
                                     className="programacion-resumen__link"

@@ -37,8 +37,3 @@ export function traducirRol(t, rol) {
     const clave = roles[normalizar(rol)]
     return clave ? t(`roles.${clave}`) : rol
 }
-
-export function traducirDescripcion(t, programa) {
-    if (!programa?.descripcion) return ''
-    return t(`descripciones.${programa.slug}`, { defaultValue: programa.descripcion })
-}

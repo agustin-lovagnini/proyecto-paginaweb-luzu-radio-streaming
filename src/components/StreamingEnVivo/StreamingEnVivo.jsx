@@ -1,7 +1,7 @@
 import rutaAsset from '../../utils/rutaAsset'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
-import programas from '../../data/programas-v2'
+import programas from '../../data/data-programas'
 import estaEnVivo from '../../utils/estaEnVivo'
 import './StreamingEnVivo.css'
 

@@ -19,7 +19,7 @@
 }
 
 .programacion-resumen__lista {
-    --corte-panel: clamp(30px, 3.1vw, 52px);
+    --corte-panel: clamp(18px, 2vw, 32px);
     display: flex;
     align-items: stretch;
     gap: 0;
@@ -32,6 +32,7 @@
 }
 
 .programacion-resumen__item {
+    --programa-color: var(--programa-color-base, #ff756b);
     position: relative;
     flex: 1 1 0;
     min-width: 0;
@@ -47,6 +48,12 @@
         border-color 0.25s ease,
         box-shadow 0.25s ease,
         opacity 0.25s ease;
+}
+
+@supports (color: oklch(from red l c h)) {
+    .programacion-resumen__item {
+        --programa-color: oklch(from var(--programa-color-base, #ff756b) calc(l * 0.9) calc(c * 1.25) h);
+    }
 }
 
 .programacion-resumen__item:hover,
@@ -109,11 +116,11 @@
 
 .programacion-resumen__elenco {
     position: absolute;
-    right: 10%;
+    right: max(3%, var(--corte-panel));
     bottom: 0;
     z-index: 2;
-    width: clamp(150px, 46%, 285px);
-    max-height: 76%;
+    width: 35%;
+    max-height: 70%;
     object-fit: contain;
     object-position: right bottom;
     opacity: 0;
@@ -149,7 +156,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: min(118%, 100px);
+    width: min(max(0px, calc(100% - var(--corte-panel) - 4px)), 115px);
     height: 99px;
     object-fit: contain;
     transform: translate(-50%, -50%);
@@ -163,12 +170,12 @@
 
 .programacion-resumen__item:hover .programacion-resumen__logo,
 .programacion-resumen__item:focus-within .programacion-resumen__logo {
-    top: clamp(12px, 1.3vw, 18px);
+    top: 42%;
     left: 50%;
     right: auto;
-    width: min(55%, 260px);
-    height: clamp(72px, 7vw, 120px);
-    transform: translateX(-50%);
+    width: min(80%, 420px);
+    height: 95%;
+    transform: translate(-50%, -50%);
 }
 
 .programacion-resumen__meta {

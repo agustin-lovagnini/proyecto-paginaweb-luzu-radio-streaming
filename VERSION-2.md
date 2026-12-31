@@ -1,5 +1,49 @@
 # Versión 2: plan y checklist
 
+## Continuación vigente — 31 de diciembre de 2026
+
+Esta sección prevalece sobre los registros anteriores, que se conservan como historial. El usuario pidió dejar registrado lo hecho para continuar mañana. Mantener el diseño aprobado y trabajar las correcciones junto al usuario, explicando los cambios cuando quiera aprender; no hacer commit, push, fusión ni publicación sin su autorización.
+
+### Trabajo y decisiones de hoy
+
+- Se sustituyeron las imágenes de elenco por las proporcionadas. Se convirtieron 16 PNG a WebP con calidad alta y transparencia para mantener el formato de los archivos existentes; se informó al usuario. Tarde de Amigos se reemplazó después por el WebP que él entregó, de aproximadamente 121 KB.
+- Limpieza de imágenes y datos sin uso: se retiraron los recursos antiguos de programas y los hero anteriores; las imágenes actuales se movieron a `public/img/programas` y `public/img/integrantes`, se quitó `-v2` de sus nombres y se eliminaron las carpetas vacías `public/v2` y `sin-fondo`. Los datos actuales están en `src/data/data-programas.js` y `src/data/data-integrantes.js`.
+- En la tira de programación, el ancho de los elencos quedó en **35 %**, por pedido del usuario; se mantienen a la derecha. En el detalle, FM Luzu al Atardecer usa en el hero la imagen de FM Luzu mediante `imagenes.elencoHero`, sin sustituir su imagen de elenco en los demás usos.
+- En tablet, hasta 1024 px, el header usa menú hamburguesa, la galería usa el selector de móvil y el detalle mantiene la disposición móvil. Desde 1025 px se usa la disposición de escritorio. En el hero de tablet se separó más la línea divisoria del logo y del horario. En Próximos programas, el borde cambia a turquesa al pasar el cursor, enfocar o pulsar.
+- En Shop, el efecto de aumento se aplica a la imagen y no al enlace completo, para que el separador no se agrande. El título de Resumido queda en una línea con letra adaptable; en pantallas de hasta 360 px se ocultan las dos «R» para evitar desborde. El usuario quería que desaparecieran a 320 px; se conserva el límite de 360 px para proteger también los anchos cercanos.
+- En inicio y detalle, el fondo decorativo ahora usa una primera copia sin degradado blanco en su comienzo y conserva el desvanecido en las uniones siguientes. **Falta comprobar visualmente el resultado de este último cambio.** La imagen móvil/tablet mide 390 × 2375 px: `608.974359vw` conserva aproximadamente esa proporción cuando el ancho coincide con el viewport. El valor de escritorio `56.25vw` corresponde a una imagen 16:9.
+- Se revisó el reloj de videos en GitHub Actions: la captura mostraba ejecuciones programadas exitosas y los registros de la ejecución #18 informaban actualización de videos y de Supabase. La retención está configurada en siete días. El usuario decidió dejar el horario y la marquesina como están; no reabrirlos sin pedido.
+- Impeccable audit se guardó en `.impeccable/audit/2026-12-31T04-05-08Z__project.md`; es anterior a algunas correcciones posteriores. La puntuación es orientativa. El desborde de Resumido a 320 px se corrigió luego; el título sigue siendo pequeño en anchos estrechos y el usuario aún no eligió una alternativa.
+
+### Comprobaciones y pendientes
+
+- Pasaron `npm run build`, `npx eslint src` y `git diff --check` después del cambio de fondo. Antes se comprobaron en Chrome el inicio y detalles en tamaños móviles, tablet y escritorio, la apertura del menú y el selector en tablet; no considerar eso una revisión visual exhaustiva de los 18 programas después de los últimos cambios.
+- Revisar visualmente el nuevo fondo al inicio y en las uniones, los elencos de la tira al 35 %, y los detalles en móvil, tablet y escritorio. Comprobar especialmente textos, horarios, filtros, enlaces, idiomas y foco con teclado.
+- Revisar si el respaldo local de videos queda desactualizado: el workflow escribe el JSON en el runner, pero no publica ese cambio. Comprobar el comportamiento ante una falla de Supabase y localizar una copia mantenible de la Edge Function.
+- Antes de publicar, confirmar datos, enlaces y permisos de imágenes. El reloj de `main` sigue usando el script de la rama `version-2`; antes de borrar esa rama hay que ajustarlo y probarlo.
+- Rama actual `redisenio-impeccable`; hay muchos cambios locales sin commit, incluidas las imágenes movidas/renombradas y archivos de documentación. No se guardaron en Git ni se subieron: pedir autorización antes de hacerlo.
+
+## Continuación vigente — cierre del rediseño, 30 de diciembre de 2026
+
+**El usuario dio por terminado el trabajo de diseño con Impeccable.** No reabrir el rediseño como tarea pendiente salvo que lo solicite. Los registros anteriores se conservan como historial y pueden tener datos superados. La versión 2 todavía requiere las comprobaciones funcionales y decisiones siguientes antes de considerarla lista para publicar.
+
+### Estado actual
+
+- Inicio y detalle adaptados en celular y escritorio según las decisiones del usuario; el detalle reutiliza el fondo decorativo del inicio. En celular el hero muestra logo y horario, sin elenco; las redes están bajo la descripción. En escritorio, logo y horario están agrupados a la izquierda y el elenco abajo a la derecha; las redes también están en la descripción.
+- Cada programa tiene `colorFondo` aproximado a la imagen de su tarjeta; se usa para el detalle y para la tira del resumen, con tonos más intensos en esta última. Se conservó `color` para no cambiar otros usos.
+- «Integrantes» tiene fondo redondeado, roles coral y centra a la persona si solo hay una. «Próximos programas» tiene fondo celeste fijo, título a la izquierda, barra turquesa y horarios que no se parten. Logos de la grilla y próximos ampliados; resumen con logos adaptados al hover.
+- Inicio y detalle de escritorio compactados; tamaños de texto adaptados. La grilla del inicio conserva tres columnas en escritorio. El texto de Resumido y los horarios del inicio se hicieron más legibles.
+- Build de producción, ESLint de `src` y `git diff --check` pasaron al registrar este cierre. No se hizo una revisión automatizada de navegador de los últimos cambios. Impeccable y sus previews se usaron con el usuario; el motor 0.1.55 se instaló en esta computadora. No interpretar esto como una aprobación automatizada de todo el sitio.
+- Rama `redisenio-impeccable`, último commit `ae7191a`. Hay cambios locales sin commit, incluidos archivos de la interfaz, datos, traducciones y documentación; `.impeccable/build/` aparece sin seguimiento. No hacer commit, push, fusión ni publicación sin autorización del usuario.
+
+### Pendientes para cerrar la versión 2
+
+1. Revisar funcionalmente inicio y los 18 detalles en móvil, tablet y escritorio: logos y elencos, textos y horarios completos, tarjetas y enlaces, foco con teclado, filtros y On Demand, y los idiomas español, inglés y portugués. El usuario ya dio por cerrado el trabajo de diseño; tratar hallazgos como correcciones puntuales.
+2. Revisar accesibilidad de las marquesinas, incluido movimiento reducido y posibilidad de pausar cuando corresponda; comprobar también contraste y legibilidad del texto coral de los roles sobre fondos claros.
+3. La captura compartida por el usuario el 30 de diciembre de 2026 muestra varias ejecuciones programadas (Scheduled) exitosas del reloj de videos en `main`. La captura no muestra los registros ni confirma que se hayan cumplido todos los horarios previstos. Verificar el resultado de actualización, los videos en inicio y detalle y el respaldo local ante falla de Supabase. Revisar si existe una copia mantenible del código de la Edge Function: la nota previa indica que solo estaba en el panel.
+4. Comprobar datos, imágenes y enlaces oficiales disponibles, así como permisos de uso antes de publicar. Registrar los datos no verificados sin inventarlos. Confirmar si la separación visual adicional de On Demand sigue siendo deseada: ya existen su etiqueta y filtro y hay una nota antigua pendiente.
+5. Guardar el trabajo en Git y subirlo cuando el usuario lo autorice; decidir juntos la integración y publicación. No fusionar ni publicar automáticamente. El reloj en `main` sigue apuntando a `version-2`: antes de borrar esa rama, actualizar el reloj para usar el script integrado en `main` y probarlo.
+
 ## Continuación vigente — 30 de diciembre de 2026
 
 **Actualización al cierre: retomar la revisión visual de ProgramaDetalle.** Este bloque prevalece sobre el registro anterior de esta misma fecha, que se conserva abajo como historial. Inicio, header y footer siguen aprobados; el detalle aún no está confirmado como terminado.

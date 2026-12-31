@@ -218,7 +218,7 @@
   outline-offset: 4px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1025px) {
   .encabezado-sitio {
     height: 64px;
     padding: 0 15px;
@@ -300,7 +300,7 @@
   }
 
   .encabezado-sitio__redes a,
-  .encabezado-sitio__tienda {
+  .encabezado-sitio__tienda img {
     transition: transform 0.3s ease;
   }
 
@@ -309,8 +309,8 @@
     transform: scale(1.08);
   }
 
-  .encabezado-sitio__tienda:hover,
-  .encabezado-sitio__tienda:focus-visible {
+  .encabezado-sitio__tienda:hover img,
+  .encabezado-sitio__tienda:focus-visible img {
     transform: scale(1.03);
   }
 

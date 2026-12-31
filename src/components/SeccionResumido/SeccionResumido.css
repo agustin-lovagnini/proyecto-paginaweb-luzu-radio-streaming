@@ -6,10 +6,12 @@
 .seccion-resumido__titulo {
     background-color: var(--bg-color-secundario);
     color: var(--bg-color-primario);
-    padding: 6px 0;
-    font-size: clamp(11px, 2.2vw, 16px);
-    font-weight: 700;
-    letter-spacing: 1px;
+    padding: 7px 6px;
+    font-size: clamp(9px, 3vw, 14px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 .seccion-resumido__contenido {
@@ -55,6 +57,12 @@
     height: 30px;
 }
 
+@media (max-width: 360px) {
+    .seccion-resumido__r {
+        display: none;
+    }
+}
+
 .seccion-resumido__flechas {
     width: 55px;
     height: 20px;
@@ -68,6 +76,17 @@
     display: none;
 }
 
+
+@media (min-width: 768px) {
+    .seccion-resumido__titulo {
+        padding: 6px 0;
+        font-size: clamp(11px, 2.2vw, 16px);
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: 1px;
+        white-space: normal;
+    }
+}
 
 @media (min-width: 1025px) {
     .seccion-resumido__contenido {
