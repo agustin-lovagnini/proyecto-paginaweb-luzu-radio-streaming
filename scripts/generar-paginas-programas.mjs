@@ -24,7 +24,6 @@ for (const programa of programas) {
     const htmlPrograma = new URL("index.html", carpetaPrograma)
     const urlPrograma = new URL(`programas/${programa.slug}/`, urlInicio).href
     const htmlDetalle = htmlBase
-        .replace(/\s*<link\b(?=[^>]*\bdata-home-preload\b)[^>]*>/, "")
         .replace(canonical, (_, inicio, _url, fin) => `${inicio}${urlPrograma}${fin}`)
         .replace(ogUrl, (_, inicio, _url, fin) => `${inicio}${urlPrograma}${fin}`)
 

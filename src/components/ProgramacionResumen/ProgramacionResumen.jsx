@@ -46,7 +46,7 @@ function ProgramacionResumen() {
                             >
                                 <Link
                                     className="programacion-resumen__link"
-                                    to={slug ? `/programas/${slug}` : '#'}
+                                    to={slug ? `/programas/${slug}/` : '#'}
                                 >
                                     {fondo && (
                                         <img

@@ -105,7 +105,7 @@ function GaleriaProgramas() {
                         data-programa={programa.slug}
                         key={programa.id}
                     >
-                        <Link to={`/programas/${programa.slug}`}>
+                        <Link to={`/programas/${programa.slug}/`}>
                             <div className="galeria-programas__visual">
                                 <img
                                     className="galeria-programas__imagen"

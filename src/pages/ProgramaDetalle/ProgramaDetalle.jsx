@@ -223,7 +223,7 @@ function ProgramaDetalle() {
                                         className="programa-detalle__proximo"
                                         key={`${proximoPrograma.slug}-${proximoPrograma.diaEmision}`}
                                     >
-                                        <Link to={`/programas/${proximoPrograma.slug}`}>
+                                        <Link to={`/programas/${proximoPrograma.slug}/`}>
                                             <div className="programa-detalle__proximo-visual">
                                                 <img
                                                     className="programa-detalle__proximo-imagen"
