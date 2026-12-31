@@ -1,28 +1,18 @@
 import MarqueeModule from 'react-fast-marquee'
+import { useTranslation } from 'react-i18next'
 import './MarquesinaOndemand.css'
 
 const Marquee = MarqueeModule.default?.default || MarqueeModule.default || MarqueeModule
 
 const mensajes = [
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
-    'ON DEMAND',
-    'EN VIVO',
+    'comun.onDemand', 'comun.enVivo', 'comun.onDemand', 'comun.enVivo',
+    'comun.onDemand', 'comun.enVivo', 'comun.onDemand', 'comun.enVivo',
+    'comun.onDemand', 'comun.enVivo', 'comun.onDemand', 'comun.enVivo',
+    'comun.onDemand', 'comun.enVivo', 'comun.onDemand', 'comun.enVivo',
 ]
 
 function MarquesinaOndemand() {
+    const { t } = useTranslation()
     return (
         <div className="marquesina-ondemand">
             <Marquee
@@ -35,7 +25,7 @@ function MarquesinaOndemand() {
                 <div className="marquesina-ondemand__grupo">
                     {mensajes.map((mensaje, indice) => (
                         <span key={`${mensaje}-${indice}`}>
-                            {mensaje}
+                            {t(mensaje)}
                         </span>
                     ))}
                 </div>

@@ -43,14 +43,14 @@ const redesSociales = [
   },
   {
     nombre: 'WhatsApp',
-    url: 'https://web.whatsapp.com/',
+    url: 'https://wa.me/5491154740668',
     color: '#25D366',
     icono: 'fa-brands fa-whatsapp',
     mostrarEn: ['header'],
   },
   {
     nombre: 'YouTube',
-    url: 'https://www.youtube.com/live/snxOEybSRng?si=wa_9qcMFUc9tfoo_',
+    url: 'https://www.youtube.com/@luzutv',
     color: '#FF0000',
     icono: 'fa-brands fa-youtube',
     mostrarEn: ['footer'],

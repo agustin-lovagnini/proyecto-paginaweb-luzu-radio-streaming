@@ -12,10 +12,10 @@ jobs:
       contents: read
 
     steps:
-      - name: Descargar el código de version-2
+      - name: Descargar el código de main
         uses: actions/checkout@v5
         with:
-          ref: version-2
+          ref: main
 
       - name: Preparar Node.js
         uses: actions/setup-node@v5

@@ -6,20 +6,29 @@
 .seccion-resumido__titulo {
     background-color: var(--bg-color-secundario);
     color: var(--bg-color-primario);
-    padding: 6px 0;
-    font-size: clamp(11px, 2.2vw, 16px);
-    font-weight: 700;
-    letter-spacing: 1px;
+    padding: 7px 6px;
+    font-size: clamp(9px, 3vw, 14px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 .seccion-resumido__contenido {
-    height: 70px;
-    padding: 8px 0;
+    height: 54px;
+    padding: 6px 8px;
     background-color: #c6ff00;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
+    color: var(--bg-color-primario);
+    text-decoration: none;
+}
+
+.seccion-resumido__contenido:focus-visible {
+    outline: 3px solid #1c1c1c;
+    outline-offset: -4px;
 }
 
 .seccion-resumido__decoracion {
@@ -30,11 +39,12 @@
 
 .seccion-resumido__marca {
     margin: 0;
-    font-size: 24px;
+    padding: 4px 8px;
+    font-size: clamp(20px, 6vw, 26px);
     font-family: var(--font-principal);
     font-weight: 900;
     filter: drop-shadow(3px 3px 0 #000);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     text-shadow:
         -1px -1px 0 #000,
         1px -1px 0 #000,
@@ -42,17 +52,15 @@
         1px 1px 0 #000;
 }
 
-.seccion-resumido__marca a {
-    color: var(--bg-color-primario);
-    display: inline-block;
-    padding: 4px 8px;
-    text-decoration: none;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
 .seccion-resumido__r {
     width: 30px;
     height: 30px;
+}
+
+@media (max-width: 360px) {
+    .seccion-resumido__r {
+        display: none;
+    }
 }
 
 .seccion-resumido__flechas {
@@ -66,6 +74,18 @@
 
 .seccion-resumido__flechas--blancas {
     display: none;
+}
+
+
+@media (min-width: 768px) {
+    .seccion-resumido__titulo {
+        padding: 6px 0;
+        font-size: clamp(11px, 2.2vw, 16px);
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: 1px;
+        white-space: normal;
+    }
 }
 
 @media (min-width: 1025px) {
@@ -82,7 +102,7 @@
         gap: 30px;
     }
 
-    .seccion-resumido__marca a {
+    .seccion-resumido__marca {
         font-size: 35px;
     }
 

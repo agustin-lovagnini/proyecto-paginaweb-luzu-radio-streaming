@@ -1,14 +1,21 @@
 import rutaAsset from '../../utils/rutaAsset'
 import './SeccionResumido.css'
+import { useTranslation } from "react-i18next";
 
 function SeccionResumido() {
+    const { t } = useTranslation();
     return (
         <section className="seccion-resumido">
             <h2 className="seccion-resumido__titulo">
-                TODAS LAS NOTICIAS RESUMIDAS EN UN SOLO LUGAR
+                {t('resumido.titulo')}
             </h2>
 
-            <div className="seccion-resumido__contenido">
+            <a
+                className="seccion-resumido__contenido"
+                href="https://www.resumido.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <div className="seccion-resumido__decoracion">
                     <img
                         className="seccion-resumido__r"
@@ -31,13 +38,7 @@ function SeccionResumido() {
                 </div>
 
                 <h3 className="seccion-resumido__marca">
-                    <a
-                        href="https://www.resumido.info/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        RESUMIDO
-                    </a>
+                    RESUMIDO
                 </h3>
 
                 <div className="seccion-resumido__decoracion">
@@ -60,7 +61,7 @@ function SeccionResumido() {
                         aria-hidden="true"
                     />
                 </div>
-            </div>
+            </a>
         </section>
     )
 }

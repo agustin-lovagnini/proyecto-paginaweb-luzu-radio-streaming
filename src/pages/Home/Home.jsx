@@ -6,6 +6,7 @@ import ProgramacionResumen from '../../components/ProgramacionResumen'
 import GaleriaProgramas from '../../components/GaleriaProgramas'
 import Footer from '../../components/Footer'
 import './Home.css'
+import VideosRecientes from "../../components/VideosRecientes";
 
 function Home() {
   return (
@@ -17,7 +18,10 @@ function Home() {
         <StreamingEnVivo />
         <MarquesinaOndemand />
         <ProgramacionResumen />
-        <GaleriaProgramas />
+        <div className="pagina-inicio__contenido">
+          <GaleriaProgramas />
+          <VideosRecientes />
+        </div>
         <MarquesinaOndemand />
       </main>
       <Footer />
